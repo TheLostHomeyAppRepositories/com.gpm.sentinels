@@ -1,6 +1,6 @@
 # Sentinels: mini manual
 
-Sentinels 1.0.11 · Homey Pro, firmware 12.4.0 or newer
+Sentinels 1.0.15 · Homey Pro, firmware 12.4.0 or newer
 
 Sentinels reads the devices you already have in Homey and tells you what they are doing: when a pump runs and for
 how long, when a door was left open, when the voltage drops, when a sensor goes quiet.
@@ -24,7 +24,8 @@ Sentinels is **read-only**: it never switches anything on or off. It asks for th
 that is the only way to read devices that belong to other apps.
 
 Everything is set up in the app's **Settings** page. From there the app keeps statistics, fires **Flow triggers**
-with ready-made messages, and feeds six **dashboard widgets**. History is kept on the Homey.
+with ready-made messages, and feeds six **dashboard widgets**. History stays on the Homey, encrypted: every reading in
+detail for 7 days, a summary per day for 90 days, and each cycle for a year.
 
 ## Which monitor do I need?
 
@@ -132,8 +133,11 @@ back.
 the app writes itself: reports, the daily digest, the weekly trend, weekday names. Choices: Dansk, Deutsch, English,
 Español, Français, Italiano, Nederlands, Norsk, Português and Svenska.
 
-**About Portuguese.** Homey itself is not available in Portuguese, so the Flow cards and the Settings page are in
-English. The author is Brazilian, so Portuguese (Brazil) was added for what the app writes: the messages and the text
+The Flow cards, widgets and Settings page follow Homey's own language: English, Nederlands, Deutsch, Français,
+Italiano, Español, Svenska, Norsk or Dansk.
+
+**About Portuguese.** Homey itself is not available in Portuguese, so the Flow cards and the Settings page cannot be
+either. The author is Brazilian, so Portuguese (Brazil) was added for what the app writes: the messages and the text
 tokens. Choose *Português* and notifications and speech come out in Portuguese whatever language Homey is set to.
 
 - `%count:vez|vezes%` writes the first word when the count is 1 and the second otherwise.
@@ -166,9 +170,9 @@ Widgets work on the Homey mobile app and dashboards, not in the web app.
   right after the app starts is normal; Homey stops an app only when the count reaches its limit.
 
 To report a problem: turn on **Detailed log** in Settings, repeat what went wrong, then tap **Copy report** in
-Settings › Diagnostics and post it in the forum topic or a [GitHub issue](https://github.com/gpmachado/homey-sentinels/issues)
+Settings › Diagnostics and post it in the [forum topic](https://community.homey.app/t/162155) or a [GitHub issue](https://github.com/gpmachado/homey-sentinels/issues)
 with what you did and what you expected. The report is in English and leaves out device and monitor names.
 
 ---
 
-Test version: <https://homey.app/a/com.gpm.sentinels/test/>
+Homey App Store: <https://homey.app/a/com.gpm.sentinels>

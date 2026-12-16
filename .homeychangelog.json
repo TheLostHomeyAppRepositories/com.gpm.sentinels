@@ -45,6 +45,6 @@
     "en": "Privacy: the history database is now encrypted. Homey makes an app's files readable on the local network, so every recorded reading is stored encrypted with a key kept in the app's own settings; an existing history is encrypted in place the first time the app starts. Widget previews now have a transparent background in light and dark, and the app has a support link."
   },
   "1.0.15": {
-    "en": "Fixes a crash after the app had been stopped for several days: condensing a long history into daily summaries could take Homey over its memory limit. That step is now about ten times faster and uses far less memory."
+    "en": "Fixes a crash after the app had been stopped for several days: condensing a long history into daily summaries could take Homey over its memory limit. That step is now about ten times faster and uses far less memory. The app page now links to its topic on the Homey Community forum, for questions and feedback."
   }
 }
