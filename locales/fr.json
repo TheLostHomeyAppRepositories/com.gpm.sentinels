@@ -80,7 +80,9 @@
     "notEnough": "%monitor% : pas encore assez de cycles pour voir une tendance (%count% sur %needed%)."
   },
   "dailyDigestMessages": {
-    "summary": "Aujourd'hui : %cycles% cycles, %energy%. Plus forte consommation : %top%. Appareils à surveiller : %problems%. Groupes en écart : %groups%."
+    "summary": "Aujourd'hui : %cycles% cycles, %energy%. Plus forte consommation : %top%. Appareils à surveiller : %problems%. Groupes en écart : %groups%.",
+    "scanOff": "analyse désactivée",
+    "scanPending": "pas encore vérifié"
   },
   "notificationMessages": {
     "stale": "%device% n'a rien signalé depuis plus de %hours% h",

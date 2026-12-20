@@ -10,8 +10,8 @@ const monitor = (name, kwh, cycles) => ({
   name, periods: kwh ? [{ startedAt: DAY_START + 1, endedAt: DAY_START + 2, state: 'ACTIVE', seconds: 1, energy: kwh, minPower: 1, maxPower: 1, powerSum: 1, sampleCount: 1 }] : [],
   cycles: Array.from({ length: cycles }, (_, i) => ({ startedAt: DAY_START + 1 + i, endedAt: DAY_START + 2 + i, duration: 1, averagePower: 1, maxPower: 1, energy: kwh / (cycles || 1) })), dailySummaries: []
 });
-const fakeApp = ({ monitors = {}, groups = {}, problems = null, language = 'en' } = {}) => baseApp({
-  store: { data: { monitors, groups } },
+const fakeApp = ({ monitors = {}, groups = {}, problems = null, scanAll = true, language = 'en' } = {}) => baseApp({
+  store: { data: { monitors, groups }, getAvailabilitySettings: () => ({ scanAll }) },
   _messageLanguage: () => language, _availabilityScan: problems === null ? null : { problems }
 });
 
@@ -35,7 +35,13 @@ test('the sentence comes out in the chosen language', () => {
 });
 
 test('a quiet day, with the availability scan off, still gives every token a value', () => {
-  const digest = fakeApp({ monitors: { a: monitor('Idle', 0, 0) } }).getDailyDigest();
+  const digest = fakeApp({ monitors: { a: monitor('Idle', 0, 0) }, scanAll: false }).getDailyDigest();
   assert.deepEqual([digest.cycles, digest.energy, digest.topName, digest.topEnergy, digest.problems, digest.groupsMismatch], [0, 0, '', 0, 0, 0]);
-  assert.equal(digest.message, 'Today: 0 cycles, 0 Wh. Most energy: -. Devices needing attention: 0. Groups out of place: 0.');
+  assert.equal(digest.message, 'Today: 0 cycles, 0 Wh. Most energy: -. Devices needing attention: scan is off. Groups out of place: 0.');
+});
+
+test('with the scan on but not run yet, the sentence says so instead of reporting no problems', () => {
+  const digest = fakeApp({ language: 'pt' }).getDailyDigest();
+  assert.equal(digest.problems, 0);
+  assert.match(digest.message, /Dispositivos com problema: ainda não verificado\./);
 });

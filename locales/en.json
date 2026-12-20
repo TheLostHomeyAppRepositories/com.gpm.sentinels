@@ -80,7 +80,9 @@
     "notEnough": "%monitor%: not enough cycles yet to see a pattern (%count% of %needed%)."
   },
   "dailyDigestMessages": {
-    "summary": "Today: %cycles% cycles, %energy%. Most energy: %top%. Devices needing attention: %problems%. Groups out of place: %groups%."
+    "summary": "Today: %cycles% cycles, %energy%. Most energy: %top%. Devices needing attention: %problems%. Groups out of place: %groups%.",
+    "scanOff": "scan is off",
+    "scanPending": "not checked yet"
   },
   "notificationMessages": {
     "stale": "%device% hasn't reported in over %hours% h",

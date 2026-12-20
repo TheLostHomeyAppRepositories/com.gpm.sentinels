@@ -80,7 +80,9 @@
     "notEnough": "%monitor%: noch nicht genug Zyklen für ein Muster (%count% von %needed%)."
   },
   "dailyDigestMessages": {
-    "summary": "Heute: %cycles% Zyklen, %energy%. Größter Verbrauch: %top%. Geräte mit Problem: %problems%. Gruppen mit Abweichung: %groups%."
+    "summary": "Heute: %cycles% Zyklen, %energy%. Größter Verbrauch: %top%. Geräte mit Problem: %problems%. Gruppen mit Abweichung: %groups%.",
+    "scanOff": "Prüfung ist aus",
+    "scanPending": "noch nicht geprüft"
   },
   "notificationMessages": {
     "stale": "%device% hat seit über %hours% h nichts gemeldet",

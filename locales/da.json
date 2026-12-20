@@ -80,7 +80,9 @@
     "notEnough": "%monitor%: endnu ikke nok cyklusser til at se et mønster (%count% af %needed%)."
   },
   "dailyDigestMessages": {
-    "summary": "I dag: %cycles% cyklusser, %energy%. Mest energi: %top%. Enheder der kræver opmærksomhed: %problems%. Grupper med afvigelse: %groups%."
+    "summary": "I dag: %cycles% cyklusser, %energy%. Mest energi: %top%. Enheder der kræver opmærksomhed: %problems%. Grupper med afvigelse: %groups%.",
+    "scanOff": "scanning er slået fra",
+    "scanPending": "ikke tjekket endnu"
   },
   "notificationMessages": {
     "stale": "%device% har ikke rapporteret i over %hours% t",

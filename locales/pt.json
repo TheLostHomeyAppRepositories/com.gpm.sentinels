@@ -80,7 +80,9 @@
     "notEnough": "%monitor%: ainda não há ciclos suficientes para ver um padrão (%count% de %needed%)."
   },
   "dailyDigestMessages": {
-    "summary": "Hoje: %cycles% ciclos, %energy%. Maior consumo: %top%. Dispositivos com problema: %problems%. Grupos fora do lugar: %groups%."
+    "summary": "Hoje: %cycles% ciclos, %energy%. Maior consumo: %top%. Dispositivos com problema: %problems%. Grupos fora do lugar: %groups%.",
+    "scanOff": "varredura desligada",
+    "scanPending": "ainda não verificado"
   },
   "notificationMessages": {
     "stale": "%device% não reporta há mais de %hours% h",

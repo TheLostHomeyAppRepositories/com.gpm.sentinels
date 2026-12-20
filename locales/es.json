@@ -80,7 +80,9 @@
     "notEnough": "%monitor%: aún no hay suficientes ciclos para ver un patrón (%count% de %needed%)."
   },
   "dailyDigestMessages": {
-    "summary": "Hoy: %cycles% ciclos, %energy%. Mayor consumo: %top%. Dispositivos con problemas: %problems%. Grupos fuera de lugar: %groups%."
+    "summary": "Hoy: %cycles% ciclos, %energy%. Mayor consumo: %top%. Dispositivos con problemas: %problems%. Grupos fuera de lugar: %groups%.",
+    "scanOff": "análisis desactivado",
+    "scanPending": "aún sin comprobar"
   },
   "notificationMessages": {
     "stale": "%device% no ha informado en más de %hours% h",

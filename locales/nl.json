@@ -80,7 +80,9 @@
     "notEnough": "%monitor%: nog niet genoeg cycli voor een patroon (%count% van %needed%)."
   },
   "dailyDigestMessages": {
-    "summary": "Vandaag: %cycles% cycli, %energy%. Meeste verbruik: %top%. Apparaten die aandacht nodig hebben: %problems%. Groepen niet in orde: %groups%."
+    "summary": "Vandaag: %cycles% cycli, %energy%. Meeste verbruik: %top%. Apparaten die aandacht nodig hebben: %problems%. Groepen niet in orde: %groups%.",
+    "scanOff": "scan staat uit",
+    "scanPending": "nog niet gecontroleerd"
   },
   "notificationMessages": {
     "stale": "%device% heeft al meer dan %hours% u niet gemeld",

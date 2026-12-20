@@ -80,7 +80,9 @@
     "notEnough": "%monitor%: non ci sono ancora abbastanza cicli per vedere uno schema (%count% su %needed%)."
   },
   "dailyDigestMessages": {
-    "summary": "Oggi: %cycles% cicli, %energy%. Maggior consumo: %top%. Dispositivi con problemi: %problems%. Gruppi fuori posto: %groups%."
+    "summary": "Oggi: %cycles% cicli, %energy%. Maggior consumo: %top%. Dispositivi con problemi: %problems%. Gruppi fuori posto: %groups%.",
+    "scanOff": "scansione disattivata",
+    "scanPending": "non ancora verificato"
   },
   "notificationMessages": {
     "stale": "%device% non segnala nulla da oltre %hours% h",
