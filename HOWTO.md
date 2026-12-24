@@ -336,6 +336,7 @@ refresh every 30 seconds while on screen, and their settings can be changed afte
   list, the zone of each device, a **Check now** button, an optional title and "only devices with a
   problem".
 - **Sentinels Voltage** — each voltage monitor's current reading against its configured band.
+- **Sentinels Solar** — solar production per day of a month or per month of a year, every solar panel together, from Homey Energy's own reports; arrows go back in time and a tap on a bar shows its value.
 
 ## Message wording — examples in Portuguese
 

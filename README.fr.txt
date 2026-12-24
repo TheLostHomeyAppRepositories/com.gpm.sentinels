@@ -1,0 +1,3 @@
+Voyez ce que font vraiment vos appareils. Sentinels surveille les appareils que vous avez déjà et vous dit quand un appareil électroménager démarre ou a terminé, combien de temps il a tourné et combien d'énergie il a utilisé, et quelles portes, lampes ou quels capteurs demandent votre attention.
+
+Utilisez-le dans vos Flows, recevez un message quand la machine à laver a fini, repérez les capteurs qui ne donnent plus de nouvelles et suivez le tout avec des widgets sur votre tableau de bord. Sentinels a besoin d'accéder à votre Homey pour lire les appareils des autres apps. Il ne fait que lire : il ne commande jamais un appareil et ne change rien dans votre Homey.

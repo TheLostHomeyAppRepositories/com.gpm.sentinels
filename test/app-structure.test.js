@@ -57,8 +57,25 @@ test('every API route that calls an app method using the Homey API runs it in in
     return found.map((m, i) => ({ name: m[1], body: text.slice(m.index, i + 1 < found.length ? found[i + 1].index : text.length) }));
   };
   const touching = new Set(mixinFiles.flatMap((f) => blocks(read(`lib/app/${f}`))).filter((b) => b.body.includes('await this.gateway.')).map((b) => b.name));
-  const missing = blocks(read('api.js'))
+  const files = ['api.js', ...fs.readdirSync(path.join(root, 'widgets')).map((w) => `widgets/${w}/api.js`).filter((f) => fs.existsSync(path.join(root, f)))];
+  const missing = files.flatMap((file) => blocks(read(file))
     .filter((route) => !route.body.includes('inAppContext') && [...touching].some((name) => route.body.includes(`homey.app.${name}(`)))
-    .map((route) => route.name);
+    .map((route) => `${file}: ${route.name}`));
   assert.deepEqual(missing, []);
+});
+
+// From Homey 13.7.1 on, a call outside the manifest's apiScopes is refused, and a scope added in a later version stops that
+// version from installing by itself. So the scopes are exactly what the gateway's calls need, and all of them read-only.
+test('apiScopes in the manifest are the scopes of the Homey API calls the gateway makes, all read-only', () => {
+  const { managers } = require('homey-api/assets/specifications/HomeyAPIV3Local.json');
+  const calls = [...read('lib/homey-device-gateway.js').matchAll(/\bapi\.([a-z]+)\.([A-Za-z]+)\(/g)];
+  assert.ok(calls.length >= 8);
+  const needed = new Set(calls.flatMap(([call, manager, operation]) => {
+    const found = managers[`Manager${manager[0].toUpperCase()}${manager.slice(1)}`]?.operations[operation];
+    assert.ok(found, `${call} is not in the Homey API`);
+    return found.scopes;
+  }));
+  const declared = JSON.parse(read('app.json')).apiScopes;
+  assert.deepEqual([...declared].sort(), [...needed].sort());
+  assert.ok(declared.every((scope) => scope.endsWith('.readonly')));
 });

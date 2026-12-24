@@ -42,6 +42,13 @@
   "permissions": [
     "homey:manager:api"
   ],
+  "apiScopes": [
+    "homey.device.readonly",
+    "homey.energy.readonly",
+    "homey.insights.readonly",
+    "homey.system.readonly",
+    "homey.zone.readonly"
+  ],
   "api": {
     "getDevices": {
       "method": "GET",

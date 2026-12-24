@@ -1,0 +1,160 @@
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; --solar: #d97706; }
+    .homey-dark-mode { --solar: #f59e0b; }
+    #wrap { width: 100%; height: 252px; display: flex; flex-direction: column; padding: var(--homey-su-4, 16px); gap: 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--homey-text-color, #16161a); }
+    #wrap.stale { opacity: 0.5; transition: opacity 0.3s; }
+    .line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+    button:disabled { opacity: 0.25; cursor: default; }
+    #label { font-size: 13px; font-weight: 600; min-width: 74px; text-align: center; }
+    .arrow { width: 32px; height: 28px; font-size: 18px; line-height: 1; }
+    #previous { margin-left: -10px; }
+    .tabs { display: flex; gap: 2px; padding: 2px; border-radius: 999px; background-color: var(--homey-line-color-light, #f2f2f4); }
+    .tab { padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--homey-text-color-light, #7a7a85); }
+    .tab.on { background-color: var(--homey-background-color, #fff); color: var(--homey-text-color, #16161a); }
+    #value { font-size: 22px; font-weight: 700; }
+    #caption, #hint { font-size: 12px; color: var(--homey-text-color-light, #7a7a85); }
+    #hint { margin: auto; text-align: center; }
+    #plot { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    #area { position: relative; flex: 1 1 auto; border-bottom: 1px solid var(--homey-line-color, #cfcfd4); }
+    .grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--homey-line-color-light, #ececef); }
+    .grid span { position: absolute; right: 0; top: 1px; font-size: 9px; color: var(--homey-text-color-light, #7a7a85); }
+    #bars, #ticks { display: flex; margin-right: 26px; }
+    #bars { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+    .slot { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+    .bar { width: calc(100% - 2px); max-width: 14px; border-radius: 3px 3px 0 0; background-color: var(--solar); }
+    #bars.picked .bar { opacity: 0.35; }
+    #bars.picked .slot.on .bar { opacity: 1; }
+    #ticks { height: 14px; }
+    .tick { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; font-size: 9px; line-height: 16px; color: var(--homey-text-color-light, #7a7a85); white-space: nowrap; overflow: visible; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+
+<body>
+  <div id="wrap">
+    <div class="line">
+      <div class="line" style="gap: 0">
+        <button id="previous" class="arrow" aria-label="Previous">&#8249;</button>
+        <div id="label"></div>
+        <button id="next" class="arrow" aria-label="Next">&#8250;</button>
+      </div>
+      <div class="tabs"><button id="month" class="tab">Month</button><button id="year" class="tab">Year</button></div>
+    </div>
+    <div class="line" style="align-items: baseline"><div id="value"></div><div id="caption"></div></div>
+    <div id="hint">Loading...</div>
+    <div id="plot" class="hidden"><div id="area"><div id="grid"></div><div id="bars"></div></div><div id="ticks"></div></div>
+  </div>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      var $ = function (id) { return document.getElementById(id); };
+      var settings = Homey.getSettings() || {};
+      var scope = settings.scope === 'year' ? 'year' : 'month';
+      var period = null; // null follows today
+      var report = null;
+      var picked = null;
+      var request = 0;
+
+      function number(value, decimals) { return value.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); }
+      function energy(value) {
+        if (value === null || value === undefined) return '-';
+        return value >= 10000 ? number(value / 1000, 2) + ' MWh' : number(value, value >= 1000 ? 0 : 1) + ' kWh';
+      }
+      function monthName(key) { return MONTHS[Number(key.slice(5, 7)) - 1]; }
+      function periodName(key) { return key.length === 4 ? key : monthName(key).slice(0, 3) + ' ' + key.slice(0, 4); }
+
+      // The smallest round step that covers the highest bar in at most three lines.
+      function stepFor(max) {
+        var step = Math.pow(10, Math.floor(Math.log10(max / 3)));
+        return [1, 2, 5, 10].map(function (n) { return n * step; }).find(function (n) { return n * 3 >= max; });
+      }
+
+      function add(parent, className, text) {
+        var el = document.createElement('div');
+        el.className = className;
+        if (text) el.textContent = text;
+        parent.appendChild(el);
+        return el;
+      }
+
+      function render() {
+        var withData = report.bars.filter(function (bar) { return bar.value !== null; });
+        var max = Math.max.apply(null, [0].concat(withData.map(function (bar) { return bar.value; })));
+        $('month').classList.toggle('on', scope === 'month');
+        $('year').classList.toggle('on', scope === 'year');
+        $('label').textContent = report.period ? periodName(report.period) : '';
+        $('previous').disabled = !report.previous;
+        $('next').disabled = !report.next;
+        $('hint').textContent = 'No solar production in Homey Energy for this period.';
+        $('hint').classList.toggle('hidden', max > 0);
+        $('plot').classList.toggle('hidden', max === 0);
+        var chosen = withData.find(function (bar) { return bar.key === picked; });
+        $('value').textContent = max > 0 ? energy(chosen ? chosen.value : report.total) : '';
+        $('caption').textContent = max === 0 ? '' : !chosen ? 'Solar production' : scope === 'year' ? monthName(chosen.key) : Number(chosen.key.slice(8)) + ' ' + monthName(chosen.key);
+        ['grid', 'bars', 'ticks'].forEach(function (id) { $(id).innerHTML = ''; });
+        $('bars').classList.toggle('picked', !!chosen);
+        if (max === 0) return;
+
+        var step = stepFor(max);
+        var top = Math.ceil(max / step - 1e-9) * step;
+        for (var line = step; line <= top + step / 2; line += step) {
+          var grid = add($('grid'), 'grid');
+          grid.style.bottom = (line / top) * 100 + '%';
+          var label = document.createElement('span');
+          label.textContent = number(line, step < 1 ? 1 : 0);
+          grid.appendChild(label);
+        }
+        report.bars.forEach(function (bar, index) {
+          var slot = add($('bars'), 'slot' + (chosen === bar ? ' on' : ''));
+          if (bar.value !== null) {
+            if (bar.value > 0) add(slot, 'bar').style.height = 'max(2px, ' + (bar.value / top) * 100 + '%)';
+            slot.title = energy(bar.value);
+            slot.addEventListener('click', function () { picked = picked === bar.key ? null : bar.key; render(); });
+          }
+          add($('ticks'), 'tick', scope === 'year' ? monthName(bar.key).charAt(0) : index === 0 || (index + 1) % 5 === 0 ? String(index + 1) : '');
+        });
+      }
+
+      async function load() {
+        if (document.hidden) return; // no polling while the widget is not on screen
+        var mine = ++request;
+        try {
+          var found = await Homey.api('GET', '/report?scope=' + scope + (period ? '&period=' + period : ''));
+          if (mine !== request) return; // another period was picked meanwhile
+          report = found;
+          $('wrap').classList.remove('stale');
+          render();
+        } catch (error) {
+          if (mine !== request) return;
+          if (report) $('wrap').classList.add('stale');
+          else $('hint').textContent = 'Homey Energy did not answer. Trying again soon.';
+        }
+      }
+
+      function go(nextScope, nextPeriod) {
+        scope = nextScope;
+        period = nextPeriod;
+        picked = null;
+        $('wrap').classList.add('stale');
+        load();
+      }
+      $('previous').addEventListener('click', function () { if (report && report.previous) go(scope, report.previous); });
+      $('next').addEventListener('click', function () { if (report && report.next) go(scope, report.next); });
+      $('month').addEventListener('click', function () { if (scope !== 'month') go('month', null); });
+      $('year').addEventListener('click', function () { if (scope !== 'year') go('year', null); });
+
+      load().finally(function () { Homey.ready(); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+      setInterval(load, 300000); // Homey's report moves slowly and the app keeps it for 5 minutes
+    }
+  </script>
+</body>
+
+</html>

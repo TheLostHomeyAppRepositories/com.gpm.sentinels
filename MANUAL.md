@@ -24,7 +24,7 @@ Sentinels is **read-only**: it never switches anything on or off. It asks for th
 that is the only way to read devices that belong to other apps.
 
 Everything is set up in the app's **Settings** page. From there the app keeps statistics, fires **Flow triggers**
-with ready-made messages, and feeds six **dashboard widgets**. History stays on the Homey, encrypted: every reading in
+with ready-made messages, and feeds seven **dashboard widgets**. History stays on the Homey, encrypted: every reading in
 detail for 7 days, a summary per day for 90 days, and each cycle for a year.
 
 ## Which monitor do I need?
@@ -156,6 +156,7 @@ Widgets work on the Homey mobile app and dashboards, not in the web app.
 | Health | Devices, running now, voltage and groups, each with a light |
 | Watchdogs | Not reporting, unavailable, low battery, with Check now |
 | Voltage | Each phase against its band |
+| Solar | Production per day or per month, from Homey Energy |
 
 ## Problems and bug reports
 

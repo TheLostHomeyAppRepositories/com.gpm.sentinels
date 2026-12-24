@@ -1,0 +1,3 @@
+Scopri cosa fanno davvero i tuoi dispositivi. Sentinels osserva i dispositivi che hai già e ti dice quando un elettrodomestico si avvia o finisce, per quanto tempo ha funzionato e quanta energia ha usato, e quali porte, luci o sensori richiedono la tua attenzione.
+
+Usalo nei Flow, ricevi un messaggio quando la lavatrice ha finito, individua i sensori che non inviano più dati e segui tutto con i widget sulla tua dashboard. Sentinels ha bisogno del permesso di accedere al tuo Homey per leggere i dispositivi delle altre app. Legge soltanto: non controlla mai un dispositivo e non cambia nulla nel tuo Homey.

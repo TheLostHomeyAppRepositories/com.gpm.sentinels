@@ -3,7 +3,8 @@
 `com.gpm.sentinels` ("Sentinels") is a Homey Pro app that observes devices already paired
 to Homey and turns their raw capability events into structured state, incidents, and
 statistics. It never sends a command to any device — the Web API access it holds
-(`homey:manager:api`) is used read-only throughout.
+(`homey:manager:api`) is used read-only throughout. `apiScopes` in the manifest limits it to the five
+read-only scopes the gateway needs (enforced by Homey 13.7.1 and later).
 
 ## 1. Architecture
 
@@ -32,7 +33,7 @@ lib/                      Pure logic and storage (each file has a test)
   message-template.js     %token% rendering with singular/plural support
   time.js                 Timezone-aware local-day helpers and the local time text
 settings/                 Settings UI (tabs: Monitors, Availability, Groups), plain HTML/CSS/JS
-widgets/                  Dashboard widgets: sentinel, overview, timeline, availability (Watchdogs), voltage, health
+widgets/                  Dashboard widgets: sentinel, overview, timeline, availability (Watchdogs), voltage, health, solar
 .homeycompose/            Source of truth for app.json (flow cards, capabilities, api routes)
 test/                     node:test suites (see section 8)
 ```

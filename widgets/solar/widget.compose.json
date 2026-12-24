@@ -1,0 +1,68 @@
+{
+  "name": {
+    "en": "Sentinels Solar",
+    "da": "Sentinels Solenergi",
+    "de": "Sentinels Solar",
+    "es": "Sentinels Solar",
+    "fr": "Sentinels Solaire",
+    "it": "Sentinels Solare",
+    "nl": "Sentinels Zonne-energie",
+    "no": "Sentinels Solenergi",
+    "sv": "Sentinels Solenergi"
+  },
+  "height": 252,
+  "settings": [
+    {
+      "id": "scope",
+      "type": "dropdown",
+      "title": {
+        "en": "Show first",
+        "da": "Vis først",
+        "de": "Zuerst anzeigen",
+        "es": "Mostrar primero",
+        "fr": "Afficher d'abord",
+        "it": "Mostra per primo",
+        "nl": "Eerst tonen",
+        "no": "Vis først",
+        "sv": "Visa först"
+      },
+      "value": "month",
+      "values": [
+        {
+          "id": "month",
+          "title": {
+            "en": "Days of the month",
+            "da": "Månedens dage",
+            "de": "Tage des Monats",
+            "es": "Días del mes",
+            "fr": "Jours du mois",
+            "it": "Giorni del mese",
+            "nl": "Dagen van de maand",
+            "no": "Dagene i måneden",
+            "sv": "Månadens dagar"
+          }
+        },
+        {
+          "id": "year",
+          "title": {
+            "en": "Months of the year",
+            "da": "Årets måneder",
+            "de": "Monate des Jahres",
+            "es": "Meses del año",
+            "fr": "Mois de l'année",
+            "it": "Mesi dell'anno",
+            "nl": "Maanden van het jaar",
+            "no": "Månedene i året",
+            "sv": "Årets månader"
+          }
+        }
+      ]
+    }
+  ],
+  "api": {
+    "getReport": {
+      "method": "GET",
+      "path": "/report"
+    }
+  }
+}

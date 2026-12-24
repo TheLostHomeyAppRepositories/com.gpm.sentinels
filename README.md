@@ -11,7 +11,7 @@ Sentinels watches devices you already own and turns their raw capability updates
 
 ## Permission
 
-Sentinels declares `homey:manager:api`, which Homey shows as a warning because it gives access to the whole Homey Web API. It is needed because an app can read devices that belong to other apps only through it, and it is used for reading alone: `devices.getDevices` / `getDevice`, `zones.getZones`, `insights.getLogEntries`, `system.getInfo` and capability listeners. Nothing in the code sets a capability or creates, changes or deletes anything in your Homey; the source is here to check.
+Sentinels declares `homey:manager:api`, which Homey shows as a warning because it gives access to the whole Homey Web API. It is needed because an app can read devices that belong to other apps only through it, and it is used for reading alone: `devices.getDevices` / `getDevice`, `zones.getZones`, `insights.getLogEntries`, `system.getInfo`, the `energy` reports and capability listeners. The manifest declares only the matching read-only scopes (`apiScopes`), so from Homey 13.7.1 on, Homey itself refuses anything else; older versions ignore them and show the full-access warning. Nothing in the code sets a capability or creates, changes or deletes anything in your Homey; the source is here to check.
 
 ## What it watches
 
@@ -41,7 +41,7 @@ Triggers that describe an event also carry the moment it happened: `timestamp` (
 
 The Settings page has four tabs. **Monitors** lists every monitor as a row — name, live state, key stats, a daily sparkline — with actions to edit, reset history or delete. **Availability** shows the scan tiles, the device list with badges, the per-app list and the watchdog defaults. **Groups** lists the groups with a live "Check now", the state Flow currently holds (and a reset for it if it ever gets stuck) and the add/edit form. **Diagnostics** shows how the app itself is doing (build, database, last save, memory, Homey's CPU and memory warnings, the last error, each monitor's last reading) and copies a short report for a bug report.
 
-Six dashboard widgets (they work in the Homey mobile app and dashboard, not in the web app):
+Seven dashboard widgets (they work in the Homey mobile app and dashboard, not in the web app):
 
 - **Sentinel** — one monitor or group: status, a live session timer, a Today / 7 Days / 30 Days switch, headline numbers and a small chart.
 - **Sentinels Overview** — a compact list of up to five picked items, or every monitor and group at once ("Show every monitor", optionally by kind), problems first; with a title.
@@ -49,6 +49,7 @@ Six dashboard widgets (they work in the Homey mobile app and dashboard, not in t
 - **Sentinels Health** — the state of the house in one card: devices with a problem, monitors running now, voltage out of range and groups in mismatch, each with a coloured light, the names involved and an overall "All good / N need attention".
 - **Sentinels Watchdogs** — tiles for not reporting / unavailable / low battery / OK that filter the list, zone names, a **Check now** button, a title and an "only problems" option.
 - **Sentinels Voltage** — the current reading of each voltage monitor against its configured band.
+- **Sentinels Solar** — solar production per day of a month or per month of a year, every solar panel together, from Homey Energy's own reports; arrows go back in time and a tap on a bar shows its value.
 
 Widget settings (title, picked items, filters) can be changed after the widget is added.
 

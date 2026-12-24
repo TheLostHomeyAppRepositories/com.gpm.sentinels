@@ -1,0 +1,3 @@
+Sieh, was deine Geräte wirklich tun. Sentinels beobachtet die Geräte, die du bereits hast, und sagt dir, wann ein Haushaltsgerät startet oder fertig ist, wie lange es lief und wie viel Energie es verbraucht hat, und welche Türen, Lampen oder Sensoren deine Aufmerksamkeit brauchen.
+
+Nutze es in Flows, erhalte eine Nachricht, wenn die Waschmaschine fertig ist, erkenne Sensoren, die sich nicht mehr melden, und behalte alles mit Widgets auf deinem Dashboard im Blick. Sentinels benötigt Zugriff auf deinen Homey, um Geräte anderer Apps lesen zu können. Es liest nur: Es steuert nie ein Gerät und ändert nichts auf deinem Homey.

@@ -25,7 +25,7 @@ graph TB
     end
     subgraph UI
         Page[settings/ page]
-        Widgets[widgets/ x6]
+        Widgets[widgets/ x7]
     end
     subgraph App
         Api[api.js routes]
@@ -66,7 +66,7 @@ api.js            Settings page routes (route handlers calling homey.app.*)
 lib/              Pure or near-pure logic, no `this`
 lib/app/          Mixins copied onto the App prototype, `this` is the app
 settings/         Settings page (one HTML, one JS closure, one CSS)
-widgets/          availability, health, overview, sentinel, timeline, voltage
+widgets/          availability, health, overview, sentinel, solar, timeline, voltage
 locales/          App's own message wording, 10 languages
 i18n/manifest/    Flow card and widget translations, one table per language; npm run i18n writes them into the JSONs
 test/             node:test suite; settings-harness/ runs Settings in jsdom
@@ -172,6 +172,7 @@ Each has `api.js`, `widget.compose.json`, `public/index.html`, and light and dar
 | `availability` | Watchdogs, tiles, Check now | `getWatchdogsWidgetSummary`, `checkWatchdogsNow` |
 | `health` | Overall status rows | `getHealthWidgetSummary` |
 | `voltage` | Voltage per monitor | `getVoltageWidgetSummary` |
+| `solar` | Solar production per day or month, from Homey Energy reports (polls every 5 min) | `getSolarWidgetSummary` |
 | `timeline` | Recent events | `getRecentEvents(50)` |
 
 ### Flow cards: `.homeycompose/flow/`

@@ -1,7 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { watchdogsWidgetSummary, voltageWidgetSummary } = require('../lib/widget-summaries');
+const { fakeApp } = require('./helpers/fake-app');
+const { watchdogsWidgetSummary, voltageWidgetSummary, solarWidgetSummary } = require('../lib/widget-summaries');
 
 test('watchdogs: the ones that are down come first, with how long and why, then the rest by name', () => {
   const now = 1_000_000;
@@ -76,4 +77,32 @@ test('health: nothing configured gives no rows, and long lists are cut to three 
   assert.deepEqual(healthWidgetSummary({}), { level: 'good', attentionCount: 0, scanning: false, rows: [] });
   const many = healthWidgetSummary({ scan: { monitored: 9, problems: ['e', 'd', 'c', 'b', 'a'].map((name) => ({ name, reason: 'stale' })) } });
   assert.deepEqual([many.rows[0].names, many.rows[0].more], [['a', 'b', 'c'], 2]);
+});
+
+test('solar: one bar per day in order, a day without data stays null, and the neighbours are the periods Homey keeps', () => {
+  const day = (value) => ({ electricity: { generatedPeriod: value } });
+  const report = { electricity: { generatedPeriod: 30.5 }, subReports: { '2026-12-02': day(0), '2026-12-01': day(30.5), '2026-12-03': day(null) } };
+  const summary = solarWidgetSummary(report, 'month', '2026-12', ['2026-10', '2026-12']);
+  assert.deepEqual(summary.bars, [{ key: '2026-12-01', value: 30.5 }, { key: '2026-12-02', value: 0 }, { key: '2026-12-03', value: null }]);
+  assert.deepEqual([summary.total, summary.previous, summary.next], [30.5, '2026-10', null]);
+});
+
+test('solar: asks Homey once per period while cached, falls back to a period that exists, and forgets a failure', async () => {
+  const asked = []; let fail = true;
+  const app = fakeApp({ gateway: {
+    getEnergyReportPeriods: async () => ({ month: ['2020-01', '2020-02'], year: ['2020'] }),
+    getEnergyReport: async (scope, period) => { asked.push(`${scope} ${period}`); if (fail) throw new Error('busy'); return { electricity: { generatedPeriod: 1 }, subReports: {} }; }
+  } });
+  await assert.rejects(app.getSolarWidgetSummary('month', '2020-01'), /busy/);
+  fail = false;
+  assert.equal((await app.getSolarWidgetSummary('month', '2020-01')).next, '2020-02');
+  await app.getSolarWidgetSummary('month', '2020-01');
+  assert.equal((await app.getSolarWidgetSummary('month', '../devices')).period, '2020-02');
+  assert.equal((await app.getSolarWidgetSummary('year')).period, '2020');
+  assert.deepEqual(asked, ['month 2020-01', 'month 2020-01', 'month 2020-02', 'year 2020']);
+});
+
+test('solar: a Homey without any energy report gives an empty summary', async () => {
+  const app = fakeApp({ gateway: { getEnergyReportPeriods: async () => ({ month: [], year: [] }) } });
+  assert.deepEqual(await app.getSolarWidgetSummary('month'), { scope: 'month', period: null, previous: null, next: null, total: null, bars: [] });
 });
