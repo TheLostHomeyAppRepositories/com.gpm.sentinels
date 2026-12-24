@@ -64,8 +64,7 @@ chose (see [Messages and language](#messages-and-language)).
 - **Voltage**: set a minimum and maximum. A run of bad readings is one incident: one trigger when it starts, one
   with min, max and duration when it ends.
 - **Temperature**: set a minimum, a maximum or both. It alerts after 30 minutes outside, so an opened door does not
-  count. After 3 hours without a reading it says so instead of trusting the old value: cold empties a battery fast, so a
-  thermometer in a freezer can stop. Both times can be changed.
+  count. After 3 hours without a reading it says so instead of trusting the old value. Both times can be changed.
 - **Groups**: two or more doors, lights, switches, valves or garage doors with an expected state. Fires the moment
   one member is wrong, and again when all are right.
 - **Availability**: checks every device once an hour: not reporting, unavailable, low battery. Add a **watchdog**
@@ -119,7 +118,7 @@ so you are told about the unusual and not about every event.
 | A sensor stopped sending values | Condition **Has a reading in the last minutes** | When a timed Flow checks |
 | Voltage out of range | Triggers **Undervoltage** / **Overvoltage detected** | At once |
 | Fridge or freezer too warm | Trigger **Temperature out of range** | After the time you set, 30 min by default |
-| A thermometer with a flat battery | Trigger **Temperature sensor stopped reporting** | After the time you set, 3 h by default |
+| A thermometer that stopped sending readings | Trigger **Temperature sensor stopped reporting** | After the time you set, 3 h by default |
 | A door left open, a light left on | Trigger **Group mismatch detected** | At once |
 | A device dead or its battery low | **A device needs attention**, or a watchdog's triggers | At the next scan |
 

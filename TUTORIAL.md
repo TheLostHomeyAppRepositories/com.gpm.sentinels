@@ -7,7 +7,7 @@ example, so they are what a real device with those readings gives; yours will di
 
 Names used below (all invented): a well pump **"Bomba do poço"** on an energy meter, a door sensor
 **"Porta da frente"**, a three-phase meter with a monitor per phase (**"Voltagem Fase A"**), a group
-**"Portas e janelas"**.
+**"Portas e janelas"**, a rain sensor **"Rain"** and two thermometers, **"Fridge"** and **"Freezer"**.
 
 ## 0. Reading tokens: four rules
 
@@ -138,6 +138,24 @@ If the sensor's device also reports power or energy, those tokens are filled in 
 **Get state statistics** gives `cycle_count`, `true_duration` / `false_duration` (seconds), their labels,
 the median and percentiles and the trend, with the same rules as section 2.
 
+### Rain: the same monitor, another type of sensor
+
+**Set up.** **Add state monitor**, device: the rain sensor. *Type of sensor* is already on rain, so the labels (`Raining` / `Dry`)
+and both messages are filled in, in your *Default message language*. The other types are open / closed, on / off and your own words.
+
+**Sample run.** It rains from 11:00 to 11:25 and from 13:00 to 14:20.
+
+| Moment | Card | Tokens |
+|---|---|---|
+| 11:00 | **State session started** | `label` = `Raining`, `message` = `It started raining (Rain)` |
+| 11:25 | **State session finished** | `label` = `Dry`, `duration` = `1500`, `duration_human` = `25 min`, `count` = `1`, `message` = `It stopped raining after 25 min (1 today)` |
+| 14:20 | **State session finished** | `duration` = `4800`, `duration_human` = `1 h 20 min`, `count` = `2`, `message` = `It stopped raining after 1 h 20 min (2 today)` |
+
+With *Português* the last message is `Parou de chover depois de 1 h 20 min (2 hoje)`.
+
+**How much did it rain today?** **Get state statistics** (Advanced Flow), period `today`: `cycle_count` = `2` and `true_duration` = `6300`
+seconds, which is 1 h 45 min. It counts time, not millimetres.
+
 ## 4. Voltage: one monitor per phase
 
 **Set up.** Settings → Monitors → Voltage → **Add voltage monitor** (device: the meter, capability `Voltage Phase A`). The range depends on
@@ -155,6 +173,19 @@ A long excursion is **one** incident: one "detected" when it starts and one "ret
 ends, with the whole episode's range. In "returned to normal", `min_voltage` / `max_voltage` / `average_voltage`
 describe the **episode** (the bad readings), not the readings around it. Returning to normal waits for the
 reading to stay in range for the monitor's stabilization window before closing the episode.
+
+**One Flow for the three phases.** Choose **Any voltage monitor** in the card instead of a phase. An Advanced Flow with three
+triggers then covers every phase, and any voltage monitor you add later:
+
+| When | Then: *Create a Timeline notification* |
+|---|---|
+| **Overvoltage detected** · Any voltage monitor | `⚡ [Message] ([Time])` |
+| **Undervoltage detected** · Any voltage monitor | `🔻 [Message] ([Time])` |
+| **Voltage returned to normal** · Any voltage monitor | `✅ [Message]` |
+
+The message starts with the monitor's name, so you still see which phase it was. The Flow runs once per monitor: two phases out of
+range give two notifications. *Any* only means every monitor of that kind; for two phases out of three, use one trigger per phase,
+each with its own notification.
 
 **Power and energy in a voltage message.** If the same device also reports power (and energy), a voltage
 message can use `%power%` and `%energy%` — useful on a combined energy meter:
@@ -190,7 +221,46 @@ The last row is the mistake to avoid: two different kinds of reading, so the num
 
 "More than" is strict, so identical readings are never "more than 0 %" apart.
 
-## 5. Groups: are all the doors closed?
+## 5. Temperature: a fridge and a freezer
+
+**Set up.** Settings → Monitors → Temperature → **Add temperature monitor**, once per thermometer. A minimum, a maximum or both: here only a
+maximum, `8` °C for the fridge and `-12` °C for the freezer. The two times keep their defaults: alert after `30` minutes outside,
+"no reading" after `180` minutes.
+
+**The fridge.** Readings: 4.2 °C at 10:00, 9.1 at 10:20 (door open), 5 at 10:30, then 8.6 at 11:00, 10.2 at 11:15, 11.4 at 11:30, 7.4 at
+12:00 and 5 at 12:30.
+
+| Moment | Card | Tokens |
+|---|---|---|
+| 10:20 | none | above 8 °C for only 10 minutes, so no alert |
+| 11:30 | **Temperature out of range** | `event_type` = `TOO_WARM`, `temperature` = `11.4`, `limit` = `8`, `duration` = `1800`, `duration_human` = `30 min`, `message` = `Fridge is too warm - 11.4 °C (limit 8 °C).` |
+| 12:00 | **Temperature returned to normal** | `event_type` = `TOO_WARM`, `temperature` = `7.4`, `min_temperature` = `8.6`, `max_temperature` = `11.4`, `duration` = `3600`, `duration_human` = `1 h 0 min`, `message` = `Fridge is back to normal after 1 h 0 min (8.6 to 11.4 °C).` |
+
+The duration counts from the first reading outside (11:00), not from the alert. `min_temperature` and `max_temperature` describe the
+readings outside the limit.
+
+**Get temperature statistics** (Advanced Flow), period `today`, at 13:00: `average_temperature` = `7.807`, `min_temperature` = `4.2`,
+`max_temperature` = `11.4`, `too_warm_count` = `1`, `too_cold_count` = `0`, `outside_duration` = `4200`. That is 70 minutes: the alert's hour
+plus the 10 minutes of the open door, which count as time outside but not as an alert. The average is weighted by time.
+
+**The freezer, and a sensor that goes quiet.** A thermometer can stop sending readings. Here: -18.4 °C at
+10:00 and -18.1 at 10:30, then nothing.
+
+| Moment | Card | Tokens |
+|---|---|---|
+| 13:31 | **Temperature sensor stopped reporting** | `temperature` = `-18.1`, `last_reading` = `2026-12-20 10:30:00`, `duration_human` = `3 h 1 min`, `message` = `Freezer has sent no reading for 3 h 1 min (last: -18.1 °C). Check the sensor's battery.` |
+
+From then on the monitor shows *No reading*: the old value starts no alert, and the silent hours are in no statistic.
+
+**One Flow for all of them, on your phone.** An Advanced Flow with **Any temperature monitor** in the three triggers:
+
+| When | Then: *Send a push notification* |
+|---|---|
+| **Temperature out of range** | `🌡️ [Message]` |
+| **Temperature returned to normal** | `✅ [Message]` |
+| **Temperature sensor stopped reporting** | `🔋 [Message]` |
+
+## 6. Groups: are all the doors closed?
 
 **Set up.** Settings → Groups → new group **"Portas e janelas"**, type *Contact (doors/windows)*, expected
 *closed*, three devices. Then **Group mismatch detected** / **Group matched again** triggers, the condition
@@ -200,7 +270,7 @@ The three message boxes are the sentence for 0, 1 and several mismatches. *Fill 
 type* fills them in the *Default message language* chosen under Settings → Monitors → Message format (Same as
 Homey, English, Português, Nederlands, Deutsch, Français, Italiano, Svenska, Norsk, Español or Dansk; Homey's
 own language when it is left on *Same as Homey*, English if the app has no wording for it), and only when you
-click it, never over text you wrote. The same language is what a **new** Activity, State or Voltage monitor
+click it, never over text you wrote. The same language is what a **new** Activity, State, Voltage or Temperature monitor
 starts with; monitors that already exist keep their text.
 Placeholders: `%group%`, `%count%`, `%items%` and `%count:mismatch|mismatches%`.
 
@@ -227,7 +297,7 @@ many: Há %count% itens abertos: %items%.
 `mismatch_list` and `message`; **Get group statistics** returns `mismatch_seconds`,
 `mismatch_duration_human` and `check_count` (an estimate from the 5-minute poll, not an exact stopwatch).
 
-## 6. Availability
+## 7. Availability
 
 Nothing to set up for the scan; add a watchdog to a device you want its own limit and Flow for.
 
@@ -240,7 +310,7 @@ Nothing to set up for the scan; add a watchdog to a device you want its own limi
 
 The `message` of these cards, the timeline entries and the *Threshold calibrated* message are in the *Default message language* (Settings → Monitors → Message format), so a text-to-speech or a notification can use them as they are. The examples above are with *Português*.
 
-## 7. Placeholders inside message templates
+## 8. Placeholders inside message templates
 
 | Monitor | Placeholders |
 |---|---|
@@ -253,7 +323,7 @@ The `message` of these cards, the timeline entries and the *Threshold calibrated
 A placeholder that does not apply to that message renders as nothing. One switch in Settings (message
 format) turns `1.5 kWh` into `1,5 kWh` in messages.
 
-## 8. If something looks wrong
+## 9. If something looks wrong
 
 - **A number token is `0`** — there is no data for it yet (a period with no cycles, a device without current).
 - **A number has many decimals in a Flow** — rounding happens as the token leaves the app; a Flow saved before

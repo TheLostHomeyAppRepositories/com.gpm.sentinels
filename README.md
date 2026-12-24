@@ -4,7 +4,7 @@ Sentinels watches devices you already own and turns their raw capability updates
 
 - **[MANUAL.md](MANUAL.md)** — mini manual: start here. Which monitor to use, a first monitor in two minutes, Flows, alerts for the unusual.
 - **[HOWTO.md](HOWTO.md)** — usage guide: how to set up each monitor type via Flow cards.
-- **[TUTORIAL.md](TUTORIAL.md)** — worked examples with the tokens and messages you should get back, for a pump, a door, a voltage phase, a group and availability.
+- **[TUTORIAL.md](TUTORIAL.md)** — worked examples with the tokens and messages you should get back, for a pump, a door, rain, voltage phases, a fridge and freezer, a group and availability.
 - **[SPEC.md](SPEC.md)** — technical specification: architecture, data model, retention, design decisions.
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** — how to run, change and test the app, and the rules that keep it light.
 - **[TODO.md](TODO.md)** — what is pending, what still needs checking on a real Homey, and what was decided against.
