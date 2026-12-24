@@ -46,5 +46,8 @@
   },
   "1.0.15": {
     "en": "Fixes a crash after the app had been stopped for several days: condensing a long history into daily summaries could take Homey over its memory limit. That step is now about ten times faster and uses far less memory. The app page now links to its topic on the Homey Community forum, for questions and feedback."
+  },
+  "1.0.16": {
+    "en": "New Temperature monitor for a fridge, freezer or room: set a minimum, a maximum or both. It alerts only after the time you choose (30 minutes by default), so an opened door does not count, and it tells you when the sensor stops reporting, for example because the cold flattened its battery. With Flow cards, statistics and a Temperature widget. State monitors now ask for the type of sensor (open/closed, on/off or rain) and fill in the texts for you. New Solar widget: production per day of the month or per month of the year, from Homey Energy. The app now asks for read-only access to your Homey; Homey applies this from version 13.7.1."
   }
 }

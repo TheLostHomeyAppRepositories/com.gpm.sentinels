@@ -1,0 +1,216 @@
+{
+  "title": {
+    "en": "Temperature out of range",
+    "da": "Temperatur uden for grænserne",
+    "de": "Temperatur außerhalb des Bereichs",
+    "es": "Temperatura fuera de rango",
+    "fr": "Température hors limites",
+    "it": "Temperatura fuori intervallo",
+    "nl": "Temperatuur buiten bereik",
+    "no": "Temperatur utenfor grensene",
+    "sv": "Temperatur utanför gränserna"
+  },
+  "titleFormatted": {
+    "en": "Temperature out of range ([[monitor]])",
+    "da": "Temperatur uden for grænserne ([[monitor]])",
+    "de": "Temperatur außerhalb des Bereichs ([[monitor]])",
+    "es": "Temperatura fuera de rango ([[monitor]])",
+    "fr": "Température hors limites ([[monitor]])",
+    "it": "Temperatura fuori intervallo ([[monitor]])",
+    "nl": "Temperatuur buiten bereik ([[monitor]])",
+    "no": "Temperatur utenfor grensene ([[monitor]])",
+    "sv": "Temperatur utanför gränserna ([[monitor]])"
+  },
+  "hint": {
+    "en": "Runs when a temperature monitor has been outside its limits for the time set in Settings.",
+    "da": "Kører, når en temperaturmonitor har været uden for grænserne i den tid, der er valgt i indstillingerne.",
+    "de": "Läuft, wenn ein Temperaturmonitor so lange außerhalb seiner Grenzen war, wie in den Einstellungen festgelegt.",
+    "es": "Se ejecuta cuando un monitor de temperatura lleva fuera de sus límites el tiempo fijado en los ajustes.",
+    "fr": "Se déclenche quand un moniteur de température est hors de ses limites depuis la durée choisie dans les réglages.",
+    "it": "Si attiva quando un monitor di temperatura è fuori dai limiti per il tempo scelto nelle impostazioni.",
+    "nl": "Start wanneer een temperatuurmonitor zo lang buiten de grenzen is als in de instellingen staat.",
+    "no": "Kjører når en temperaturmonitor har vært utenfor grensene så lenge som valgt i innstillingene.",
+    "sv": "Körs när en temperaturövervakare har varit utanför gränserna så länge som valts i inställningarna."
+  },
+  "args": [
+    {
+      "name": "monitor",
+      "type": "autocomplete",
+      "required": true,
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      },
+      "hint": {
+        "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
+        "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
+        "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
+        "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
+        "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
+        "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
+        "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
+        "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
+        "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "nl": "Apparaat",
+        "no": "Enhet",
+        "sv": "Enhet"
+      }
+    },
+    {
+      "name": "monitor",
+      "type": "string",
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      }
+    },
+    {
+      "name": "event_type",
+      "type": "string",
+      "title": {
+        "en": "Event (TOO_WARM/TOO_COLD)",
+        "da": "Hændelse (TOO_WARM/TOO_COLD)",
+        "de": "Ereignis (TOO_WARM/TOO_COLD)",
+        "es": "Evento (TOO_WARM/TOO_COLD)",
+        "fr": "Événement (TOO_WARM/TOO_COLD)",
+        "it": "Evento (TOO_WARM/TOO_COLD)",
+        "nl": "Gebeurtenis (TOO_WARM/TOO_COLD)",
+        "no": "Hendelse (TOO_WARM/TOO_COLD)",
+        "sv": "Händelse (TOO_WARM/TOO_COLD)"
+      }
+    },
+    {
+      "name": "temperature",
+      "type": "number",
+      "title": {
+        "en": "Temperature (°C)",
+        "da": "Temperatur (°C)",
+        "de": "Temperatur (°C)",
+        "es": "Temperatura (°C)",
+        "fr": "Température (°C)",
+        "it": "Temperatura (°C)",
+        "nl": "Temperatuur (°C)",
+        "no": "Temperatur (°C)",
+        "sv": "Temperatur (°C)"
+      }
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "title": {
+        "en": "Limit (°C)",
+        "da": "Grænse (°C)",
+        "de": "Grenze (°C)",
+        "es": "Límite (°C)",
+        "fr": "Limite (°C)",
+        "it": "Limite (°C)",
+        "nl": "Grens (°C)",
+        "no": "Grense (°C)",
+        "sv": "Gräns (°C)"
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "title": {
+        "en": "Duration (seconds)",
+        "da": "Varighed (sekunder)",
+        "de": "Dauer (Sekunden)",
+        "es": "Duración (segundos)",
+        "fr": "Durée (secondes)",
+        "it": "Durata (secondi)",
+        "nl": "Duur (seconden)",
+        "no": "Varighet (sekunder)",
+        "sv": "Tid (sekunder)"
+      }
+    },
+    {
+      "name": "duration_human",
+      "type": "string",
+      "title": {
+        "en": "Duration",
+        "da": "Varighed",
+        "de": "Dauer",
+        "es": "Duración",
+        "fr": "Durée",
+        "it": "Durata",
+        "nl": "Duur",
+        "no": "Varighet",
+        "sv": "Tid"
+      }
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "title": {
+        "en": "Time (local)",
+        "da": "Tid (lokal)",
+        "de": "Zeit (lokal)",
+        "es": "Hora (local)",
+        "fr": "Heure (locale)",
+        "it": "Ora (locale)",
+        "nl": "Tijd (lokaal)",
+        "no": "Tid (lokal)",
+        "sv": "Tid (lokal)"
+      }
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "title": {
+        "en": "Timestamp",
+        "da": "Tidsstempel",
+        "de": "Zeitstempel",
+        "es": "Marca de tiempo",
+        "fr": "Horodatage",
+        "it": "Data e ora",
+        "nl": "Tijdstempel",
+        "no": "Tidsstempel",
+        "sv": "Tidsstämpel"
+      }
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "da": "Besked",
+        "de": "Nachricht",
+        "es": "Mensaje",
+        "fr": "Message",
+        "it": "Messaggio",
+        "nl": "Bericht",
+        "no": "Melding",
+        "sv": "Meddelande"
+      }
+    }
+  ]
+}

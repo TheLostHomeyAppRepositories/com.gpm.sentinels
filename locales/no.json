@@ -67,6 +67,12 @@
     "overvoltage": "%monitor% har overspenning - %voltage% V.",
     "normalized": "%monitor% normalisert etter %duration_human% (min %min_voltage% V, maks %max_voltage% V)."
   },
+  "temperatureMessageDefaults": {
+    "tooWarm": "%monitor% er for varm - %temperature% °C (grense %limit% °C).",
+    "tooCold": "%monitor% er for kald - %temperature% °C (grense %limit% °C).",
+    "normalized": "%monitor% er normal igjen etter %duration_human% (%min_temperature% til %max_temperature% °C).",
+    "silent": "%monitor% har ikke sendt noen måling på %duration_human% (siste: %temperature% °C). Sjekk batteriet i sensoren."
+  },
   "activityMessageDefaults": {
     "started": "%monitor% ble slått på (%power% W)",
     "finished": "%monitor% ble slått av - %duration_human%, %energy% kWh (%count% i dag)"
@@ -74,6 +80,22 @@
   "stateMessageDefaults": {
     "started": "%monitor% er nå %label%",
     "finished": "%monitor% er nå %label% (%count% i dag)"
+  },
+  "stateTypes": {
+    "open": {
+      "true": "Åpen",
+      "false": "Lukket"
+    },
+    "onoff": {
+      "true": "På",
+      "false": "Av"
+    },
+    "rain": {
+      "true": "Regn",
+      "false": "Tørt",
+      "started": "Det begynte å regne (%monitor%)",
+      "finished": "Det sluttet å regne etter %duration_human% (%count% i dag)"
+    }
   },
   "usagePatternMessages": {
     "summary": "Dag med mest bruk av %monitor%: %weekday% (%weekday_share% av bruken), travleste time rundt %hour%; %day_share% av tiden på ligger mellom 06:00 og 22:00.",
@@ -112,7 +134,9 @@
     "periodMonth": "siste 30 dager",
     "activity": "%monitor% (%period%): sykluser %cycles%, energi %energy%, aktiv %active%.",
     "voltage": "%monitor% (%period%): snitt %average% V, område %min%-%max% V, hendelser %incidents%.",
-    "state": "%monitor% (%period%): økter %sessions%, %label% %duration%."
+    "state": "%monitor% (%period%): økter %sessions%, %label% %duration%.",
+    "temperature": "%monitor% (%period%): snitt %average% °C, fra %min% til %max% °C, utenfor grensene %outside%.",
+    "temperatureNone": "%monitor% (%period%): ingen måling."
   },
   "anyChoice": {
     "activity": "Hvilken som helst aktivitetsmonitor",
@@ -121,7 +145,8 @@
     "monitor": "Hvilken som helst monitor",
     "device": "Hvilken som helst overvåket enhet",
     "group": "Hvilken som helst gruppe",
-    "description": "Gjelder alle"
+    "description": "Gjelder alle",
+    "temperature": "Enhver temperaturmonitor"
   },
   "settingsLanguage": "no"
 }

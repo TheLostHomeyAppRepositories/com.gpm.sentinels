@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.gpm.sentinels",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -182,6 +182,30 @@
     "updateVoltageMonitorMessages": {
       "method": "PUT",
       "path": "/voltage-monitors/:id/messages"
+    },
+    "getTemperatureMonitorsSummary": {
+      "method": "GET",
+      "path": "/temperature-monitors"
+    },
+    "createTemperatureMonitor": {
+      "method": "POST",
+      "path": "/temperature-monitors"
+    },
+    "deleteTemperatureMonitor": {
+      "method": "DELETE",
+      "path": "/temperature-monitors/:id"
+    },
+    "resetTemperatureMonitor": {
+      "method": "POST",
+      "path": "/temperature-monitors/:id/reset"
+    },
+    "updateTemperatureMonitor": {
+      "method": "PUT",
+      "path": "/temperature-monitors/:id"
+    },
+    "updateTemperatureMonitorMessages": {
+      "method": "PUT",
+      "path": "/temperature-monitors/:id/messages"
     },
     "createGroup": {
       "method": "POST",
@@ -2869,6 +2893,646 @@
       },
       {
         "title": {
+          "en": "Temperature out of range",
+          "da": "Temperatur uden for grænserne",
+          "de": "Temperatur außerhalb des Bereichs",
+          "es": "Temperatura fuera de rango",
+          "fr": "Température hors limites",
+          "it": "Temperatura fuori intervallo",
+          "nl": "Temperatuur buiten bereik",
+          "no": "Temperatur utenfor grensene",
+          "sv": "Temperatur utanför gränserna"
+        },
+        "titleFormatted": {
+          "en": "Temperature out of range ([[monitor]])",
+          "da": "Temperatur uden for grænserne ([[monitor]])",
+          "de": "Temperatur außerhalb des Bereichs ([[monitor]])",
+          "es": "Temperatura fuera de rango ([[monitor]])",
+          "fr": "Température hors limites ([[monitor]])",
+          "it": "Temperatura fuori intervallo ([[monitor]])",
+          "nl": "Temperatuur buiten bereik ([[monitor]])",
+          "no": "Temperatur utenfor grensene ([[monitor]])",
+          "sv": "Temperatur utanför gränserna ([[monitor]])"
+        },
+        "hint": {
+          "en": "Runs when a temperature monitor has been outside its limits for the time set in Settings.",
+          "da": "Kører, når en temperaturmonitor har været uden for grænserne i den tid, der er valgt i indstillingerne.",
+          "de": "Läuft, wenn ein Temperaturmonitor so lange außerhalb seiner Grenzen war, wie in den Einstellungen festgelegt.",
+          "es": "Se ejecuta cuando un monitor de temperatura lleva fuera de sus límites el tiempo fijado en los ajustes.",
+          "fr": "Se déclenche quand un moniteur de température est hors de ses limites depuis la durée choisie dans les réglages.",
+          "it": "Si attiva quando un monitor di temperatura è fuori dai limiti per il tempo scelto nelle impostazioni.",
+          "nl": "Start wanneer een temperatuurmonitor zo lang buiten de grenzen is als in de instellingen staat.",
+          "no": "Kjører når en temperaturmonitor har vært utenfor grensene så lenge som valgt i innstillingene.",
+          "sv": "Körs när en temperaturövervakare har varit utanför gränserna så länge som valts i inställningarna."
+        },
+        "args": [
+          {
+            "name": "monitor",
+            "type": "autocomplete",
+            "required": true,
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            },
+            "hint": {
+              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
+              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
+              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
+              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
+              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
+              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
+              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
+              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
+              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "device",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "nl": "Apparaat",
+              "no": "Enhet",
+              "sv": "Enhet"
+            }
+          },
+          {
+            "name": "monitor",
+            "type": "string",
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            }
+          },
+          {
+            "name": "event_type",
+            "type": "string",
+            "title": {
+              "en": "Event (TOO_WARM/TOO_COLD)",
+              "da": "Hændelse (TOO_WARM/TOO_COLD)",
+              "de": "Ereignis (TOO_WARM/TOO_COLD)",
+              "es": "Evento (TOO_WARM/TOO_COLD)",
+              "fr": "Événement (TOO_WARM/TOO_COLD)",
+              "it": "Evento (TOO_WARM/TOO_COLD)",
+              "nl": "Gebeurtenis (TOO_WARM/TOO_COLD)",
+              "no": "Hendelse (TOO_WARM/TOO_COLD)",
+              "sv": "Händelse (TOO_WARM/TOO_COLD)"
+            }
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)",
+              "da": "Temperatur (°C)",
+              "de": "Temperatur (°C)",
+              "es": "Temperatura (°C)",
+              "fr": "Température (°C)",
+              "it": "Temperatura (°C)",
+              "nl": "Temperatuur (°C)",
+              "no": "Temperatur (°C)",
+              "sv": "Temperatur (°C)"
+            }
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "title": {
+              "en": "Limit (°C)",
+              "da": "Grænse (°C)",
+              "de": "Grenze (°C)",
+              "es": "Límite (°C)",
+              "fr": "Limite (°C)",
+              "it": "Limite (°C)",
+              "nl": "Grens (°C)",
+              "no": "Grense (°C)",
+              "sv": "Gräns (°C)"
+            }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (seconds)",
+              "da": "Varighed (sekunder)",
+              "de": "Dauer (Sekunden)",
+              "es": "Duración (segundos)",
+              "fr": "Durée (secondes)",
+              "it": "Durata (secondi)",
+              "nl": "Duur (seconden)",
+              "no": "Varighet (sekunder)",
+              "sv": "Tid (sekunder)"
+            }
+          },
+          {
+            "name": "duration_human",
+            "type": "string",
+            "title": {
+              "en": "Duration",
+              "da": "Varighed",
+              "de": "Dauer",
+              "es": "Duración",
+              "fr": "Durée",
+              "it": "Durata",
+              "nl": "Duur",
+              "no": "Varighet",
+              "sv": "Tid"
+            }
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "title": {
+              "en": "Time (local)",
+              "da": "Tid (lokal)",
+              "de": "Zeit (lokal)",
+              "es": "Hora (local)",
+              "fr": "Heure (locale)",
+              "it": "Ora (locale)",
+              "nl": "Tijd (lokaal)",
+              "no": "Tid (lokal)",
+              "sv": "Tid (lokal)"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "string",
+            "title": {
+              "en": "Timestamp",
+              "da": "Tidsstempel",
+              "de": "Zeitstempel",
+              "es": "Marca de tiempo",
+              "fr": "Horodatage",
+              "it": "Data e ora",
+              "nl": "Tijdstempel",
+              "no": "Tidsstempel",
+              "sv": "Tidsstämpel"
+            }
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "da": "Besked",
+              "de": "Nachricht",
+              "es": "Mensaje",
+              "fr": "Message",
+              "it": "Messaggio",
+              "nl": "Bericht",
+              "no": "Melding",
+              "sv": "Meddelande"
+            }
+          }
+        ],
+        "id": "temperature_out_of_range"
+      },
+      {
+        "title": {
+          "en": "Temperature returned to normal",
+          "da": "Temperaturen er normal igen",
+          "de": "Temperatur wieder normal",
+          "es": "La temperatura volvió a la normalidad",
+          "fr": "Température revenue à la normale",
+          "it": "Temperatura tornata normale",
+          "nl": "Temperatuur weer normaal",
+          "no": "Temperaturen er normal igjen",
+          "sv": "Temperaturen är normal igen"
+        },
+        "titleFormatted": {
+          "en": "Temperature returned to normal ([[monitor]])",
+          "da": "Temperaturen er normal igen ([[monitor]])",
+          "de": "Temperatur wieder normal ([[monitor]])",
+          "es": "La temperatura volvió a la normalidad ([[monitor]])",
+          "fr": "Température revenue à la normale ([[monitor]])",
+          "it": "Temperatura tornata normale ([[monitor]])",
+          "nl": "Temperatuur weer normaal ([[monitor]])",
+          "no": "Temperaturen er normal igjen ([[monitor]])",
+          "sv": "Temperaturen är normal igen ([[monitor]])"
+        },
+        "args": [
+          {
+            "name": "monitor",
+            "type": "autocomplete",
+            "required": true,
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            },
+            "hint": {
+              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
+              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
+              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
+              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
+              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
+              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
+              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
+              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
+              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "device",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "nl": "Apparaat",
+              "no": "Enhet",
+              "sv": "Enhet"
+            }
+          },
+          {
+            "name": "monitor",
+            "type": "string",
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            }
+          },
+          {
+            "name": "event_type",
+            "type": "string",
+            "title": {
+              "en": "Event (TOO_WARM/TOO_COLD)",
+              "da": "Hændelse (TOO_WARM/TOO_COLD)",
+              "de": "Ereignis (TOO_WARM/TOO_COLD)",
+              "es": "Evento (TOO_WARM/TOO_COLD)",
+              "fr": "Événement (TOO_WARM/TOO_COLD)",
+              "it": "Evento (TOO_WARM/TOO_COLD)",
+              "nl": "Gebeurtenis (TOO_WARM/TOO_COLD)",
+              "no": "Hendelse (TOO_WARM/TOO_COLD)",
+              "sv": "Händelse (TOO_WARM/TOO_COLD)"
+            }
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)",
+              "da": "Temperatur (°C)",
+              "de": "Temperatur (°C)",
+              "es": "Temperatura (°C)",
+              "fr": "Température (°C)",
+              "it": "Temperatura (°C)",
+              "nl": "Temperatuur (°C)",
+              "no": "Temperatur (°C)",
+              "sv": "Temperatur (°C)"
+            }
+          },
+          {
+            "name": "min_temperature",
+            "type": "number",
+            "title": {
+              "en": "Minimum temperature (°C)",
+              "da": "Laveste temperatur (°C)",
+              "de": "Minimale Temperatur (°C)",
+              "es": "Temperatura mínima (°C)",
+              "fr": "Température minimale (°C)",
+              "it": "Temperatura minima (°C)",
+              "nl": "Minimumtemperatuur (°C)",
+              "no": "Laveste temperatur (°C)",
+              "sv": "Lägsta temperatur (°C)"
+            }
+          },
+          {
+            "name": "max_temperature",
+            "type": "number",
+            "title": {
+              "en": "Maximum temperature (°C)",
+              "da": "Højeste temperatur (°C)",
+              "de": "Maximale Temperatur (°C)",
+              "es": "Temperatura máxima (°C)",
+              "fr": "Température maximale (°C)",
+              "it": "Temperatura massima (°C)",
+              "nl": "Maximumtemperatuur (°C)",
+              "no": "Høyeste temperatur (°C)",
+              "sv": "Högsta temperatur (°C)"
+            }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (seconds)",
+              "da": "Varighed (sekunder)",
+              "de": "Dauer (Sekunden)",
+              "es": "Duración (segundos)",
+              "fr": "Durée (secondes)",
+              "it": "Durata (secondi)",
+              "nl": "Duur (seconden)",
+              "no": "Varighet (sekunder)",
+              "sv": "Tid (sekunder)"
+            }
+          },
+          {
+            "name": "duration_human",
+            "type": "string",
+            "title": {
+              "en": "Duration",
+              "da": "Varighed",
+              "de": "Dauer",
+              "es": "Duración",
+              "fr": "Durée",
+              "it": "Durata",
+              "nl": "Duur",
+              "no": "Varighet",
+              "sv": "Tid"
+            }
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "title": {
+              "en": "Time (local)",
+              "da": "Tid (lokal)",
+              "de": "Zeit (lokal)",
+              "es": "Hora (local)",
+              "fr": "Heure (locale)",
+              "it": "Ora (locale)",
+              "nl": "Tijd (lokaal)",
+              "no": "Tid (lokal)",
+              "sv": "Tid (lokal)"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "string",
+            "title": {
+              "en": "Timestamp",
+              "da": "Tidsstempel",
+              "de": "Zeitstempel",
+              "es": "Marca de tiempo",
+              "fr": "Horodatage",
+              "it": "Data e ora",
+              "nl": "Tijdstempel",
+              "no": "Tidsstempel",
+              "sv": "Tidsstämpel"
+            }
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "da": "Besked",
+              "de": "Nachricht",
+              "es": "Mensaje",
+              "fr": "Message",
+              "it": "Messaggio",
+              "nl": "Bericht",
+              "no": "Melding",
+              "sv": "Meddelande"
+            }
+          }
+        ],
+        "id": "temperature_returned_to_normal"
+      },
+      {
+        "title": {
+          "en": "Temperature sensor stopped reporting",
+          "da": "Temperatursensoren er holdt op med at rapportere",
+          "de": "Temperatursensor meldet sich nicht mehr",
+          "es": "El sensor de temperatura dejó de informar",
+          "fr": "Le capteur de température n'envoie plus rien",
+          "it": "Il sensore di temperatura non invia più dati",
+          "nl": "Temperatuursensor meldt niets meer",
+          "no": "Temperatursensoren har sluttet å rapportere",
+          "sv": "Temperatursensorn har slutat rapportera"
+        },
+        "titleFormatted": {
+          "en": "Temperature sensor stopped reporting ([[monitor]])",
+          "da": "Temperatursensoren er holdt op med at rapportere ([[monitor]])",
+          "de": "Temperatursensor meldet sich nicht mehr ([[monitor]])",
+          "es": "El sensor de temperatura dejó de informar ([[monitor]])",
+          "fr": "Le capteur de température n'envoie plus rien ([[monitor]])",
+          "it": "Il sensore di temperatura non invia più dati ([[monitor]])",
+          "nl": "Temperatuursensor meldt niets meer ([[monitor]])",
+          "no": "Temperatursensoren har sluttet å rapportere ([[monitor]])",
+          "sv": "Temperatursensorn har slutat rapportera ([[monitor]])"
+        },
+        "hint": {
+          "en": "Runs when the sensor has sent no reading for the time set in Settings, for example because the cold of a freezer flattened its battery.",
+          "da": "Kører, når sensoren ikke har sendt en måling i den tid, der er valgt i indstillingerne, for eksempel fordi kulden i en fryser har tømt batteriet.",
+          "de": "Läuft, wenn der Sensor so lange keinen Messwert gesendet hat, wie in den Einstellungen festgelegt, zum Beispiel weil die Kälte im Gefrierschrank die Batterie geleert hat.",
+          "es": "Se ejecuta cuando el sensor no ha enviado lecturas durante el tiempo fijado en los ajustes, por ejemplo porque el frío del congelador agotó su batería.",
+          "fr": "Se déclenche quand le capteur n'a envoyé aucune mesure pendant la durée choisie dans les réglages, par exemple parce que le froid d'un congélateur a vidé sa pile.",
+          "it": "Si attiva quando il sensore non invia letture per il tempo scelto nelle impostazioni, per esempio perché il freddo di un congelatore ha scaricato la batteria.",
+          "nl": "Start wanneer de sensor zo lang geen meting heeft gestuurd als in de instellingen staat, bijvoorbeeld omdat de kou van een vriezer de batterij heeft geleegd.",
+          "no": "Kjører når sensoren ikke har sendt noen måling så lenge som valgt i innstillingene, for eksempel fordi kulden i en fryser har tømt batteriet.",
+          "sv": "Körs när sensorn inte har skickat någon mätning så länge som valts i inställningarna, till exempel för att kylan i en frys har tömt batteriet."
+        },
+        "args": [
+          {
+            "name": "monitor",
+            "type": "autocomplete",
+            "required": true,
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            },
+            "hint": {
+              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
+              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
+              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
+              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
+              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
+              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
+              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
+              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
+              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "device",
+            "type": "string",
+            "title": {
+              "en": "Device",
+              "da": "Enhed",
+              "de": "Gerät",
+              "es": "Dispositivo",
+              "fr": "Appareil",
+              "it": "Dispositivo",
+              "nl": "Apparaat",
+              "no": "Enhet",
+              "sv": "Enhet"
+            }
+          },
+          {
+            "name": "monitor",
+            "type": "string",
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            }
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "title": {
+              "en": "Temperature (°C)",
+              "da": "Temperatur (°C)",
+              "de": "Temperatur (°C)",
+              "es": "Temperatura (°C)",
+              "fr": "Température (°C)",
+              "it": "Temperatura (°C)",
+              "nl": "Temperatuur (°C)",
+              "no": "Temperatur (°C)",
+              "sv": "Temperatur (°C)"
+            }
+          },
+          {
+            "name": "last_reading",
+            "type": "string",
+            "title": {
+              "en": "Last reading (local time)",
+              "da": "Seneste måling (lokal tid)",
+              "de": "Letzter Messwert (Ortszeit)",
+              "es": "Última lectura (hora local)",
+              "fr": "Dernière mesure (heure locale)",
+              "it": "Ultima lettura (ora locale)",
+              "nl": "Laatste meting (lokale tijd)",
+              "no": "Siste måling (lokal tid)",
+              "sv": "Senaste mätning (lokal tid)"
+            }
+          },
+          {
+            "name": "duration",
+            "type": "number",
+            "title": {
+              "en": "Duration (seconds)",
+              "da": "Varighed (sekunder)",
+              "de": "Dauer (Sekunden)",
+              "es": "Duración (segundos)",
+              "fr": "Durée (secondes)",
+              "it": "Durata (secondi)",
+              "nl": "Duur (seconden)",
+              "no": "Varighet (sekunder)",
+              "sv": "Tid (sekunder)"
+            }
+          },
+          {
+            "name": "duration_human",
+            "type": "string",
+            "title": {
+              "en": "Duration",
+              "da": "Varighed",
+              "de": "Dauer",
+              "es": "Duración",
+              "fr": "Durée",
+              "it": "Durata",
+              "nl": "Duur",
+              "no": "Varighet",
+              "sv": "Tid"
+            }
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "title": {
+              "en": "Time (local)",
+              "da": "Tid (lokal)",
+              "de": "Zeit (lokal)",
+              "es": "Hora (local)",
+              "fr": "Heure (locale)",
+              "it": "Ora (locale)",
+              "nl": "Tijd (lokaal)",
+              "no": "Tid (lokal)",
+              "sv": "Tid (lokal)"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "string",
+            "title": {
+              "en": "Timestamp",
+              "da": "Tidsstempel",
+              "de": "Zeitstempel",
+              "es": "Marca de tiempo",
+              "fr": "Horodatage",
+              "it": "Data e ora",
+              "nl": "Tijdstempel",
+              "no": "Tidsstempel",
+              "sv": "Tidsstämpel"
+            }
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "da": "Besked",
+              "de": "Nachricht",
+              "es": "Mensaje",
+              "fr": "Message",
+              "it": "Messaggio",
+              "nl": "Bericht",
+              "no": "Melding",
+              "sv": "Meddelande"
+            }
+          }
+        ],
+        "id": "temperature_sensor_silent"
+      },
+      {
+        "title": {
           "en": "Threshold calibrated",
           "da": "Tærskel kalibreret",
           "de": "Schwellenwert kalibriert",
@@ -4025,6 +4689,121 @@
           }
         ],
         "id": "state_group_has_mismatch"
+      },
+      {
+        "title": {
+          "en": "[[monitor]] !{{is in state|is not in state}} [[state]]",
+          "da": "[[monitor]] !{{er i tilstanden|er ikke i tilstanden}} [[state]]",
+          "de": "[[monitor]] !{{ist im Zustand|ist nicht im Zustand}} [[state]]",
+          "es": "[[monitor]] !{{está en el estado|no está en el estado}} [[state]]",
+          "fr": "[[monitor]] !{{est dans l'état|n'est pas dans l'état}} [[state]]",
+          "it": "[[monitor]] !{{è nello stato|non è nello stato}} [[state]]",
+          "nl": "[[monitor]] !{{is in status|is niet in status}} [[state]]",
+          "no": "[[monitor]] !{{er i tilstanden|er ikke i tilstanden}} [[state]]",
+          "sv": "[[monitor]] !{{är i läget|är inte i läget}} [[state]]"
+        },
+        "titleFormatted": {
+          "en": "[[monitor]] !{{is in state|is not in state}} [[state]]",
+          "da": "[[monitor]] !{{er i tilstanden|er ikke i tilstanden}} [[state]]",
+          "de": "[[monitor]] !{{ist im Zustand|ist nicht im Zustand}} [[state]]",
+          "es": "[[monitor]] !{{está en el estado|no está en el estado}} [[state]]",
+          "fr": "[[monitor]] !{{est dans l'état|n'est pas dans l'état}} [[state]]",
+          "it": "[[monitor]] !{{è nello stato|non è nello stato}} [[state]]",
+          "nl": "[[monitor]] !{{is in status|is niet in status}} [[state]]",
+          "no": "[[monitor]] !{{er i tilstanden|er ikke i tilstanden}} [[state]]",
+          "sv": "[[monitor]] !{{är i läget|är inte i läget}} [[state]]"
+        },
+        "args": [
+          {
+            "name": "monitor",
+            "type": "autocomplete",
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            }
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "title": {
+              "en": "State",
+              "da": "Tilstand",
+              "de": "Zustand",
+              "es": "Estado",
+              "fr": "État",
+              "it": "Stato",
+              "nl": "Status",
+              "no": "Tilstand",
+              "sv": "Läge"
+            },
+            "values": [
+              {
+                "id": "NORMAL",
+                "title": {
+                  "en": "Normal",
+                  "da": "Normal",
+                  "de": "Normal",
+                  "es": "Normal",
+                  "fr": "Normal",
+                  "it": "Normale",
+                  "nl": "Normaal",
+                  "no": "Normal",
+                  "sv": "Normal"
+                }
+              },
+              {
+                "id": "TOO_WARM",
+                "title": {
+                  "en": "Too warm",
+                  "da": "For varm",
+                  "de": "Zu warm",
+                  "es": "Demasiado caliente",
+                  "fr": "Trop chaud",
+                  "it": "Troppo caldo",
+                  "nl": "Te warm",
+                  "no": "For varm",
+                  "sv": "För varm"
+                }
+              },
+              {
+                "id": "TOO_COLD",
+                "title": {
+                  "en": "Too cold",
+                  "da": "For kold",
+                  "de": "Zu kalt",
+                  "es": "Demasiado frío",
+                  "fr": "Trop froid",
+                  "it": "Troppo freddo",
+                  "nl": "Te koud",
+                  "no": "For kald",
+                  "sv": "För kall"
+                }
+              },
+              {
+                "id": "NO_READING",
+                "title": {
+                  "en": "No reading",
+                  "da": "Ingen måling",
+                  "de": "Kein Messwert",
+                  "es": "Sin lectura",
+                  "fr": "Aucune mesure",
+                  "it": "Nessuna lettura",
+                  "nl": "Geen meting",
+                  "no": "Ingen måling",
+                  "sv": "Ingen mätning"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "temperature_is_state"
       },
       {
         "title": {
@@ -6153,6 +6932,224 @@
       },
       {
         "title": {
+          "en": "Get temperature statistics",
+          "da": "Hent temperaturstatistik",
+          "de": "Temperaturstatistik abrufen",
+          "es": "Obtener estadísticas de temperatura",
+          "fr": "Obtenir les statistiques de température",
+          "it": "Ottieni statistiche di temperatura",
+          "nl": "Temperatuurstatistieken ophalen",
+          "no": "Hent temperaturstatistikk",
+          "sv": "Hämta temperaturstatistik"
+        },
+        "titleFormatted": {
+          "en": "Get temperature statistics for [[monitor]], period: [[period]]",
+          "da": "Hent temperaturstatistik for [[monitor]], periode: [[period]]",
+          "de": "Temperaturstatistik abrufen für [[monitor]], Zeitraum: [[period]]",
+          "es": "Obtener estadísticas de temperatura de [[monitor]], período: [[period]]",
+          "fr": "Obtenir les statistiques de température de [[monitor]], période : [[period]]",
+          "it": "Ottieni statistiche di temperatura per [[monitor]], periodo: [[period]]",
+          "nl": "Temperatuurstatistieken ophalen voor [[monitor]], periode: [[period]]",
+          "no": "Hent temperaturstatistikk for [[monitor]], periode: [[period]]",
+          "sv": "Hämta temperaturstatistik för [[monitor]], period: [[period]]"
+        },
+        "args": [
+          {
+            "name": "monitor",
+            "type": "autocomplete",
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            }
+          },
+          {
+            "name": "period",
+            "type": "dropdown",
+            "title": {
+              "en": "Period",
+              "da": "Periode",
+              "de": "Zeitraum",
+              "es": "Periodo",
+              "fr": "Période",
+              "it": "Periodo",
+              "nl": "Periode",
+              "no": "Periode",
+              "sv": "Period"
+            },
+            "values": [
+              {
+                "id": "day",
+                "label": {
+                  "en": "Today",
+                  "da": "I dag",
+                  "de": "Heute",
+                  "es": "Hoy",
+                  "fr": "Aujourd'hui",
+                  "it": "Oggi",
+                  "nl": "Vandaag",
+                  "no": "I dag",
+                  "sv": "I dag"
+                }
+              },
+              {
+                "id": "week",
+                "label": {
+                  "en": "Last 7 days",
+                  "da": "Seneste 7 dage",
+                  "de": "Letzte 7 Tage",
+                  "es": "Últimos 7 días",
+                  "fr": "7 derniers jours",
+                  "it": "Ultimi 7 giorni",
+                  "nl": "Laatste 7 dagen",
+                  "no": "Siste 7 dager",
+                  "sv": "Senaste 7 dagarna"
+                }
+              },
+              {
+                "id": "month",
+                "label": {
+                  "en": "Last 30 days",
+                  "da": "Seneste 30 dage",
+                  "de": "Letzte 30 Tage",
+                  "es": "Últimos 30 días",
+                  "fr": "30 derniers jours",
+                  "it": "Ultimi 30 giorni",
+                  "nl": "Laatste 30 dagen",
+                  "no": "Siste 30 dager",
+                  "sv": "Senaste 30 dagarna"
+                }
+              },
+              {
+                "id": "all",
+                "label": {
+                  "en": "All history",
+                  "da": "Hele historikken",
+                  "de": "Gesamter Verlauf",
+                  "es": "Todo el historial",
+                  "fr": "Tout l'historique",
+                  "it": "Tutto lo storico",
+                  "nl": "Hele geschiedenis",
+                  "no": "Hele historikken",
+                  "sv": "Hela historiken"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "average_temperature",
+            "type": "number",
+            "title": {
+              "en": "Average temperature (°C)",
+              "da": "Gennemsnitstemperatur (°C)",
+              "de": "Durchschnittstemperatur (°C)",
+              "es": "Temperatura media (°C)",
+              "fr": "Température moyenne (°C)",
+              "it": "Temperatura media (°C)",
+              "nl": "Gemiddelde temperatuur (°C)",
+              "no": "Gjennomsnittstemperatur (°C)",
+              "sv": "Medeltemperatur (°C)"
+            }
+          },
+          {
+            "name": "min_temperature",
+            "type": "number",
+            "title": {
+              "en": "Minimum temperature (°C)",
+              "da": "Laveste temperatur (°C)",
+              "de": "Minimale Temperatur (°C)",
+              "es": "Temperatura mínima (°C)",
+              "fr": "Température minimale (°C)",
+              "it": "Temperatura minima (°C)",
+              "nl": "Minimumtemperatuur (°C)",
+              "no": "Laveste temperatur (°C)",
+              "sv": "Lägsta temperatur (°C)"
+            }
+          },
+          {
+            "name": "max_temperature",
+            "type": "number",
+            "title": {
+              "en": "Maximum temperature (°C)",
+              "da": "Højeste temperatur (°C)",
+              "de": "Maximale Temperatur (°C)",
+              "es": "Temperatura máxima (°C)",
+              "fr": "Température maximale (°C)",
+              "it": "Temperatura massima (°C)",
+              "nl": "Maximumtemperatuur (°C)",
+              "no": "Høyeste temperatur (°C)",
+              "sv": "Högsta temperatur (°C)"
+            }
+          },
+          {
+            "name": "too_warm_count",
+            "type": "number",
+            "title": {
+              "en": "Too warm events",
+              "da": "Gange for varm",
+              "de": "Ereignisse: zu warm",
+              "es": "Veces demasiado caliente",
+              "fr": "Nombre de fois trop chaud",
+              "it": "Volte troppo caldo",
+              "nl": "Keren te warm",
+              "no": "Ganger for varm",
+              "sv": "Gånger för varm"
+            }
+          },
+          {
+            "name": "too_cold_count",
+            "type": "number",
+            "title": {
+              "en": "Too cold events",
+              "da": "Gange for kold",
+              "de": "Ereignisse: zu kalt",
+              "es": "Veces demasiado frío",
+              "fr": "Nombre de fois trop froid",
+              "it": "Volte troppo freddo",
+              "nl": "Keren te koud",
+              "no": "Ganger for kald",
+              "sv": "Gånger för kall"
+            }
+          },
+          {
+            "name": "outside_duration",
+            "type": "number",
+            "title": {
+              "en": "Time out of range (seconds)",
+              "da": "Tid uden for grænserne (sekunder)",
+              "de": "Zeit außerhalb des Bereichs (Sekunden)",
+              "es": "Tiempo fuera de rango (segundos)",
+              "fr": "Durée hors limites (secondes)",
+              "it": "Tempo fuori intervallo (secondi)",
+              "nl": "Tijd buiten bereik (seconden)",
+              "no": "Tid utenfor grensene (sekunder)",
+              "sv": "Tid utanför gränserna (sekunder)"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Its tokens are only available in an Advanced Flow.",
+          "da": "Dens tokens findes kun i et Advanced Flow.",
+          "de": "Die Tokens gibt es nur in einem Advanced Flow.",
+          "es": "Sus tokens solo están disponibles en un Advanced Flow.",
+          "fr": "Ses jetons ne sont disponibles que dans un Advanced Flow.",
+          "it": "I suoi token sono disponibili solo in un Advanced Flow.",
+          "nl": "De tokens zijn alleen beschikbaar in een Advanced Flow.",
+          "no": "Tokenene finnes bare i en Advanced Flow.",
+          "sv": "Dess tokens finns bara i ett Advanced Flow."
+        },
+        "id": "get_temperature_statistics"
+      },
+      {
+        "title": {
           "en": "Get usage pattern",
           "da": "Hent brugsmønster",
           "de": "Nutzungsmuster abrufen",
@@ -7761,6 +8758,28 @@
         }
       },
       "id": "solar"
+    },
+    "temperature": {
+      "name": {
+        "en": "Sentinels Temperature",
+        "da": "Sentinels Temperatur",
+        "de": "Sentinels Temperatur",
+        "es": "Sentinels Temperatura",
+        "fr": "Sentinels Température",
+        "it": "Sentinels Temperatura",
+        "nl": "Sentinels Temperatuur",
+        "no": "Sentinels Temperatur",
+        "sv": "Sentinels Temperatur"
+      },
+      "height": 260,
+      "settings": [],
+      "api": {
+        "getSummary": {
+          "method": "GET",
+          "path": "/summary"
+        }
+      },
+      "id": "temperature"
     },
     "timeline": {
       "name": {

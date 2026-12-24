@@ -28,7 +28,7 @@ the one to use:
    device"** wired to whatever tells you it started, a second Flow with **"Stop monitoring
    device"** wired to whatever tells you it stopped. Two Flows instead of one card, in
    exchange for you deciding exactly what "on" means instead of a threshold guessing it.
-5. **Is it about voltage staying in range**, not power/duration? → **Voltage Monitor**.
+5. **Is it about voltage staying in range**, not power/duration? → **Voltage Monitor**. A temperature (fridge, freezer, room)? → **Temperature Monitor**, see [MANUAL.md](MANUAL.md#the-six-kinds).
 6. **Do you just want to know if a device stops working entirely** — not its activity, just
    whether it's still there and reporting? → **Availability**. Nothing to set up: the scan already
    checks every device; add a **watchdog** only to one you want a Flow for, with its own limit.
@@ -336,6 +336,7 @@ refresh every 30 seconds while on screen, and their settings can be changed afte
   list, the zone of each device, a **Check now** button, an optional title and "only devices with a
   problem".
 - **Sentinels Voltage** — each voltage monitor's current reading against its configured band.
+- **Sentinels Temperature** — each thermometer now, today's range, last reading and battery.
 - **Sentinels Solar** — solar production per day of a month or per month of a year, every solar panel together, from Homey Energy's own reports; arrows go back in time and a tap on a bar shows its value.
 
 ## Message wording — examples in Portuguese

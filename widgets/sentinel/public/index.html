@@ -252,6 +252,18 @@
             document.getElementById('stat2-label').innerText = under + ' under · ' + over + ' over (' + periodLabel + ')';
           }
         }
+        if (summary.kind === 'temperature') {
+          renderChart(null);
+          var silent = summary.state === 'NO_READING';
+          var inRange = summary.state === 'NORMAL';
+          $status.className = inRange ? 'is-good' : (silent ? '' : 'is-bad');
+          $statusLabel.innerText = inRange ? 'Normal' : (silent ? 'No reading' : (summary.state === 'TOO_WARM' ? 'Too warm' : 'Too cold'));
+          sinceMs = silent ? summary.lastReadingAt : (inRange ? null : summary.eventSince);
+          document.getElementById('stat1-value').innerText = summary.currentTemperature !== null ? formatNumber(summary.currentTemperature, 1) + ' °C' : '—';
+          document.getElementById('stat1-label').innerText = silent ? 'Last reading' : 'Temperature now';
+          document.getElementById('stat2-value').innerText = summary.minTemperature !== null ? formatNumber(summary.minTemperature, 1) + ' to ' + formatNumber(summary.maxTemperature, 1) + ' °C' : '—';
+          document.getElementById('stat2-label').innerText = 'Range (' + periodLabel + ')';
+        }
         $liveTimer.classList.toggle('hidden', sinceMs === null);
         if (sinceMs !== null) tickLiveTimer();
       }

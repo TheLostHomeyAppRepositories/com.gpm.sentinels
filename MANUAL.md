@@ -1,6 +1,6 @@
 # Sentinels: mini manual
 
-Sentinels 1.0.15 · Homey Pro, firmware 12.4.0 or newer
+Sentinels 1.0.16 · Homey Pro, firmware 12.4.0 or newer
 
 Sentinels reads the devices you already have in Homey and tells you what they are doing: when a pump runs and for
 how long, when a door was left open, when the voltage drops, when a sensor goes quiet.
@@ -11,7 +11,7 @@ For every detail, see [HOWTO.md](HOWTO.md). For worked examples with real tokens
 [What it is](#what-it-is) ·
 [Which monitor](#which-monitor-do-i-need) ·
 [First monitor](#your-first-monitor-in-two-minutes) ·
-[The five kinds](#the-five-kinds) ·
+[The six kinds](#the-six-kinds) ·
 [Flows](#flows) ·
 [Out of the ordinary](#when-something-is-out-of-the-ordinary) ·
 [Messages and language](#messages-and-language) ·
@@ -24,7 +24,7 @@ Sentinels is **read-only**: it never switches anything on or off. It asks for th
 that is the only way to read devices that belong to other apps.
 
 Everything is set up in the app's **Settings** page. From there the app keeps statistics, fires **Flow triggers**
-with ready-made messages, and feeds seven **dashboard widgets**. History stays on the Homey, encrypted: every reading in
+with ready-made messages, and feeds eight **dashboard widgets**. History stays on the Homey, encrypted: every reading in
 detail for 7 days, a summary per day for 90 days, and each cycle for a year.
 
 ## Which monitor do I need?
@@ -34,6 +34,7 @@ detail for 7 days, a summary per day for 90 days, and each cycle for a year.
 | When something runs, for how long, how much energy | Activity monitor | Well pump, freezer, washer |
 | When something is open, on or detected | State monitor | Door, light, motion sensor, "Running" state of an appliance |
 | If the mains voltage leaves a safe range | Voltage monitor | Each phase of an energy meter |
+| If a fridge, a freezer or a room gets too warm or too cold | Temperature monitor | Thermometer in the freezer |
 | If several devices are all as expected | Group | All doors and windows closed, all lights off |
 | If a device stopped working or its battery is low | Availability | Any device; nothing to set up |
 
@@ -53,15 +54,18 @@ detail for 7 days, a summary per day for 90 days, and each cycle for a year.
 The message comes ready, for example *Bomba do poço desligou - 50 min, 1,24 kWh (3 hoje)*, in the language you
 chose (see [Messages and language](#messages-and-language)).
 
-## The five kinds
+## The six kinds
 
 - **Activity**: turns a power reading into cycles: duration, energy, average and peak power. Learns its own
   threshold. For a device without a clean power signal, two Flows with **Start monitoring device** and **Stop
   monitoring device** decide when it runs.
-- **State**: any on/off or multi-state capability. Give the two states your own words (Open / Closed). Counts
+- **State**: any on/off or multi-state capability. Pick a type (open / closed, on / off, raining / dry) or use your own words. Counts
   sessions and time in each state.
 - **Voltage**: set a minimum and maximum. A run of bad readings is one incident: one trigger when it starts, one
   with min, max and duration when it ends.
+- **Temperature**: set a minimum, a maximum or both. It alerts after 30 minutes outside, so an opened door does not
+  count. After 3 hours without a reading it says so instead of trusting the old value: cold empties a battery fast, so a
+  thermometer in a freezer can stop. Both times can be changed.
 - **Groups**: two or more doors, lights, switches, valves or garage doors with an expected state. Fires the moment
   one member is wrong, and again when all are right.
 - **Availability**: checks every device once an hour: not reporting, unavailable, low battery. Add a **watchdog**
@@ -75,7 +79,7 @@ the numbers and keeps the setup.
 ### One Flow for all of them
 
 Every trigger that asks for a monitor, group or device starts its list with an **Any …** choice: Any activity
-monitor, Any state monitor, Any voltage monitor, Any monitor, Any group, Any watched device. Pick it and one Flow
+monitor, Any state monitor, Any voltage monitor, Any temperature monitor, Any monitor, Any group, Any watched device. Pick it and one Flow
 covers all of them, including the ones you add later. The `monitor`, `group` or `device` token says which one it
 was.
 
@@ -90,7 +94,7 @@ was.
 
 ### Cards that return numbers need Advanced Flow
 
-Get activity statistics, Get state statistics, Get voltage statistics, Get usage pattern, Get group statistics,
+Get activity statistics, Get state statistics, Get voltage statistics, Get temperature statistics, Get usage pattern, Get group statistics,
 Check state group, Generate text report, Get standby ranking, Get daily digest and Export data as JSON only show in
 the **Advanced Flow** editor. Homey hides action cards with tokens from the standard editor.
 
@@ -114,6 +118,8 @@ so you are told about the unusual and not about every event.
 | Has not run for too long | Condition **has not been active for at least N hours** | When a timed Flow checks |
 | A sensor stopped sending values | Condition **Has a reading in the last minutes** | When a timed Flow checks |
 | Voltage out of range | Triggers **Undervoltage** / **Overvoltage detected** | At once |
+| Fridge or freezer too warm | Trigger **Temperature out of range** | After the time you set, 30 min by default |
+| A thermometer with a flat battery | Trigger **Temperature sensor stopped reporting** | After the time you set, 3 h by default |
 | A door left open, a light left on | Trigger **Group mismatch detected** | At once |
 | A device dead or its battery low | **A device needs attention**, or a watchdog's triggers | At the next scan |
 
@@ -153,9 +159,10 @@ Widgets work on the Homey mobile app and dashboards, not in the web app.
 | Sentinel | One monitor or group: status, today / 7 / 30 days, a small daily chart |
 | Overview | Several monitors as a compact list, problems first |
 | Timeline | The latest events of every monitor |
-| Health | Devices, running now, voltage and groups, each with a light |
+| Health | Devices, running now, voltage, temperature and groups, each with a light |
 | Watchdogs | Not reporting, unavailable, low battery, with Check now |
 | Voltage | Each phase against its band |
+| Temperature | Each thermometer now, today's range, last reading and battery |
 | Solar | Production per day or per month, from Homey Energy |
 
 ## Problems and bug reports

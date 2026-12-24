@@ -12,7 +12,7 @@ read-only scopes the gateway needs (enforced by Homey 13.7.1 and later).
 app.js                    The App class: onInit, timers, event log, time zone, widget registration
 api.js                    HTTP bridge consumed by settings/index.html (routes listed in .homeycompose/app.json)
 lib/app/                  The rest of the App's behaviour, one file per concern, mixed into the class prototype
-  activity.js state.js voltage.js   runtime of each monitor family (subscribe, sample, react to events)
+  activity.js state.js voltage.js temperature.js   runtime of each monitor family (subscribe, sample, react to events)
   groups.js                         State groups: live watching, the 5-minute poll, Flow autocompletes
   availability-watchdogs.js         watchdog polling, delays, battery, timeline notes
   availability-scan.js              the all-devices availability scan
@@ -26,6 +26,7 @@ lib/                      Pure logic and storage (each file has a test)
   history-db.js           SQLite history under /userdata, rows in encrypted blocks of 64 (key in settings); storage-format.js: compact tuple rows
   activity-engine.js      Shared cycle/duration state machine (Activity + State monitors)
   voltage-engine.js       Episode-based over/undervoltage tracking
+  temperature-engine.js   Temperature limits with a wait, and sensors that go silent
   statistics.js groups.js availability.js availability-scan.js widget-summaries.js   domain logic
   homey-device-gateway.js Capability subscriptions and device reads (wraps homey-api)
   device-directory.js     The full device list, read on demand only
@@ -33,7 +34,7 @@ lib/                      Pure logic and storage (each file has a test)
   message-template.js     %token% rendering with singular/plural support
   time.js                 Timezone-aware local-day helpers and the local time text
 settings/                 Settings UI (tabs: Monitors, Availability, Groups), plain HTML/CSS/JS
-widgets/                  Dashboard widgets: sentinel, overview, timeline, availability (Watchdogs), voltage, health, solar
+widgets/                  Dashboard widgets: sentinel, overview, timeline, availability (Watchdogs), voltage, temperature, health, solar
 .homeycompose/            Source of truth for app.json (flow cards, capabilities, api routes)
 test/                     node:test suites (see section 8)
 ```
@@ -47,7 +48,7 @@ resolves to a method.
 
 ## 2. Monitor families
 
-Four independent ways to watch something (Activity, State, Voltage, Group), each with its own Flow card family and its own store collection. None of them control a device.
+Five independent ways to watch something (Activity, State, Voltage, Temperature, Group), each with its own Flow card family and its own store collection. None of them control a device.
 
 ### 2.1 Activity Monitor (`store.data.monitors`)
 
@@ -115,6 +116,8 @@ in the first place.
 - Deliberately a **separate monitor kind**, not a mode flag on the Activity monitor — kept
   distinct so the Add form can't offer a numeric-only capability where a boolean one is
   required (mirrors the filter already in place for the Voltage form).
+- The Add form's *Type of sensor* (`type`: `open`, `onoff`, `rain`) fills the labels, and for rain the messages, from
+  `stateTypes` in `locales/`. It is not stored: afterwards the monitor just has those labels and messages.
 - Tokens are duration/count only — no power/energy/current, since those aren't meaningful here.
 - Duration formatting shows seconds below one minute (`humanDuration`) — a door session is
   frequently shorter than a minute, unlike a power cycle.
@@ -155,6 +158,23 @@ There used to be a fifth family, a device-less tally bumped by the user's own Fl
 as not useful: its cards, API routes, Settings sub-tab, widget branches and tests are gone, and a `binaryCounters`
 collection saved by an older version is deleted when the store loads (`load()` in lib/store/persistence.js) and disappears at the
 next save. A Flow still using one of its cards shows it as unavailable and must be edited by hand.
+
+### 2.4 Temperature Monitor (`store.data.temperatureMonitors`)
+
+Watches a `measure_temperature*` capability against a minimum, a maximum or both (`lib/temperature-engine.js`).
+
+- `delayMinutes` (30): a reading has to stay outside for this long before the alert, so an opened door is not a fault.
+  The alert is dated from the first reading outside. Going back in range ends it at once.
+- `staleMinutes` (180, 0 = never): a battery sensor can stop, and in a freezer it does so quickly. An older reading turns
+  the monitor to `NO_READING`: no alert starts from it, a wait in progress starts again, and the gap is in no statistic.
+  An alert already open stays open until a reading in range.
+- The time of a reading is the sensor's (`lastUpdated`, or `lastSeenAt` when newer: a steady value is not always sent
+  again), never the time the app started. A monitor that heard nothing for ten minutes reads its device again, at most
+  every ten minutes (`_checkTemperatureMonitors`, once a minute).
+- Averages are weighted by time. Periods are 30-minute buckets (`temperaturePeriod`), folded per day after 7 days.
+- Cards: triggers `temperature_out_of_range`, `temperature_returned_to_normal`, `temperature_sensor_silent`, condition
+  `temperature_is_state`, action `get_temperature_statistics`, and the shared `reset_monitor`, `monitor_has_recent_reading`,
+  `generate_text_report`. `get_temperature_statistics` fails for a period with no reading: 0 would look like a temperature.
 
 ### 2.5 State Group (`store.data.groups`)
 

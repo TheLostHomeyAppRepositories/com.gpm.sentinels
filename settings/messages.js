@@ -105,6 +105,12 @@ function setupMessages(page) {
     min_voltage: { group: 'power', type: 'number (V)', example: '210' },
     max_voltage: { group: 'power', type: 'number (V)', example: '240' },
     average_voltage: { group: 'power', type: 'number (V)', example: '229' },
+    temperature: { group: 'power', type: 'number (°C)', example: '9.4' },
+    limit: { group: 'power', type: 'number (°C)', example: '8' },
+    min_temperature: { group: 'power', type: 'number (°C)', example: '8.2' },
+    max_temperature: { group: 'power', type: 'number (°C)', example: '11.6' },
+    battery: { group: 'power', type: 'number (%)', example: '48' },
+    last_reading: { group: 'time', type: 'text', example: previewTime },
     count: { group: 'count', type: 'number', example: '3' },
     total: { group: 'count', type: 'number', example: '17' },
     items: { group: 'count', type: 'text', example: 'Kitchen, Hall and Porch' }
@@ -136,6 +142,10 @@ function setupMessages(page) {
     event_type: 'undervoltage', duration: 320, duration_human: '5 min', min_voltage: 210, max_voltage: 240, average_voltage: 229,
     power: 850, energy: 12.4
   };
+  var temperaturePreviewData = {
+    device: 'Example thermometer', monitor: 'Fridge', temperature: 9.4, limit: 8, time: previewTime, last_reading: previewTime,
+    duration: 2520, duration_human: '42 min', min_temperature: 8.2, max_temperature: 11.6, battery: 48
+  };
   var groupPreviewZeroData = { group: 'Downstairs lights', count: 0, items: '' };
   var groupPreviewOneData = { group: 'Downstairs lights', count: 1, items: 'Kitchen' };
   var groupPreviewData = { group: 'Downstairs lights', count: 3, items: 'Kitchen, Hall and Porch' };
@@ -146,6 +156,10 @@ function setupMessages(page) {
   bindMessagePreview('messageTemplateUndervoltage', 'voltage-message-preview-undervoltage', voltagePreviewData);
   bindMessagePreview('messageTemplateOvervoltage', 'voltage-message-preview-overvoltage', voltagePreviewData);
   bindMessagePreview('messageTemplateNormalized', 'voltage-message-preview-normalized', voltagePreviewData);
+  bindMessagePreview('temperature-messageTemplateTooWarm', 'temperature-message-preview-too-warm', temperaturePreviewData);
+  bindMessagePreview('temperature-messageTemplateTooCold', 'temperature-message-preview-too-cold', temperaturePreviewData);
+  bindMessagePreview('temperature-messageTemplateNormalized', 'temperature-message-preview-normalized', temperaturePreviewData);
+  bindMessagePreview('temperature-messageTemplateSilent', 'temperature-message-preview-silent', temperaturePreviewData);
   bindMessagePreview('messageTemplateZero', 'group-message-preview-zero', groupPreviewZeroData);
   bindMessagePreview('messageTemplateOne', 'group-message-preview-one', groupPreviewOneData);
   bindMessagePreview('messageTemplateMany', 'group-message-preview-many', groupPreviewData);
@@ -169,10 +183,12 @@ function setupMessages(page) {
   setupFillDefaultWording('activity-message-fill-btn', 'activityMessageDefaults', { started: 'activity-messageTemplateStarted', finished: 'activity-messageTemplateFinished' });
   setupFillDefaultWording('state-message-fill-btn', 'stateMessageDefaults', { started: 'state-messageTemplateStarted', finished: 'state-messageTemplateFinished' });
   setupFillDefaultWording('voltage-message-fill-btn', 'voltageMessageDefaults', { undervoltage: 'messageTemplateUndervoltage', overvoltage: 'messageTemplateOvervoltage', normalized: 'messageTemplateNormalized' });
+  setupFillDefaultWording('temperature-message-fill-btn', 'temperatureMessageDefaults', { tooWarm: 'temperature-messageTemplateTooWarm', tooCold: 'temperature-messageTemplateTooCold', normalized: 'temperature-messageTemplateNormalized', silent: 'temperature-messageTemplateSilent' });
 
   page.refreshMessagePreviews = refreshMessagePreviews;
   page.activityPreviewData = activityPreviewData;
   page.statePreviewData = statePreviewData;
+  page.temperaturePreviewData = temperaturePreviewData;
   page.voltagePreviewData = voltagePreviewData;
   page.groupPreviewZeroData = groupPreviewZeroData;
   page.groupPreviewOneData = groupPreviewOneData;

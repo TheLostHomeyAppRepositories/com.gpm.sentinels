@@ -1,6 +1,6 @@
 {
   "id": "com.gpm.sentinels",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -181,6 +181,30 @@
     "updateVoltageMonitorMessages": {
       "method": "PUT",
       "path": "/voltage-monitors/:id/messages"
+    },
+    "getTemperatureMonitorsSummary": {
+      "method": "GET",
+      "path": "/temperature-monitors"
+    },
+    "createTemperatureMonitor": {
+      "method": "POST",
+      "path": "/temperature-monitors"
+    },
+    "deleteTemperatureMonitor": {
+      "method": "DELETE",
+      "path": "/temperature-monitors/:id"
+    },
+    "resetTemperatureMonitor": {
+      "method": "POST",
+      "path": "/temperature-monitors/:id/reset"
+    },
+    "updateTemperatureMonitor": {
+      "method": "PUT",
+      "path": "/temperature-monitors/:id"
+    },
+    "updateTemperatureMonitorMessages": {
+      "method": "PUT",
+      "path": "/temperature-monitors/:id/messages"
     },
     "createGroup": {
       "method": "POST",

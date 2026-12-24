@@ -2,7 +2,7 @@
 
 // The Add, Edit and Messages forms of the three kinds of monitor.
 function setupMonitorForms(page) {
-  var Homey = page.Homey, api = page.api, showError = page.showError, refreshMessagePreviews = page.refreshMessagePreviews, activityPreviewData = page.activityPreviewData, statePreviewData = page.statePreviewData, voltagePreviewData = page.voltagePreviewData, setupModalForm = page.setupModalForm, renderMonitors = page.renderMonitors, renderStateMonitors = page.renderStateMonitors, renderVoltageMonitors = page.renderVoltageMonitors, findDevice = page.findDevice, populateCompatibleDeviceSelect = page.populateCompatibleDeviceSelect, setupDeviceCapabilityPicker = page.setupDeviceCapabilityPicker;
+  var Homey = page.Homey, api = page.api, showError = page.showError, refreshMessagePreviews = page.refreshMessagePreviews, activityPreviewData = page.activityPreviewData, statePreviewData = page.statePreviewData, voltagePreviewData = page.voltagePreviewData, temperaturePreviewData = page.temperaturePreviewData, setupModalForm = page.setupModalForm, renderMonitors = page.renderMonitors, renderStateMonitors = page.renderStateMonitors, renderVoltageMonitors = page.renderVoltageMonitors, renderTemperatureMonitors = page.renderTemperatureMonitors, findDevice = page.findDevice, populateCompatibleDeviceSelect = page.populateCompatibleDeviceSelect, setupDeviceCapabilityPicker = page.setupDeviceCapabilityPicker;
 
   var voltageEditForm = setupModalForm({
     wrapperId: 'voltage-edit-form-wrapper', formId: 'voltage-edit-form', cancelId: 'voltage-edit-cancel-btn',
@@ -48,6 +48,51 @@ function setupMonitorForms(page) {
     document.getElementById('messageTemplateNormalized').value = monitor.messageTemplateNormalized || '';
     refreshMessagePreviews();
     voltageMessageForm.open(monitor.id);
+  }
+
+  var temperatureEditForm = setupModalForm({
+    wrapperId: 'temperature-edit-form-wrapper', formId: 'temperature-edit-form', cancelId: 'temperature-edit-cancel-btn',
+    listPath: '/temperature-monitors', render: renderTemperatureMonitors,
+    putPath: function (id) { return '/temperature-monitors/' + id; },
+    payload: function () { return temperatureFields('temperature-edit'); }
+  });
+  function temperatureFields(prefix) {
+    return {
+      name: fieldValue(prefix + '-name'), deviceId: fieldValue(prefix + '-device'), minTemperature: fieldValue(prefix + '-min'), maxTemperature: fieldValue(prefix + '-max'),
+      delayMinutes: fieldValue(prefix + '-delay'), staleMinutes: fieldValue(prefix + '-stale')
+    };
+  }
+  function openTemperatureEditForm(monitor) {
+    var set = function (field, value) { document.getElementById('temperature-edit-' + field).value = value === null ? '' : value; };
+    document.getElementById('temperature-edit-form-name').textContent = monitor.name;
+    populateCompatibleDeviceSelect(document.getElementById('temperature-edit-device'), monitor.capability, monitor.deviceId, monitor.deviceName);
+    set('name', monitor.name);
+    set('min', monitor.configuredMinTemperature);
+    set('max', monitor.configuredMaxTemperature);
+    set('delay', monitor.delayMinutes);
+    set('stale', monitor.staleMinutes);
+    temperatureEditForm.open(monitor.id);
+  }
+
+  var TEMPERATURE_TEMPLATES = ['messageTemplateTooWarm', 'messageTemplateTooCold', 'messageTemplateNormalized', 'messageTemplateSilent'];
+  bindTokenInserter('.temperature-token-btn', '.temperature-token-target', document.getElementById('temperature-messageTemplateTooWarm'));
+  var temperatureMessageForm = setupModalForm({
+    wrapperId: 'temperature-message-form-wrapper', formId: 'temperature-message-form', cancelId: 'temperature-message-cancel-btn',
+    listPath: '/temperature-monitors', render: renderTemperatureMonitors,
+    putPath: function (id) { return '/temperature-monitors/' + id + '/messages'; },
+    payload: function () {
+      var body = {};
+      TEMPERATURE_TEMPLATES.forEach(function (name) { body[name] = fieldValue('temperature-' + name); });
+      return body;
+    }
+  });
+  function openTemperatureMessageForm(monitor) {
+    document.getElementById('temperature-message-form-name').textContent = monitor.name;
+    temperaturePreviewData.device = monitor.deviceName;
+    temperaturePreviewData.monitor = monitor.name;
+    TEMPERATURE_TEMPLATES.forEach(function (name) { document.getElementById('temperature-' + name).value = monitor[name] || ''; });
+    refreshMessagePreviews();
+    temperatureMessageForm.open(monitor.id);
   }
 
   bindTokenInserter('.activity-token-btn', '.activity-token-target', document.getElementById('activity-messageTemplateFinished'));
@@ -180,6 +225,29 @@ function setupMonitorForms(page) {
     }
   });
 
+  setupAddForm({
+    buttonId: 'add-temperature-monitor-btn', wrapperId: 'temperature-add-form-wrapper', formId: 'temperature-add-form', cancelId: 'temperature-add-cancel-btn',
+    picker: setupDeviceCapabilityPicker('temperature-add', 'temperature'),
+    path: '/temperature-monitors', render: renderTemperatureMonitors,
+    payload: function () {
+      var body = temperatureFields('temperature-add');
+      body.capability = fieldValue('temperature-add-capability');
+      return body;
+    }
+  });
+
+  // The type of sensor gives the two labels and the messages their words. The likely one is chosen from the capability;
+  // "My own words" shows the label boxes.
+  function refreshStateLabels() {
+    document.getElementById('state-add-labels').classList.toggle('hidden', fieldValue('state-add-type') !== '');
+  }
+  function suggestStateType() {
+    var family = fieldValue('state-add-capability').split('.')[0];
+    document.getElementById('state-add-type').value = { alarm_contact: 'open', onoff: 'onoff', alarm_rain: 'rain' }[family] || '';
+    refreshStateLabels();
+  }
+  document.getElementById('state-add-type').addEventListener('change', refreshStateLabels);
+
   // A multi-state capability needs to be told which value(s) count as active; a plain on/off one does not.
   function refreshStateActiveValuesVisibility() {
     var device = findDevice(fieldValue('state-add-device'));
@@ -190,7 +258,7 @@ function setupMonitorForms(page) {
     document.getElementById('state-add-active-values-hint').classList.toggle('hidden', !needsActiveValues);
   }
   var statePicker = setupDeviceCapabilityPicker('state-add', 'state', {
-    onChange: refreshStateActiveValuesVisibility,
+    onChange: function () { refreshStateActiveValuesVisibility(); suggestStateType(); },
     showAll: function () { return document.getElementById('state-add-show-all').checked; }
   });
   document.getElementById('state-add-show-all').addEventListener('change', function () { statePicker.refresh(); });
@@ -200,7 +268,7 @@ function setupMonitorForms(page) {
     payload: function () {
       return {
         deviceId: fieldValue('state-add-device'), capability: fieldValue('state-add-capability'),
-        trueLabel: fieldValue('state-add-true-label'), falseLabel: fieldValue('state-add-false-label'),
+        type: fieldValue('state-add-type'), trueLabel: fieldValue('state-add-true-label'), falseLabel: fieldValue('state-add-false-label'),
         name: fieldValue('state-add-name'), activeValues: fieldValue('state-add-active-values')
       };
     }
@@ -217,6 +285,8 @@ function setupMonitorForms(page) {
   page.openActivityMessageForm = openActivityMessageForm;
   page.openStateEditForm = openStateEditForm;
   page.openStateMessageForm = openStateMessageForm;
+  page.openTemperatureEditForm = openTemperatureEditForm;
+  page.openTemperatureMessageForm = openTemperatureMessageForm;
   page.openVoltageEditForm = openVoltageEditForm;
   page.openVoltageMessageForm = openVoltageMessageForm;
 }

@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en": "Sentinels Temperature",
+    "da": "Sentinels Temperatur",
+    "de": "Sentinels Temperatur",
+    "es": "Sentinels Temperatura",
+    "fr": "Sentinels Température",
+    "it": "Sentinels Temperatura",
+    "nl": "Sentinels Temperatuur",
+    "no": "Sentinels Temperatur",
+    "sv": "Sentinels Temperatur"
+  },
+  "height": 260,
+  "settings": [],
+  "api": {
+    "getSummary": {
+      "method": "GET",
+      "path": "/summary"
+    }
+  }
+}

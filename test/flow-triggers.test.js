@@ -12,13 +12,13 @@ function fakeApp() {
   const card = (id) => (cards[id] ||= { id, run: null, autocomplete: {}, registerRunListener(fn) { this.run = fn; return this; }, registerArgumentAutocompleteListener(arg, fn) { this.autocomplete[arg] = fn; return this; }, on(event, fn) { this.handlers = { ...this.handlers, [event]: fn }; return this; }, trigger: async () => {} });
   const app = baseApp({
     homey: { flow: { getTriggerCard: card, getConditionCard: card, getActionCard: card } },
-    store: { data: { monitors: { m1: { id: 'm1', name: 'Bomba' } }, stateMonitors: { s1: { id: 's1', name: 'Porta' } }, voltageMonitors: { v1: { id: 'v1', name: 'Fase A' } }, groups: { g1: { id: 'g1', name: 'Portas', devices: [] } }, availabilityWatchdogs: { d1: { deviceId: 'd1', name: 'Sensor' } } } },
+    store: { data: { monitors: { m1: { id: 'm1', name: 'Bomba' } }, stateMonitors: { s1: { id: 's1', name: 'Porta' } }, voltageMonitors: { v1: { id: 'v1', name: 'Fase A' } }, temperatureMonitors: { t1: { id: 't1', name: 'Freezer' } }, groups: { g1: { id: 'g1', name: 'Portas', devices: [] } }, availabilityWatchdogs: { d1: { deviceId: 'd1', name: 'Sensor' } } } },
     directory: { ensure: async () => [] },
     _calibrationAttempts: new Map([['m1', 5]]), _lastCalibrationAttempt: new Map([['m1', 1]]), saved: 0,
     _voltageStatistics: () => ({ average_voltage: null, min_voltage: null, max_voltage: null, undervoltage_count: 0, undervoltage_duration: 0, overvoltage_count: 0, overvoltage_duration: 0 })
   });
   app.store.save = async () => { app.saved += 1; };
-  for (const key of ['cards', 'stateCards', 'voltageCards', 'groupCards', 'availabilityCards']) app[key] = new Proxy({}, { get: (_, name) => card(`${key}.${String(name)}`) });
+  for (const key of ['cards', 'stateCards', 'voltageCards', 'temperatureCards', 'groupCards', 'availabilityCards']) app[key] = new Proxy({}, { get: (_, name) => card(`${key}.${String(name)}`) });
   app._registerFlowCards();
   cards.app = app;
   return cards;
@@ -35,6 +35,9 @@ const filtered = [
   ['stateCards.finished', 'monitor', 's1', 'monitorId', 'Any state monitor'],
   ['voltageCards.undervoltage', 'monitor', 'v1', 'monitorId', 'Any voltage monitor'],
   ['voltageCards.overvoltage', 'monitor', 'v1', 'monitorId', 'Any voltage monitor'],
+  ['temperatureCards.outOfRange', 'monitor', 't1', 'monitorId', 'Any temperature monitor'],
+  ['temperatureCards.normalized', 'monitor', 't1', 'monitorId', 'Any temperature monitor'],
+  ['temperatureCards.silent', 'monitor', 't1', 'monitorId', 'Any temperature monitor'],
   ['groupCards.matchedAgain', 'group', 'g1', 'groupId', 'Any group'],
   ['availabilityCards.unavailable', 'device', 'd1', 'deviceId', 'Any watched device'],
   ['availabilityCards.available', 'device', 'd1', 'deviceId', 'Any watched device'],

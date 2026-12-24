@@ -67,6 +67,12 @@
     "overvoltage": "%monitor% is in overvoltage - %voltage% V.",
     "normalized": "%monitor% normalized after %duration_human% (min %min_voltage% V, max %max_voltage% V)."
   },
+  "temperatureMessageDefaults": {
+    "tooWarm": "%monitor% is too warm - %temperature% °C (limit %limit% °C).",
+    "tooCold": "%monitor% is too cold - %temperature% °C (limit %limit% °C).",
+    "normalized": "%monitor% is back to normal after %duration_human% (%min_temperature% to %max_temperature% °C).",
+    "silent": "%monitor% has sent no reading for %duration_human% (last: %temperature% °C). Check the sensor's battery."
+  },
   "activityMessageDefaults": {
     "started": "%monitor% turned on (%power% W)",
     "finished": "%monitor% turned off - %duration_human%, %energy% kWh (%count% today)"
@@ -74,6 +80,22 @@
   "stateMessageDefaults": {
     "started": "%monitor% is now %label%",
     "finished": "%monitor% is now %label% (%count% today)"
+  },
+  "stateTypes": {
+    "open": {
+      "true": "Open",
+      "false": "Closed"
+    },
+    "onoff": {
+      "true": "On",
+      "false": "Off"
+    },
+    "rain": {
+      "true": "Raining",
+      "false": "Dry",
+      "started": "It started raining (%monitor%)",
+      "finished": "It stopped raining after %duration_human% (%count% today)"
+    }
   },
   "usagePatternMessages": {
     "summary": "Most use of %monitor%: %weekday% (%weekday_share% of the use), busiest around %hour%; %day_share% of the time on falls between 06:00 and 22:00.",
@@ -112,7 +134,9 @@
     "periodMonth": "the last 30 days",
     "activity": "%monitor% (%period%): cycles %cycles%, energy %energy%, active %active%.",
     "voltage": "%monitor% (%period%): average %average% V, range %min%-%max% V, incidents %incidents%.",
-    "state": "%monitor% (%period%): sessions %sessions%, %label% %duration%."
+    "state": "%monitor% (%period%): sessions %sessions%, %label% %duration%.",
+    "temperature": "%monitor% (%period%): average %average% °C, from %min% to %max% °C, out of range %outside%.",
+    "temperatureNone": "%monitor% (%period%): no reading."
   },
   "anyChoice": {
     "activity": "Any activity monitor",
@@ -121,7 +145,8 @@
     "monitor": "Any monitor",
     "device": "Any watched device",
     "group": "Any group",
-    "description": "Runs for every one"
+    "description": "Runs for every one",
+    "temperature": "Any temperature monitor"
   },
   "settingsLanguage": "en"
 }

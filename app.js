@@ -5,12 +5,13 @@ const SentinelStore = require('./lib/store');
 const HomeyDeviceGateway = require('./lib/homey-device-gateway');
 const { ActivityEngine } = require('./lib/activity-engine');
 const { VoltageEngine } = require('./lib/voltage-engine');
+const { TemperatureEngine } = require('./lib/temperature-engine');
 const { isValidTimeZone, localTimeText } = require('./lib/time');
 const { punctuationToAscii } = require('./lib/text');
 const { DeviceDirectory } = require('./lib/device-directory');
 const { openHistoryDb, removeOtherHistoryFiles } = require('./lib/history-db');
 const { setDecimalComma } = require('./lib/message-template');
-const { DEVICE_CACHE_REFRESH_MS, HISTORY_CONSOLIDATION_MS, STARTUP_GROUPS_DELAY_MS, STARTUP_CONSOLIDATION_DELAY_MS, EVENT_LOG_MAX, GROUP_POLL_INTERVAL_MS, AVAILABILITY_POLL_INTERVAL_MS, SAVE_DEBOUNCE_MS, roundTokens } = require('./lib/app/constants');
+const { DEVICE_CACHE_REFRESH_MS, HISTORY_CONSOLIDATION_MS, STARTUP_GROUPS_DELAY_MS, STARTUP_CONSOLIDATION_DELAY_MS, EVENT_LOG_MAX, GROUP_POLL_INTERVAL_MS, AVAILABILITY_POLL_INTERVAL_MS, SAVE_DEBOUNCE_MS, TEMPERATURE_CHECK_MS, roundTokens } = require('./lib/app/constants');
 
 // Regenerated on every commit (see scripts/write-build-info.js, .git/hooks/post-commit) — the
 // app's own version stays 1.0.0 across every dev iteration, so without this a pasted log has no
@@ -59,6 +60,7 @@ class StatisticTrackerApp extends Homey.App {
     this._saveTimer = null;
     this.engine = new ActivityEngine();
     this.voltageEngine = new VoltageEngine();
+    this.temperatureEngine = new TemperatureEngine();
     this.gateway = new HomeyDeviceGateway(this.homey);
     // The full device list is read on demand only (Settings pickers, the Availability tab, Flow
     // autocompletes) — never at startup or on a timer: reading all devices grows the process by ~13 MB
@@ -93,6 +95,11 @@ class StatisticTrackerApp extends Homey.App {
       undervoltage: trigger('voltage_undervoltage_detected'),
       overvoltage: trigger('voltage_overvoltage_detected'),
       normalized: trigger('voltage_returned_to_normal')
+    };
+    this.temperatureCards = {
+      outOfRange: trigger('temperature_out_of_range'),
+      normalized: trigger('temperature_returned_to_normal'),
+      silent: trigger('temperature_sensor_silent')
     };
     this.groupCards = {
       mismatchDetected: trigger('group_mismatch_detected'),
@@ -139,9 +146,10 @@ class StatisticTrackerApp extends Homey.App {
     // Resuming a monitor needs its device: right after a Homey reboot the apps start before the
     // devices are ready, so a failed attempt is retried with growing waits instead of leaving the
     // monitor silent until the next restart.
-    for (const collection of ['monitors', 'voltageMonitors', 'stateMonitors']) {
+    for (const collection of ['monitors', 'voltageMonitors', 'stateMonitors', 'temperatureMonitors']) {
       Object.values(this.store.data[collection]).forEach((monitor) => this._resumeMonitor(collection, monitor));
     }
+    this.homey.setInterval(() => this._checkTemperatureMonitors().catch((error) => this.error('Failed to check temperature monitors', error)), TEMPERATURE_CHECK_MS);
     this.log(this._startupSummary());
   }
 
@@ -324,5 +332,6 @@ Object.assign(StatisticTrackerApp.prototype, require('./lib/app/monitor-admin'))
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/state'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/summaries'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/voltage'));
+Object.assign(StatisticTrackerApp.prototype, require('./lib/app/temperature'));
 
 module.exports = StatisticTrackerApp;

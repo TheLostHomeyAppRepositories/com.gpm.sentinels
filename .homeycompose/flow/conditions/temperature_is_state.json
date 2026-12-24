@@ -1,0 +1,114 @@
+{
+  "title": {
+    "en": "[[monitor]] !{{is in state|is not in state}} [[state]]",
+    "da": "[[monitor]] !{{er i tilstanden|er ikke i tilstanden}} [[state]]",
+    "de": "[[monitor]] !{{ist im Zustand|ist nicht im Zustand}} [[state]]",
+    "es": "[[monitor]] !{{está en el estado|no está en el estado}} [[state]]",
+    "fr": "[[monitor]] !{{est dans l'état|n'est pas dans l'état}} [[state]]",
+    "it": "[[monitor]] !{{è nello stato|non è nello stato}} [[state]]",
+    "nl": "[[monitor]] !{{is in status|is niet in status}} [[state]]",
+    "no": "[[monitor]] !{{er i tilstanden|er ikke i tilstanden}} [[state]]",
+    "sv": "[[monitor]] !{{är i läget|är inte i läget}} [[state]]"
+  },
+  "titleFormatted": {
+    "en": "[[monitor]] !{{is in state|is not in state}} [[state]]",
+    "da": "[[monitor]] !{{er i tilstanden|er ikke i tilstanden}} [[state]]",
+    "de": "[[monitor]] !{{ist im Zustand|ist nicht im Zustand}} [[state]]",
+    "es": "[[monitor]] !{{está en el estado|no está en el estado}} [[state]]",
+    "fr": "[[monitor]] !{{est dans l'état|n'est pas dans l'état}} [[state]]",
+    "it": "[[monitor]] !{{è nello stato|non è nello stato}} [[state]]",
+    "nl": "[[monitor]] !{{is in status|is niet in status}} [[state]]",
+    "no": "[[monitor]] !{{er i tilstanden|er ikke i tilstanden}} [[state]]",
+    "sv": "[[monitor]] !{{är i läget|är inte i läget}} [[state]]"
+  },
+  "args": [
+    {
+      "name": "monitor",
+      "type": "autocomplete",
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      }
+    },
+    {
+      "name": "state",
+      "type": "dropdown",
+      "title": {
+        "en": "State",
+        "da": "Tilstand",
+        "de": "Zustand",
+        "es": "Estado",
+        "fr": "État",
+        "it": "Stato",
+        "nl": "Status",
+        "no": "Tilstand",
+        "sv": "Läge"
+      },
+      "values": [
+        {
+          "id": "NORMAL",
+          "title": {
+            "en": "Normal",
+            "da": "Normal",
+            "de": "Normal",
+            "es": "Normal",
+            "fr": "Normal",
+            "it": "Normale",
+            "nl": "Normaal",
+            "no": "Normal",
+            "sv": "Normal"
+          }
+        },
+        {
+          "id": "TOO_WARM",
+          "title": {
+            "en": "Too warm",
+            "da": "For varm",
+            "de": "Zu warm",
+            "es": "Demasiado caliente",
+            "fr": "Trop chaud",
+            "it": "Troppo caldo",
+            "nl": "Te warm",
+            "no": "For varm",
+            "sv": "För varm"
+          }
+        },
+        {
+          "id": "TOO_COLD",
+          "title": {
+            "en": "Too cold",
+            "da": "For kold",
+            "de": "Zu kalt",
+            "es": "Demasiado frío",
+            "fr": "Trop froid",
+            "it": "Troppo freddo",
+            "nl": "Te koud",
+            "no": "For kald",
+            "sv": "För kall"
+          }
+        },
+        {
+          "id": "NO_READING",
+          "title": {
+            "en": "No reading",
+            "da": "Ingen måling",
+            "de": "Kein Messwert",
+            "es": "Sin lectura",
+            "fr": "Aucune mesure",
+            "it": "Nessuna lettura",
+            "nl": "Geen meting",
+            "no": "Ingen måling",
+            "sv": "Ingen mätning"
+          }
+        }
+      ]
+    }
+  ]
+}

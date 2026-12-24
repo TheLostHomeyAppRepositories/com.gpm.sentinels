@@ -21,6 +21,7 @@
       <button type="button" class="subtab-btn active" data-subtab="activity">Activity</button>
       <button type="button" class="subtab-btn" data-subtab="state">State</button>
       <button type="button" class="subtab-btn" data-subtab="voltage">Voltage</button>
+      <button type="button" class="subtab-btn" data-subtab="temperature">Temperature</button>
     </div>
     <div class="period-tabs">
       <button type="button" class="period-btn active" data-period="day">Today</button>
@@ -205,12 +206,22 @@
           <input type="text" id="state-add-active-values" placeholder="e.g. Running, Rinse">
         </label>
         <p class="hint hidden" id="state-add-active-values-hint">This capability has multiple states — list which value(s) count as active, comma-separated.</p>
+        <label>Type of sensor
+          <select id="state-add-type">
+            <option value="open">Open / closed</option>
+            <option value="onoff">On / off</option>
+            <option value="rain">Raining / dry</option>
+            <option value="">My own words</option>
+          </select>
+        </label>
+        <div id="state-add-labels">
         <label>Label when true (optional)
           <input type="text" id="state-add-true-label" placeholder="e.g. Open">
         </label>
         <label>Label when false (optional)
           <input type="text" id="state-add-false-label" placeholder="e.g. Closed">
         </label>
+        </div>
         <label>Name (optional)
           <input type="text" id="state-add-name" placeholder="Defaults to the device name">
         </label>
@@ -391,6 +402,129 @@
           <button type="submit" id="voltage-message-save-btn">Save</button>
           <button type="button" id="voltage-message-fill-btn">Fill default wording</button>
           <button type="button" id="voltage-message-cancel-btn">Cancel</button>
+        </div>
+      </form>
+      </div>
+      </div>
+    </div>
+
+    <div class="subtab-panel hidden" data-subtab="temperature">
+      <div class="actions"><button type="button" id="add-temperature-monitor-btn">Add temperature monitor</button></div>
+      <div class="entity-list" id="temperature-monitors-body"><div class="entity-empty">Loading…</div></div>
+
+      <div id="temperature-add-form-wrapper" class="hidden modal-overlay">
+      <div class="modal-box">
+      <h2>New temperature monitor</h2>
+      <form id="temperature-add-form">
+        <label>Capability
+          <select id="temperature-add-family" required></select>
+        </label>
+        <label>Zone
+          <select id="temperature-add-zone"></select>
+        </label>
+        <label>Search device
+          <input type="search" id="temperature-add-search" placeholder="Type part of the name">
+        </label>
+        <label>Device
+          <select id="temperature-add-device" required></select>
+        </label>
+        <label id="temperature-add-capability-wrap" class="hidden">Which one (phase or channel)
+          <select id="temperature-add-capability" required></select>
+        </label>
+        <label>Name (optional)
+          <input type="text" id="temperature-add-name" placeholder="Defaults to the device name">
+        </label>
+        <label>Min temperature, in °C (optional)
+          <input type="text" id="temperature-add-min">
+        </label>
+        <label>Max temperature, in °C (optional)
+          <input type="text" id="temperature-add-max">
+        </label>
+        <p class="hint">Set at least one limit. A freezer usually needs only the maximum, for example -12.</p>
+        <label>Alert after this many minutes out of range
+          <input type="text" id="temperature-add-delay" placeholder="Defaults to 30">
+        </label>
+        <label>Warn after this many minutes without a reading (0 = never)
+          <input type="text" id="temperature-add-stale" placeholder="Defaults to 180">
+        </label>
+        <p class="hint">A door opened for a moment does not alert. A reading older than the second time no longer counts as good or bad: the sensor's battery may be flat, which happens fast in a freezer.</p>
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button type="button" id="temperature-add-cancel-btn">Cancel</button>
+        </div>
+      </form>
+      </div>
+      </div>
+
+      <div id="temperature-edit-form-wrapper" class="hidden modal-overlay">
+      <div class="modal-box">
+      <form id="temperature-edit-form">
+        <h2>Edit range — <span id="temperature-edit-form-name"></span></h2>
+        <label>Name
+          <input type="text" id="temperature-edit-name" required>
+        </label>
+        <label>Device (must have the existing capability)
+          <select id="temperature-edit-device" required></select>
+        </label>
+        <p class="hint">Changing the device keeps this monitor's history. Use it when replacing or re-pairing the same physical device.</p>
+        <label>Min temperature, in °C (optional)
+          <input type="text" id="temperature-edit-min">
+        </label>
+        <label>Max temperature, in °C (optional)
+          <input type="text" id="temperature-edit-max">
+        </label>
+        <p class="hint">Set at least one limit. A freezer usually needs only the maximum, for example -12.</p>
+        <label>Alert after this many minutes out of range
+          <input type="text" id="temperature-edit-delay">
+        </label>
+        <label>Warn after this many minutes without a reading (0 = never)
+          <input type="text" id="temperature-edit-stale">
+        </label>
+        <p class="hint">A door opened for a moment does not alert. A reading older than the second time no longer counts as good or bad: the sensor's battery may be flat, which happens fast in a freezer.</p>
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button type="button" id="temperature-edit-cancel-btn">Cancel</button>
+        </div>
+      </form>
+      </div>
+      </div>
+
+      <div id="temperature-message-form-wrapper" class="hidden modal-overlay">
+      <div class="modal-box">
+      <form id="temperature-message-form">
+        <h2>Message wording — <span id="temperature-message-form-name"></span></h2>
+        <p class="hint">Written once here, used automatically by the message token of that monitor's trigger cards, so the sentence is not built again in every Flow.</p>
+
+        <label>Message — too warm</label>
+        <input type="text" id="temperature-messageTemplateTooWarm" class="temperature-token-target">
+        <div class="message-preview" id="temperature-message-preview-too-warm" aria-live="polite"></div>
+        <label>Message — too cold</label>
+        <input type="text" id="temperature-messageTemplateTooCold" class="temperature-token-target">
+        <div class="message-preview" id="temperature-message-preview-too-cold" aria-live="polite"></div>
+        <label>Message — returned to normal</label>
+        <input type="text" id="temperature-messageTemplateNormalized" class="temperature-token-target">
+        <div class="message-preview" id="temperature-message-preview-normalized" aria-live="polite"></div>
+        <label>Message — no reading</label>
+        <input type="text" id="temperature-messageTemplateSilent" class="temperature-token-target">
+        <div class="message-preview" id="temperature-message-preview-silent" aria-live="polite"></div>
+        <p class="hint">
+          Free text, in any language. Tap a token to insert it into the last-used message field:
+          <button type="button" class="temperature-token-btn" data-token="%device%">%device%</button>
+          <button type="button" class="temperature-token-btn" data-token="%monitor%">%monitor%</button>
+          <button type="button" class="temperature-token-btn" data-token="%temperature%">%temperature%</button>
+          <button type="button" class="temperature-token-btn" data-token="%limit%">%limit%</button>
+          <button type="button" class="temperature-token-btn" data-token="%duration_human%">%duration_human%</button>
+          <button type="button" class="temperature-token-btn" data-token="%min_temperature%">%min_temperature%</button>
+          <button type="button" class="temperature-token-btn" data-token="%max_temperature%">%max_temperature%</button>
+          <button type="button" class="temperature-token-btn" data-token="%battery%">%battery%</button>
+          <button type="button" class="temperature-token-btn" data-token="%last_reading%">%last_reading%</button>
+          <button type="button" class="temperature-token-btn" data-token="%time%">%time%</button>
+        </p>
+
+        <div class="actions">
+          <button type="submit" id="temperature-message-save-btn">Save</button>
+          <button type="button" id="temperature-message-fill-btn">Fill default wording</button>
+          <button type="button" id="temperature-message-cancel-btn">Cancel</button>
         </div>
       </form>
       </div>

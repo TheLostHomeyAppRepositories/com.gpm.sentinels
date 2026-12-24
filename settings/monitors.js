@@ -1,4 +1,4 @@
-/* global t, openModal, closeModal, formatEnergy, formatDuration, escapeHtml, renderSparkline, entityRow, actionLink, entityActions, renderEmptyList, byName */
+/* global t, formatLastSeen, openModal, closeModal, formatEnergy, formatDuration, escapeHtml, renderSparkline, entityRow, actionLink, entityActions, renderEmptyList, byName */
 
 // The Activity, State and Voltage lists and the actions on their rows.
 function setupMonitorLists(page) {
@@ -203,8 +203,39 @@ function setupMonitorLists(page) {
     });
   }
 
+  function renderTemperatureMonitors(monitors) {
+    renderEntityList({
+      containerId: 'temperature-monitors-body', items: monitors, empty: t('No temperature monitors yet. Click "Add temperature monitor" to watch a fridge, a freezer or a room.'),
+      path: '/temperature-monitors', render: renderTemperatureMonitors, deleteWhat: 'Delete temperature monitor "{name}"?',
+      describe: function (monitor) {
+        var silent = monitor.state === 'NO_READING';
+        var badge = monitor.state === 'NORMAL' ? 'badge-active' : silent ? 'badge-standby' : 'badge-danger';
+        var metaBits = [escapeHtml(monitor.deviceName)];
+        if (monitor.currentTemperature === null) metaBits.push(t('no reading'));
+        else {
+          metaBits.push(t(silent ? 'last reading {temperature} °C' : '{temperature} °C now', { temperature: monitor.currentTemperature.toFixed(1) }) + ' (' + formatLastSeen(monitor.lastReadingAt) + ')');
+        }
+        if (monitor.battery !== null) metaBits.push(t('battery {battery} %', { battery: Math.round(monitor.battery) }));
+        if (monitor.minTemperature !== null) {
+          metaBits.push(t('range {range}', { range: t('{min} to {max} °C', { min: monitor.minTemperature.toFixed(1), max: monitor.maxTemperature.toFixed(1) }) }));
+          metaBits.push(t('average {average} °C', { average: monitor.averageTemperature.toFixed(1) }));
+        }
+        metaBits.push(t('{warm} too warm · {cold} too cold', { warm: monitor.tooWarmCount, cold: monitor.tooColdCount }));
+        if (monitor.outsideDuration >= 60) metaBits.push(t('out of range for {duration}', { duration: formatDuration(monitor.outsideDuration) }));
+        return { nameHtml: escapeHtml(monitor.name) + ' <span class="badge ' + badge + '">' + escapeHtml(t(monitor.state).replace('_', ' ')) + '</span>' + deviceMissingBadge(monitor), metaBits: metaBits };
+      },
+      actions: function (monitor) {
+        return [
+          actionLink(t('Edit'), function () { page.openTemperatureEditForm(monitor); }),
+          actionLink(t('Messages'), function () { page.openTemperatureMessageForm(monitor); })
+        ];
+      }
+    });
+  }
+
   page.setupModalForm = setupModalForm;
   page.renderMonitors = renderMonitors;
   page.renderStateMonitors = renderStateMonitors;
   page.renderVoltageMonitors = renderVoltageMonitors;
+  page.renderTemperatureMonitors = renderTemperatureMonitors;
 }

@@ -1,19 +1,19 @@
 [
  {
   "name": "initial",
-  "hash": "fc3605616e05"
+  "hash": "1e4f6ee1fb40"
  },
  {
   "name": "rendered lists | day",
-  "hash": "f4c192371d6c"
+  "hash": "f78218dfc444"
  },
  {
   "name": "rendered lists | week",
-  "hash": "c8f9e9743940"
+  "hash": "b95d95c1a521"
  },
  {
   "name": "availability | list",
-  "hash": "c91eeddd7e7c"
+  "hash": "c4404e81f41b"
  },
  {
   "name": "availability | filtered by name",
@@ -25,7 +25,7 @@
  },
  {
   "name": "availability | remove watchdog",
-  "hash": "65a84912c5cc"
+  "hash": "c108b071ea99"
  },
  {
   "name": "availability | ignore app",
@@ -109,6 +109,46 @@
  },
  {
   "name": "state messages | second submit (id cleared)",
+  "hash": "97d170e1550e"
+ },
+ {
+  "name": "temperature edit | submit while closed",
+  "hash": "97d170e1550e"
+ },
+ {
+  "name": "temperature edit | opened",
+  "hash": "e65e6ab5bff3"
+ },
+ {
+  "name": "temperature edit | cancelled",
+  "hash": "f3bf9820b6ca"
+ },
+ {
+  "name": "temperature edit | submitted",
+  "hash": "dbe4e9279f14"
+ },
+ {
+  "name": "temperature edit | second submit (id cleared)",
+  "hash": "97d170e1550e"
+ },
+ {
+  "name": "temperature messages | submit while closed",
+  "hash": "97d170e1550e"
+ },
+ {
+  "name": "temperature messages | opened",
+  "hash": "841df1820748"
+ },
+ {
+  "name": "temperature messages | cancelled",
+  "hash": "f3bf9820b6ca"
+ },
+ {
+  "name": "temperature messages | submitted",
+  "hash": "37f4f3bbe82b"
+ },
+ {
+  "name": "temperature messages | second submit (id cleared)",
   "hash": "97d170e1550e"
  },
  {
@@ -196,6 +236,14 @@
   "hash": "5b8d51b46155"
  },
  {
+  "name": "row action | temperature-monitors-body | Reset",
+  "hash": "40e61fdf2ac6"
+ },
+ {
+  "name": "row action | temperature-monitors-body | Delete",
+  "hash": "4607370e65f3"
+ },
+ {
   "name": "add activity | opened",
   "hash": "6af55580276c"
  },
@@ -220,6 +268,18 @@
   "hash": "cd2617fd1071"
  },
  {
+  "name": "add temperature | opened",
+  "hash": "b8fe185379d0"
+ },
+ {
+  "name": "add temperature | zone Kitchen",
+  "hash": "b8fe185379d0"
+ },
+ {
+  "name": "add temperature | submitted",
+  "hash": "f57179a4be73"
+ },
+ {
   "name": "add state | opened",
   "hash": "86b2ae6d6882"
  },
@@ -233,7 +293,7 @@
  },
  {
   "name": "add state | submitted",
-  "hash": "15af7fa54c78"
+  "hash": "48c1f5cf8f01"
  },
  {
   "name": "add voltage | a device with phases",
@@ -261,11 +321,11 @@
  },
  {
   "name": "actions per list on day period",
-  "hash": "602369f1a9fb"
+  "hash": "af1005504c45"
  },
  {
   "name": "row menu | what stays and what is in the menu",
-  "hash": "9e3cf66a7734"
+  "hash": "a5035533a462"
  },
  {
   "name": "row menu | an item closes the menu and opens its window",

@@ -21,6 +21,8 @@ Sentinels declares `homey:manager:api`, which Homey shows as a warning because i
 
 **Voltage monitors** — flag under/overvoltage against a min/max range, per capability (so a three-phase meter can be watched phase by phase). Returning to normal waits for the reading to actually settle before closing the episode, so a grid recovering from a sag doesn't produce a burst of flapping notifications.
 
+**Temperature monitors** — a minimum, a maximum or both, for a fridge, a freezer or a room. The alert waits until the reading has been outside for the time you set (30 minutes by default), so an opened door does not count, and a sensor that stops reporting is flagged instead of trusted.
+
 **Groups** — a set of same-type devices (doors, lights, switches, valves, garage doors) checked against an expected state. Every member is watched live, so `group_mismatch_detected` fires the moment one changes and `group_matched_again` when it clears; a 5-minute poll stays underneath as a safety net (a device that turned unavailable sends no event) and feeds the daily "time mismatched" estimate. "Check now" and the `check_state_group` card read the devices live on demand.
 
 **Availability** — tells you which devices have stopped talking, in two layers that share the same rules:
@@ -49,6 +51,7 @@ Seven dashboard widgets (they work in the Homey mobile app and dashboard, not in
 - **Sentinels Health** — the state of the house in one card: devices with a problem, monitors running now, voltage out of range and groups in mismatch, each with a coloured light, the names involved and an overall "All good / N need attention".
 - **Sentinels Watchdogs** — tiles for not reporting / unavailable / low battery / OK that filter the list, zone names, a **Check now** button, a title and an "only problems" option.
 - **Sentinels Voltage** — the current reading of each voltage monitor against its configured band.
+- **Sentinels Temperature** — each thermometer now, today's range, last reading and battery.
 - **Sentinels Solar** — solar production per day of a month or per month of a year, every solar panel together, from Homey Energy's own reports; arrows go back in time and a tap on a bar shows its value.
 
 Widget settings (title, picked items, filters) can be changed after the widget is added.

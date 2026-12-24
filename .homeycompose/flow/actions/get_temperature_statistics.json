@@ -1,0 +1,217 @@
+{
+  "title": {
+    "en": "Get temperature statistics",
+    "da": "Hent temperaturstatistik",
+    "de": "Temperaturstatistik abrufen",
+    "es": "Obtener estadísticas de temperatura",
+    "fr": "Obtenir les statistiques de température",
+    "it": "Ottieni statistiche di temperatura",
+    "nl": "Temperatuurstatistieken ophalen",
+    "no": "Hent temperaturstatistikk",
+    "sv": "Hämta temperaturstatistik"
+  },
+  "titleFormatted": {
+    "en": "Get temperature statistics for [[monitor]], period: [[period]]",
+    "da": "Hent temperaturstatistik for [[monitor]], periode: [[period]]",
+    "de": "Temperaturstatistik abrufen für [[monitor]], Zeitraum: [[period]]",
+    "es": "Obtener estadísticas de temperatura de [[monitor]], período: [[period]]",
+    "fr": "Obtenir les statistiques de température de [[monitor]], période : [[period]]",
+    "it": "Ottieni statistiche di temperatura per [[monitor]], periodo: [[period]]",
+    "nl": "Temperatuurstatistieken ophalen voor [[monitor]], periode: [[period]]",
+    "no": "Hent temperaturstatistikk for [[monitor]], periode: [[period]]",
+    "sv": "Hämta temperaturstatistik för [[monitor]], period: [[period]]"
+  },
+  "args": [
+    {
+      "name": "monitor",
+      "type": "autocomplete",
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      }
+    },
+    {
+      "name": "period",
+      "type": "dropdown",
+      "title": {
+        "en": "Period",
+        "da": "Periode",
+        "de": "Zeitraum",
+        "es": "Periodo",
+        "fr": "Période",
+        "it": "Periodo",
+        "nl": "Periode",
+        "no": "Periode",
+        "sv": "Period"
+      },
+      "values": [
+        {
+          "id": "day",
+          "label": {
+            "en": "Today",
+            "da": "I dag",
+            "de": "Heute",
+            "es": "Hoy",
+            "fr": "Aujourd'hui",
+            "it": "Oggi",
+            "nl": "Vandaag",
+            "no": "I dag",
+            "sv": "I dag"
+          }
+        },
+        {
+          "id": "week",
+          "label": {
+            "en": "Last 7 days",
+            "da": "Seneste 7 dage",
+            "de": "Letzte 7 Tage",
+            "es": "Últimos 7 días",
+            "fr": "7 derniers jours",
+            "it": "Ultimi 7 giorni",
+            "nl": "Laatste 7 dagen",
+            "no": "Siste 7 dager",
+            "sv": "Senaste 7 dagarna"
+          }
+        },
+        {
+          "id": "month",
+          "label": {
+            "en": "Last 30 days",
+            "da": "Seneste 30 dage",
+            "de": "Letzte 30 Tage",
+            "es": "Últimos 30 días",
+            "fr": "30 derniers jours",
+            "it": "Ultimi 30 giorni",
+            "nl": "Laatste 30 dagen",
+            "no": "Siste 30 dager",
+            "sv": "Senaste 30 dagarna"
+          }
+        },
+        {
+          "id": "all",
+          "label": {
+            "en": "All history",
+            "da": "Hele historikken",
+            "de": "Gesamter Verlauf",
+            "es": "Todo el historial",
+            "fr": "Tout l'historique",
+            "it": "Tutto lo storico",
+            "nl": "Hele geschiedenis",
+            "no": "Hele historikken",
+            "sv": "Hela historiken"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "average_temperature",
+      "type": "number",
+      "title": {
+        "en": "Average temperature (°C)",
+        "da": "Gennemsnitstemperatur (°C)",
+        "de": "Durchschnittstemperatur (°C)",
+        "es": "Temperatura media (°C)",
+        "fr": "Température moyenne (°C)",
+        "it": "Temperatura media (°C)",
+        "nl": "Gemiddelde temperatuur (°C)",
+        "no": "Gjennomsnittstemperatur (°C)",
+        "sv": "Medeltemperatur (°C)"
+      }
+    },
+    {
+      "name": "min_temperature",
+      "type": "number",
+      "title": {
+        "en": "Minimum temperature (°C)",
+        "da": "Laveste temperatur (°C)",
+        "de": "Minimale Temperatur (°C)",
+        "es": "Temperatura mínima (°C)",
+        "fr": "Température minimale (°C)",
+        "it": "Temperatura minima (°C)",
+        "nl": "Minimumtemperatuur (°C)",
+        "no": "Laveste temperatur (°C)",
+        "sv": "Lägsta temperatur (°C)"
+      }
+    },
+    {
+      "name": "max_temperature",
+      "type": "number",
+      "title": {
+        "en": "Maximum temperature (°C)",
+        "da": "Højeste temperatur (°C)",
+        "de": "Maximale Temperatur (°C)",
+        "es": "Temperatura máxima (°C)",
+        "fr": "Température maximale (°C)",
+        "it": "Temperatura massima (°C)",
+        "nl": "Maximumtemperatuur (°C)",
+        "no": "Høyeste temperatur (°C)",
+        "sv": "Högsta temperatur (°C)"
+      }
+    },
+    {
+      "name": "too_warm_count",
+      "type": "number",
+      "title": {
+        "en": "Too warm events",
+        "da": "Gange for varm",
+        "de": "Ereignisse: zu warm",
+        "es": "Veces demasiado caliente",
+        "fr": "Nombre de fois trop chaud",
+        "it": "Volte troppo caldo",
+        "nl": "Keren te warm",
+        "no": "Ganger for varm",
+        "sv": "Gånger för varm"
+      }
+    },
+    {
+      "name": "too_cold_count",
+      "type": "number",
+      "title": {
+        "en": "Too cold events",
+        "da": "Gange for kold",
+        "de": "Ereignisse: zu kalt",
+        "es": "Veces demasiado frío",
+        "fr": "Nombre de fois trop froid",
+        "it": "Volte troppo freddo",
+        "nl": "Keren te koud",
+        "no": "Ganger for kald",
+        "sv": "Gånger för kall"
+      }
+    },
+    {
+      "name": "outside_duration",
+      "type": "number",
+      "title": {
+        "en": "Time out of range (seconds)",
+        "da": "Tid uden for grænserne (sekunder)",
+        "de": "Zeit außerhalb des Bereichs (Sekunden)",
+        "es": "Tiempo fuera de rango (segundos)",
+        "fr": "Durée hors limites (secondes)",
+        "it": "Tempo fuori intervallo (secondi)",
+        "nl": "Tijd buiten bereik (seconden)",
+        "no": "Tid utenfor grensene (sekunder)",
+        "sv": "Tid utanför gränserna (sekunder)"
+      }
+    }
+  ],
+  "hint": {
+    "en": "Its tokens are only available in an Advanced Flow.",
+    "da": "Dens tokens findes kun i et Advanced Flow.",
+    "de": "Die Tokens gibt es nur in einem Advanced Flow.",
+    "es": "Sus tokens solo están disponibles en un Advanced Flow.",
+    "fr": "Ses jetons ne sont disponibles que dans un Advanced Flow.",
+    "it": "I suoi token sono disponibili solo in un Advanced Flow.",
+    "nl": "De tokens zijn alleen beschikbaar in een Advanced Flow.",
+    "no": "Tokenene finnes bare i en Advanced Flow.",
+    "sv": "Dess tokens finns bara i ett Advanced Flow."
+  }
+}

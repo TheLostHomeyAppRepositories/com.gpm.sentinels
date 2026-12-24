@@ -66,7 +66,8 @@ module.exports = {
     const wording = homey.app._defaultWording();
     return {
       language: homey.app._messageLanguage(), languages: LANGUAGES, messageWording: wording.messageWording, groupConjunction: wording.groupConjunction,
-      activityMessageDefaults: wording.activityMessageDefaults, stateMessageDefaults: wording.stateMessageDefaults, voltageMessageDefaults: wording.voltageMessageDefaults
+      activityMessageDefaults: wording.activityMessageDefaults, stateMessageDefaults: wording.stateMessageDefaults, voltageMessageDefaults: wording.voltageMessageDefaults,
+      temperatureMessageDefaults: wording.temperatureMessageDefaults
     };
   },
   // The Diagnostics tab: read-only, from what the app already has in memory.
@@ -196,11 +197,44 @@ module.exports = {
     await homey.app.store.save();
     return item;
   },
+  async getTemperatureMonitorsSummary({ homey, query }) {
+    return homey.app.getTemperatureMonitorsSummary(query.period);
+  },
+  async createTemperatureMonitor({ homey, body }) {
+    const { deviceId, capability, name, minTemperature, maxTemperature, delayMinutes, staleMinutes } = body;
+    return homey.app.inAppContext(() => homey.app._createTemperatureMonitor({ deviceId, capability, name, minTemperature, maxTemperature, delayMinutes, staleMinutes }));
+  },
+  async deleteTemperatureMonitor({ homey, params }) {
+    await homey.app.removeTemperatureMonitor(homey.app._temperatureMonitor(params));
+    return { ok: true };
+  },
+  async resetTemperatureMonitor({ homey, params }) {
+    await homey.app.resetTemperatureMonitorStats(homey.app._temperatureMonitor(params));
+    return { ok: true };
+  },
+  async updateTemperatureMonitor({ homey, params, body }) {
+    const item = homey.app._temperatureMonitor(params);
+    const { minTemperature, maxTemperature, delayMinutes, staleMinutes } = body;
+    const settings = { minTemperature, maxTemperature, delayMinutes, staleMinutes };
+    homey.app.store.updateTemperatureMonitor({ ...item }, settings); // on a copy, same reason as updateMonitor
+    await homey.app.inAppContext(async () => {
+      if (body.name !== undefined || body.deviceId !== undefined) await homey.app.updateTemperatureMonitorIdentity(item, body);
+      await homey.app.updateTemperatureMonitorSettings(item, settings);
+    });
+    return item;
+  },
+  async updateTemperatureMonitorMessages({ homey, params, body }) {
+    const item = homey.app._temperatureMonitor(params);
+    const { messageTemplateTooWarm, messageTemplateTooCold, messageTemplateNormalized, messageTemplateSilent } = body;
+    homey.app.store.updateTemperatureMonitor(item, { messageTemplateTooWarm, messageTemplateTooCold, messageTemplateNormalized, messageTemplateSilent });
+    await homey.app.store.save();
+    return item;
+  },
   async getStateMonitorsSummary({ homey, query }) {
     return homey.app.getStateMonitorsSummary(query.period);
   },
   async createStateMonitor({ homey, body }) {
-    return homey.app.inAppContext(() => homey.app._createStateMonitor({ deviceId: body.deviceId, capability: body.capability, trueLabel: body.trueLabel, falseLabel: body.falseLabel, name: body.name, activeValues: body.activeValues }));
+    return homey.app.inAppContext(() => homey.app._createStateMonitor({ type: body.type, deviceId: body.deviceId, capability: body.capability, trueLabel: body.trueLabel, falseLabel: body.falseLabel, name: body.name, activeValues: body.activeValues }));
   },
   async deleteStateMonitor({ homey, params }) {
     const item = homey.app.store.data.stateMonitors[params.id];

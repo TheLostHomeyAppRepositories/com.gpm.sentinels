@@ -83,6 +83,12 @@
           if (isNormal) return { text: voltageText, cls: 'is-good' };
           return { text: summary.state === 'UNDERVOLTAGE' ? 'Undervoltage' : 'Overvoltage', cls: 'is-bad' };
         }
+        if (summary.kind === 'temperature') {
+          var degrees = summary.currentTemperature === null ? '—' : Number(summary.currentTemperature).toFixed(1) + ' °C';
+          if (summary.state === 'NORMAL') return { text: degrees, cls: 'is-good' };
+          if (summary.state === 'NO_READING') return { text: 'No reading', cls: '' };
+          return { text: (summary.state === 'TOO_WARM' ? 'Too warm ' : 'Too cold ') + degrees, cls: 'is-bad' };
+        }
         if (summary.kind === 'group') {
           var allMatch = summary.mismatchCount === 0;
           return { text: allMatch ? 'All match' : summary.mismatchCount + ' mismatch' + (summary.mismatchCount === 1 ? '' : 'es'), cls: allMatch ? 'is-good' : 'is-bad' };

@@ -67,6 +67,12 @@
     "overvoltage": "%monitor% har överspänning - %voltage% V.",
     "normalized": "%monitor% normaliserad efter %duration_human% (min %min_voltage% V, max %max_voltage% V)."
   },
+  "temperatureMessageDefaults": {
+    "tooWarm": "%monitor% är för varm - %temperature% °C (gräns %limit% °C).",
+    "tooCold": "%monitor% är för kall - %temperature% °C (gräns %limit% °C).",
+    "normalized": "%monitor% är normal igen efter %duration_human% (%min_temperature% till %max_temperature% °C).",
+    "silent": "%monitor% har inte skickat någon mätning på %duration_human% (senaste: %temperature% °C). Kontrollera sensorns batteri."
+  },
   "activityMessageDefaults": {
     "started": "%monitor% slogs på (%power% W)",
     "finished": "%monitor% stängdes av - %duration_human%, %energy% kWh (%count% idag)"
@@ -74,6 +80,22 @@
   "stateMessageDefaults": {
     "started": "%monitor% är nu %label%",
     "finished": "%monitor% är nu %label% (%count% idag)"
+  },
+  "stateTypes": {
+    "open": {
+      "true": "Öppen",
+      "false": "Stängd"
+    },
+    "onoff": {
+      "true": "På",
+      "false": "Av"
+    },
+    "rain": {
+      "true": "Regn",
+      "false": "Torrt",
+      "started": "Det började regna (%monitor%)",
+      "finished": "Det slutade regna efter %duration_human% (%count% idag)"
+    }
   },
   "usagePatternMessages": {
     "summary": "Dag med mest användning av %monitor%: %weekday% (%weekday_share% av användningen), mest användning runt %hour%; %day_share% av tiden på ligger mellan 06:00 och 22:00.",
@@ -112,7 +134,9 @@
     "periodMonth": "senaste 30 dagarna",
     "activity": "%monitor% (%period%): cykler %cycles%, energi %energy%, aktiv %active%.",
     "voltage": "%monitor% (%period%): medel %average% V, intervall %min%-%max% V, incidenter %incidents%.",
-    "state": "%monitor% (%period%): sessioner %sessions%, %label% %duration%."
+    "state": "%monitor% (%period%): sessioner %sessions%, %label% %duration%.",
+    "temperature": "%monitor% (%period%): medel %average% °C, från %min% till %max% °C, utanför gränserna %outside%.",
+    "temperatureNone": "%monitor% (%period%): ingen mätning."
   },
   "anyChoice": {
     "activity": "Valfri aktivitetsövervakare",
@@ -121,7 +145,8 @@
     "monitor": "Valfri övervakare",
     "device": "Valfri bevakad enhet",
     "group": "Valfri grupp",
-    "description": "Gäller alla"
+    "description": "Gäller alla",
+    "temperature": "Valfri temperaturövervakare"
   },
   "settingsLanguage": "sv"
 }

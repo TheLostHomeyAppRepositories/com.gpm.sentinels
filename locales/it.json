@@ -67,6 +67,12 @@
     "overvoltage": "%monitor% è in sovratensione - %voltage% V.",
     "normalized": "%monitor% tornato normale dopo %duration_human% (min %min_voltage% V, max %max_voltage% V)."
   },
+  "temperatureMessageDefaults": {
+    "tooWarm": "%monitor% è troppo caldo - %temperature% °C (limite %limit% °C).",
+    "tooCold": "%monitor% è troppo freddo - %temperature% °C (limite %limit% °C).",
+    "normalized": "%monitor% è tornato alla normalità dopo %duration_human% (da %min_temperature% a %max_temperature% °C).",
+    "silent": "%monitor% non invia letture da %duration_human% (ultima: %temperature% °C). Controlla la batteria del sensore."
+  },
   "activityMessageDefaults": {
     "started": "%monitor% acceso (%power% W)",
     "finished": "%monitor% spento - %duration_human%, %energy% kWh (%count% oggi)"
@@ -74,6 +80,22 @@
   "stateMessageDefaults": {
     "started": "%monitor% ora è %label%",
     "finished": "%monitor% ora è %label% (%count% oggi)"
+  },
+  "stateTypes": {
+    "open": {
+      "true": "Aperto",
+      "false": "Chiuso"
+    },
+    "onoff": {
+      "true": "Acceso",
+      "false": "Spento"
+    },
+    "rain": {
+      "true": "Pioggia",
+      "false": "Asciutto",
+      "started": "Ha iniziato a piovere (%monitor%)",
+      "finished": "Ha smesso di piovere dopo %duration_human% (%count% oggi)"
+    }
   },
   "usagePatternMessages": {
     "summary": "Giorno di maggior uso di %monitor%: %weekday% (%weekday_share% dell'uso), ora di punta intorno a %hour%; %day_share% del tempo acceso cade tra le 06:00 e le 22:00.",
@@ -112,7 +134,9 @@
     "periodMonth": "ultimi 30 giorni",
     "activity": "%monitor% (%period%): cicli %cycles%, energia %energy%, attivo %active%.",
     "voltage": "%monitor% (%period%): media %average% V, intervallo %min%-%max% V, incidenti %incidents%.",
-    "state": "%monitor% (%period%): sessioni %sessions%, %label% %duration%."
+    "state": "%monitor% (%period%): sessioni %sessions%, %label% %duration%.",
+    "temperature": "%monitor% (%period%): media %average% °C, da %min% a %max% °C, fuori intervallo %outside%.",
+    "temperatureNone": "%monitor% (%period%): nessuna lettura."
   },
   "anyChoice": {
     "activity": "Qualsiasi monitor di attività",
@@ -121,7 +145,8 @@
     "monitor": "Qualsiasi monitor",
     "device": "Qualsiasi dispositivo sorvegliato",
     "group": "Qualsiasi gruppo",
-    "description": "Vale per tutti"
+    "description": "Vale per tutti",
+    "temperature": "Qualsiasi monitor di temperatura"
   },
   "settingsLanguage": "it"
 }

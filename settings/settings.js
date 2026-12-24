@@ -72,6 +72,7 @@ function onHomeyReady(Homey) {
       api('GET', '/monitors?period=' + page.monitorPeriod).then(page.renderMonitors);
       api('GET', '/state-monitors?period=' + page.monitorPeriod).then(page.renderStateMonitors);
       api('GET', '/voltage-monitors?period=' + page.monitorPeriod).then(page.renderVoltageMonitors);
+      api('GET', '/temperature-monitors?period=' + page.monitorPeriod).then(page.renderTemperatureMonitors);
     });
   });
 
@@ -106,13 +107,14 @@ function onHomeyReady(Homey) {
   function fetchLiveLists() {
     return Promise.all([
       api('GET', '/groups'), api('GET', '/monitors?period=' + page.monitorPeriod), api('GET', '/voltage-monitors?period=' + page.monitorPeriod),
-      api('GET', '/state-monitors?period=' + page.monitorPeriod), api('GET', '/availability-watchdogs')
-    ]).then(function (r) { return { groups: r[0], monitors: r[1], voltage: r[2], state: r[3], watchdogs: r[4] }; });
+      api('GET', '/state-monitors?period=' + page.monitorPeriod), api('GET', '/availability-watchdogs'), api('GET', '/temperature-monitors?period=' + page.monitorPeriod)
+    ]).then(function (r) { return { groups: r[0], monitors: r[1], voltage: r[2], state: r[3], watchdogs: r[4], temperature: r[5] }; });
   }
   function renderLiveLists(lists, devices) {
     page.renderGroups(lists.groups);
     page.renderMonitors(lists.monitors);
     page.renderVoltageMonitors(lists.voltage);
+    page.renderTemperatureMonitors(lists.temperature);
     page.renderStateMonitors(lists.state);
     page.renderAvailability(devices, lists.watchdogs);
   }

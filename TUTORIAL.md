@@ -247,6 +247,7 @@ The `message` of these cards, the timeline entries and the *Threshold calibrated
 | Activity | `%device%` `%monitor%` `%power%` `%time%` `%duration%` `%duration_human%` `%energy%` `%energy_today%` `%average_power%` `%max_power%` `%average_current%` `%max_current%` `%count%` `%count:word\|words%` |
 | State | the same set, plus `%label%` (the state just entered) |
 | Voltage | `%device%` `%monitor%` `%voltage%` `%event_type%` `%time%` `%duration%` `%duration_human%` `%min_voltage%` `%max_voltage%` `%average_voltage%` `%power%` `%energy%` |
+| Temperature | `%device%` `%monitor%` `%temperature%` `%limit%` `%time%` `%duration%` `%duration_human%` `%min_temperature%` `%max_temperature%` `%battery%` `%last_reading%` |
 | Group | `%group%` `%count%` `%items%` `%count:word\|words%` |
 
 A placeholder that does not apply to that message renders as nothing. One switch in Settings (message

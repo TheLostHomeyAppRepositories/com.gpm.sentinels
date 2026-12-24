@@ -1,0 +1,128 @@
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    #wrap { width: 100%; height: 100%; display: flex; flex-direction: column; padding: var(--homey-su-4, 16px); gap: var(--homey-su-2, 8px); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow-y: auto; }
+    .hidden { display: none; }
+    #head { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+    #title { font-size: 15px; font-weight: 600; color: var(--homey-text-color, #16161a); }
+    #hint, .loading { font-size: 13px; color: var(--homey-text-color-light, #7a7a85); }
+    .row { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--homey-line-color-light, #f2f2f4); }
+    #rows .row:last-child { border-bottom: none; }
+    .line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .name { font-size: 13px; font-weight: 600; color: var(--homey-text-color, #16161a); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; min-width: 0; }
+    .meta { font-size: 11px; color: var(--homey-text-color-light, #7a7a85); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; flex-shrink: 0; background-color: var(--homey-line-color-light, #f2f2f4); color: var(--homey-text-color-light, #7a7a85); }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--homey-line-color, #cfcfd4); }
+    .pill.is-good { background-color: var(--homey-background-color-green, #d9f2e3); color: var(--homey-text-color-green, #1e8e5a); }
+    .pill.is-good .dot { background-color: var(--homey-icon-color-green, #1e8e5a); }
+    .pill.is-bad { background-color: var(--homey-background-color-red, #f9d9d9); color: var(--homey-text-color-red, #b42318); }
+    .pill.is-bad .dot { background-color: var(--homey-icon-color-red, #b42318); }
+    #wrap.stale { opacity: 0.5; transition: opacity 0.3s; }
+    .big { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--homey-text-color, #16161a); }
+    .big.old { opacity: 0.4; }
+  </style>
+</head>
+
+<body>
+  <div id="wrap">
+    <div id="head"><div id="summary" class="pill hidden"></div></div>
+    <div id="hint" class="hidden">No temperature monitors yet. Add one in Sentinels settings, under Monitors, Temperature.</div>
+    <div id="rows"><div class="loading">Loading...</div></div>
+  </div>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var $wrap = document.getElementById('wrap');
+      var $summary = document.getElementById('summary');
+      var $hint = document.getElementById('hint');
+      var $rows = document.getElementById('rows');
+      var hasLoadedOnce = false;
+
+      function fmt(value) { return value === null || value === undefined ? '-' : Number(value).toFixed(1); }
+
+      function pill(text, cls) {
+        var el = document.createElement('div');
+        el.className = 'pill' + (cls ? ' ' + cls : '');
+        el.innerHTML = '<span class="dot"></span><span></span>';
+        el.querySelector('span:last-child').textContent = text;
+        return el;
+      }
+
+      // Time of the last reading, with the day when it was not today.
+      function when(ms) {
+        var date = new Date(ms);
+        var time = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return date.toDateString() === new Date().toDateString() ? time : date.toLocaleDateString([], { day: '2-digit', month: '2-digit' }) + ' ' + time;
+      }
+
+      function duration(seconds) {
+        var minutes = Math.round(seconds / 60);
+        return minutes < 60 ? minutes + ' min' : Math.floor(minutes / 60) + ' h ' + (minutes % 60) + ' min';
+      }
+
+      function addMeta(row, text) {
+        var meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.textContent = text;
+        row.appendChild(meta);
+      }
+
+      var STATES = { NORMAL: ['Normal', 'is-good'], TOO_WARM: ['Too warm', 'is-bad'], TOO_COLD: ['Too cold', 'is-bad'], NO_READING: ['No reading', ''] };
+
+      function renderRow(item) {
+        var row = document.createElement('div');
+        row.className = 'row';
+        var line = document.createElement('div');
+        line.className = 'line';
+        var name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = item.name;
+        var big = document.createElement('div');
+        // An old reading is never shown as the temperature of now.
+        big.className = 'big' + (item.state === 'NO_READING' ? ' old' : '');
+        big.textContent = item.currentTemperature === null ? '-' : fmt(item.currentTemperature) + ' °C';
+        var state = STATES[item.state] || STATES.NO_READING;
+        line.appendChild(name);
+        line.appendChild(pill(state[0], state[1]));
+        line.appendChild(big);
+        row.appendChild(line);
+        if (item.todayMin !== null) addMeta(row, 'today ' + fmt(item.todayMin) + ' to ' + fmt(item.todayMax) + ' °C' + (item.outsideDuration >= 60 ? ' - out of range ' + duration(item.outsideDuration) : ''));
+        var last = item.lastReadingAt ? 'last reading ' + when(item.lastReadingAt) : 'no reading yet';
+        addMeta(row, last + (item.battery === null ? '' : ' - battery ' + Math.round(item.battery) + ' %'));
+        return row;
+      }
+
+      async function load() {
+        if (document.hidden) return;
+        try {
+          var summary = await Homey.api('GET', '/summary');
+          hasLoadedOnce = true;
+          $wrap.classList.remove('stale');
+          $rows.innerHTML = '';
+          if (!summary.total) {
+            $summary.classList.add('hidden');
+            $hint.classList.remove('hidden');
+            return;
+          }
+          $hint.classList.add('hidden');
+          $summary.className = 'pill ' + (summary.abnormalCount ? 'is-bad' : summary.silentCount ? '' : 'is-good');
+          $summary.innerHTML = '<span class="dot"></span><span></span>';
+          $summary.querySelector('span:last-child').textContent = summary.abnormalCount ? summary.abnormalCount + ' out of range' : summary.silentCount ? summary.silentCount + ' without a reading' : 'All normal';
+          summary.items.forEach(function (item) { $rows.appendChild(renderRow(item)); });
+        } catch (error) {
+          if (hasLoadedOnce) $wrap.classList.add('stale');
+        }
+      }
+
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+      load().finally(function () { Homey.ready(); });
+      setInterval(load, 30000);
+    }
+  </script>
+</body>
+
+</html>

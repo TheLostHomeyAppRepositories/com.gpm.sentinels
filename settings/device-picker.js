@@ -23,6 +23,7 @@ function setupDevicePicker(page) {
     var caps = device.capabilities || [];
     if (kind === 'activity') return caps.filter(function (c) { return c.indexOf('measure_power') === 0; });
     if (kind === 'voltage') return caps.filter(function (c) { return c.indexOf('measure_voltage') === 0; });
+    if (kind === 'temperature') return caps.filter(function (c) { return c.indexOf('measure_temperature') === 0; });
     if (kind === 'state') return caps.filter(function (c) {
       var type = device.capabilitiesObj && device.capabilitiesObj[c] && device.capabilitiesObj[c].type;
       if (type !== 'boolean' && type !== 'enum' && type !== 'string') return false;
