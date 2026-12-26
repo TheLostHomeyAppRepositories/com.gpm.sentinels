@@ -89,6 +89,13 @@
           if (summary.state === 'NO_READING') return { text: 'No reading', cls: '' };
           return { text: (summary.state === 'TOO_WARM' ? 'Too warm ' : 'Too cold ') + degrees, cls: 'is-bad' };
         }
+        if (summary.kind === 'range') {
+          var size = Math.abs(summary.currentValue);
+          var reading = summary.currentValue === null ? '—' : Number(Number(summary.currentValue).toFixed(size >= 100 ? 0 : size >= 10 ? 1 : 2)) + (summary.unit ? ' ' + summary.unit : '');
+          if (summary.state === 'NORMAL') return { text: reading, cls: 'is-good' };
+          if (summary.state === 'NO_READING') return { text: 'No reading', cls: '' };
+          return { text: (summary.state === 'TOO_HIGH' ? 'Too high ' : 'Too low ') + reading, cls: 'is-bad' };
+        }
         if (summary.kind === 'group') {
           var allMatch = summary.mismatchCount === 0;
           return { text: allMatch ? 'All match' : summary.mismatchCount + ' mismatch' + (summary.mismatchCount === 1 ? '' : 'es'), cls: allMatch ? 'is-good' : 'is-bad' };

@@ -1,8 +1,8 @@
-/* global t, openModal, closeModal, fieldValue, bindTokenInserter */
+/* global t, openModal, closeModal, fieldValue, bindTokenInserter, byName */
 
 // The Add, Edit and Messages forms of the three kinds of monitor.
 function setupMonitorForms(page) {
-  var Homey = page.Homey, api = page.api, showError = page.showError, refreshMessagePreviews = page.refreshMessagePreviews, activityPreviewData = page.activityPreviewData, statePreviewData = page.statePreviewData, voltagePreviewData = page.voltagePreviewData, temperaturePreviewData = page.temperaturePreviewData, setupModalForm = page.setupModalForm, renderMonitors = page.renderMonitors, renderStateMonitors = page.renderStateMonitors, renderVoltageMonitors = page.renderVoltageMonitors, renderTemperatureMonitors = page.renderTemperatureMonitors, findDevice = page.findDevice, populateCompatibleDeviceSelect = page.populateCompatibleDeviceSelect, setupDeviceCapabilityPicker = page.setupDeviceCapabilityPicker;
+  var Homey = page.Homey, api = page.api, showError = page.showError, refreshMessagePreviews = page.refreshMessagePreviews, activityPreviewData = page.activityPreviewData, statePreviewData = page.statePreviewData, voltagePreviewData = page.voltagePreviewData, temperaturePreviewData = page.temperaturePreviewData, rangePreviewData = page.rangePreviewData, setupModalForm = page.setupModalForm, renderMonitors = page.renderMonitors, renderStateMonitors = page.renderStateMonitors, renderVoltageMonitors = page.renderVoltageMonitors, renderTemperatureMonitors = page.renderTemperatureMonitors, renderRangeMonitors = page.renderRangeMonitors, findDevice = page.findDevice, populateCompatibleDeviceSelect = page.populateCompatibleDeviceSelect, setupDeviceCapabilityPicker = page.setupDeviceCapabilityPicker;
 
   var voltageEditForm = setupModalForm({
     wrapperId: 'voltage-edit-form-wrapper', formId: 'voltage-edit-form', cancelId: 'voltage-edit-cancel-btn',
@@ -59,7 +59,7 @@ function setupMonitorForms(page) {
   function temperatureFields(prefix) {
     return {
       name: fieldValue(prefix + '-name'), deviceId: fieldValue(prefix + '-device'), minTemperature: fieldValue(prefix + '-min'), maxTemperature: fieldValue(prefix + '-max'),
-      delayMinutes: fieldValue(prefix + '-delay'), staleMinutes: fieldValue(prefix + '-stale')
+      delayMinutes: fieldValue(prefix + '-delay'), staleMinutes: fieldValue(prefix + '-stale'), linkedMonitorId: fieldValue(prefix + '-linked')
     };
   }
   function openTemperatureEditForm(monitor) {
@@ -71,10 +71,10 @@ function setupMonitorForms(page) {
     set('max', monitor.configuredMaxTemperature);
     set('delay', monitor.delayMinutes);
     set('stale', monitor.staleMinutes);
-    temperatureEditForm.open(monitor.id);
+    loadCauses('temperature-edit', monitor.linkedMonitorId, monitor.linkedName).then(function () { temperatureEditForm.open(monitor.id); }).catch(showError);
   }
 
-  var TEMPERATURE_TEMPLATES = ['messageTemplateTooWarm', 'messageTemplateTooCold', 'messageTemplateNormalized', 'messageTemplateSilent'];
+  var TEMPERATURE_TEMPLATES = ['messageTemplateTooWarm', 'messageTemplateTooCold', 'messageTemplateNormalized', 'messageTemplateSilent', 'messageTemplateNoEffect'];
   bindTokenInserter('.temperature-token-btn', '.temperature-token-target', document.getElementById('temperature-messageTemplateTooWarm'));
   var temperatureMessageForm = setupModalForm({
     wrapperId: 'temperature-message-form-wrapper', formId: 'temperature-message-form', cancelId: 'temperature-message-cancel-btn',
@@ -93,6 +93,100 @@ function setupMonitorForms(page) {
     TEMPERATURE_TEMPLATES.forEach(function (name) { document.getElementById('temperature-' + name).value = monitor[name] || ''; });
     refreshMessagePreviews();
     temperatureMessageForm.open(monitor.id);
+  }
+
+  // "What changes this value?": the Activity and State monitors, then the devices that turn on and off, those in the sensor's
+  // own zone first. The monitors are asked when a form opens, so a new one is there.
+  var causeMonitors = [];
+  function fillCauses(prefix, selected, selectedName) {
+    var select = document.getElementById(prefix + '-linked');
+    var sensor = findDevice(fieldValue(prefix + '-device'));
+    var zone = sensor && sensor.zoneName;
+    var switches = page.allDevices.filter(function (device) { return device.capabilities.indexOf('onoff') !== -1 && !(sensor && device.id === sensor.id); }).sort(byName);
+    var asOption = function (device) { return { id: 'device:' + device.id, name: device.name + (device.zoneName ? ' (' + device.zoneName + ')' : '') }; };
+    var near = function (device) { return Boolean(zone) && device.zoneName === zone; };
+    select.innerHTML = '';
+    var add = function (parent, item) {
+      var option = document.createElement('option');
+      option.value = item.id;
+      option.textContent = item.name;
+      parent.appendChild(option);
+    };
+    add(select, { id: '', name: t('Nothing chosen') });
+    [
+      [t('Devices in the same zone'), switches.filter(near).map(asOption)],
+      [t('Monitors'), causeMonitors],
+      [t('Other devices'), switches.filter(function (device) { return !near(device); }).map(asOption)]
+    ].forEach(function (group) {
+      if (!group[1].length) return;
+      var box = document.createElement('optgroup');
+      box.label = group[0];
+      group[1].forEach(function (item) { add(box, item); });
+      select.appendChild(box);
+    });
+    select.value = selected || '';
+    if (selected && select.value !== selected) {
+      add(select, { id: selected, name: t('{name} (not available)', { name: selectedName || t('Current device') }) });
+      select.value = selected;
+    }
+  }
+  function loadCauses(prefix, selected, selectedName) {
+    return Promise.all([api('GET', '/monitors?period=day'), api('GET', '/state-monitors?period=day')]).then(function (lists) {
+      causeMonitors = lists[0].concat(lists[1]).sort(byName);
+      fillCauses(prefix, selected, selectedName);
+    });
+  }
+  // The Add form: another sensor can be in another zone, which changes the order of the list.
+  function setupCauses(prefix, buttonId) {
+    document.getElementById(buttonId).addEventListener('click', function () { loadCauses(prefix, '').catch(showError); });
+    ['family', 'zone', 'search', 'device'].forEach(function (field) {
+      document.getElementById(prefix + '-' + field).addEventListener(field === 'search' ? 'input' : 'change', function () { fillCauses(prefix, fieldValue(prefix + '-linked')); });
+    });
+  }
+
+  var rangeEditForm = setupModalForm({
+    wrapperId: 'range-edit-form-wrapper', formId: 'range-edit-form', cancelId: 'range-edit-cancel-btn',
+    listPath: '/range-monitors', render: renderRangeMonitors,
+    putPath: function (id) { return '/range-monitors/' + id; },
+    payload: function () { return rangeFields('range-edit'); }
+  });
+  function rangeFields(prefix) {
+    return {
+      name: fieldValue(prefix + '-name'), deviceId: fieldValue(prefix + '-device'), minValue: fieldValue(prefix + '-min'), maxValue: fieldValue(prefix + '-max'),
+      delayMinutes: fieldValue(prefix + '-delay'), staleMinutes: fieldValue(prefix + '-stale'), linkedMonitorId: fieldValue(prefix + '-linked')
+    };
+  }
+  function openRangeEditForm(monitor) {
+    var set = function (field, value) { document.getElementById('range-edit-' + field).value = value === null ? '' : value; };
+    document.getElementById('range-edit-form-name').textContent = monitor.name;
+    populateCompatibleDeviceSelect(document.getElementById('range-edit-device'), monitor.capability, monitor.deviceId, monitor.deviceName);
+    set('name', monitor.name);
+    set('min', monitor.configuredMinValue);
+    set('max', monitor.configuredMaxValue);
+    set('delay', monitor.delayMinutes);
+    set('stale', monitor.staleMinutes);
+    loadCauses('range-edit', monitor.linkedMonitorId, monitor.linkedName).then(function () { rangeEditForm.open(monitor.id); }).catch(showError);
+  }
+
+  var RANGE_TEMPLATES = ['messageTemplateTooHigh', 'messageTemplateTooLow', 'messageTemplateNormalized', 'messageTemplateSilent', 'messageTemplateNoEffect'];
+  bindTokenInserter('.range-token-btn', '.range-token-target', document.getElementById('range-messageTemplateTooHigh'));
+  var rangeMessageForm = setupModalForm({
+    wrapperId: 'range-message-form-wrapper', formId: 'range-message-form', cancelId: 'range-message-cancel-btn',
+    listPath: '/range-monitors', render: renderRangeMonitors,
+    putPath: function (id) { return '/range-monitors/' + id + '/messages'; },
+    payload: function () {
+      var body = {};
+      RANGE_TEMPLATES.forEach(function (name) { body[name] = fieldValue('range-' + name); });
+      return body;
+    }
+  });
+  function openRangeMessageForm(monitor) {
+    document.getElementById('range-message-form-name').textContent = monitor.name;
+    rangePreviewData.device = monitor.deviceName;
+    rangePreviewData.monitor = monitor.name;
+    RANGE_TEMPLATES.forEach(function (name) { document.getElementById('range-' + name).value = monitor[name] || ''; });
+    refreshMessagePreviews();
+    rangeMessageForm.open(monitor.id);
   }
 
   bindTokenInserter('.activity-token-btn', '.activity-token-target', document.getElementById('activity-messageTemplateFinished'));
@@ -145,7 +239,7 @@ function setupMonitorForms(page) {
       return {
         name: fieldValue('state-edit-name'), deviceId: fieldValue('state-edit-device'),
         trueLabel: fieldValue('state-edit-true-label'), falseLabel: fieldValue('state-edit-false-label'),
-        activeValues: fieldValue('state-edit-active-values')
+        activeValues: fieldValue('state-edit-active-values'), continuityMinutes: fieldValue('state-edit-continuity')
       };
     }
   });
@@ -155,6 +249,7 @@ function setupMonitorForms(page) {
     populateCompatibleDeviceSelect(document.getElementById('state-edit-device'), monitor.capability, monitor.deviceId, monitor.deviceName);
     document.getElementById('state-edit-true-label').value = monitor.trueLabel || '';
     document.getElementById('state-edit-false-label').value = monitor.falseLabel || '';
+    document.getElementById('state-edit-continuity').value = monitor.continuityMinutes || 0;
     var isMultiValue = Array.isArray(monitor.activeValues) && monitor.activeValues.length > 0;
     document.getElementById('state-edit-active-values').value = isMultiValue ? monitor.activeValues.join(', ') : '';
     document.getElementById('state-edit-active-values-wrap').classList.toggle('hidden', !isMultiValue);
@@ -236,6 +331,19 @@ function setupMonitorForms(page) {
     }
   });
 
+  setupAddForm({
+    buttonId: 'add-range-monitor-btn', wrapperId: 'range-add-form-wrapper', formId: 'range-add-form', cancelId: 'range-add-cancel-btn',
+    picker: setupDeviceCapabilityPicker('range-add', 'range'),
+    path: '/range-monitors', render: renderRangeMonitors,
+    payload: function () {
+      var body = rangeFields('range-add');
+      body.capability = fieldValue('range-add-capability');
+      return body;
+    }
+  });
+  setupCauses('temperature-add', 'add-temperature-monitor-btn');
+  setupCauses('range-add', 'add-range-monitor-btn');
+
   // The type of sensor gives the two labels and the messages their words. The likely one is chosen from the capability;
   // "My own words" shows the label boxes.
   function refreshStateLabels() {
@@ -243,7 +351,7 @@ function setupMonitorForms(page) {
   }
   function suggestStateType() {
     var family = fieldValue('state-add-capability').split('.')[0];
-    document.getElementById('state-add-type').value = { alarm_contact: 'open', onoff: 'onoff', alarm_rain: 'rain' }[family] || '';
+    document.getElementById('state-add-type').value = { alarm_contact: 'open', alarm_open: 'open', alarm_opendoor: 'open', onoff: 'onoff', alarm_rain: 'rain' }[family] || '';
     refreshStateLabels();
   }
   document.getElementById('state-add-type').addEventListener('change', refreshStateLabels);
@@ -269,7 +377,8 @@ function setupMonitorForms(page) {
       return {
         deviceId: fieldValue('state-add-device'), capability: fieldValue('state-add-capability'),
         type: fieldValue('state-add-type'), trueLabel: fieldValue('state-add-true-label'), falseLabel: fieldValue('state-add-false-label'),
-        name: fieldValue('state-add-name'), activeValues: fieldValue('state-add-active-values')
+        name: fieldValue('state-add-name'), activeValues: fieldValue('state-add-active-values'),
+        continuityMinutes: fieldValue('state-add-continuity')
       };
     }
   });
@@ -287,6 +396,8 @@ function setupMonitorForms(page) {
   page.openStateMessageForm = openStateMessageForm;
   page.openTemperatureEditForm = openTemperatureEditForm;
   page.openTemperatureMessageForm = openTemperatureMessageForm;
+  page.openRangeEditForm = openRangeEditForm;
+  page.openRangeMessageForm = openRangeMessageForm;
   page.openVoltageEditForm = openVoltageEditForm;
   page.openVoltageMessageForm = openVoltageMessageForm;
 }

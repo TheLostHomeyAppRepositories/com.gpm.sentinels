@@ -61,15 +61,17 @@ test('an average is weighted by time, and an alert still open counts', async () 
   assert.equal(generateTextReport('x', 'day', data, 'UTC', T0 + 62 * MIN), 'Thermo (today): average 5.0 °C, from 4.0 to 10.0 °C, out of range 10 min.');
 });
 
-test('limits: one is enough, a decimal comma and a blank are understood, nonsense is refused', async () => {
+test('limits: none is needed, a decimal comma and a blank are understood, nonsense is refused', async () => {
   const store = await memoryStore();
-  assert.throws(() => store.createTemperatureMonitor({ device, minTemperature: '', maxTemperature: ' ' }), /minimum or a maximum/);
   assert.throws(() => store.createTemperatureMonitor({ device, maxTemperature: 'cold' }), /numbers/);
   const monitor = store.createTemperatureMonitor({ device, minTemperature: '', maxTemperature: '\u221212,5' });
   assert.deepEqual([monitor.minTemperature, monitor.maxTemperature, monitor.delayMinutes, monitor.staleMinutes], [null, -12.5, 30, 180]);
   assert.throws(() => store.updateTemperatureMonitor(monitor, { minTemperature: 0 }), /less than/);
   assert.equal(monitor.minTemperature, null);
   assert.throws(() => store.createTemperatureMonitor({ device, maxTemperature: 5 }), /already/);
+  const free = store.createTemperatureMonitor({ device: { id: 'other', name: 'Room' }, minTemperature: '', maxTemperature: ' ' });
+  assert.deepEqual([free.minTemperature, free.maxTemperature], [null, null]);
+  assert.deepEqual(engine.processSample(free, { temperature: 60, timestamp: T0 }), []);
 });
 
 test('periods survive the compact storage, and old ones fold into one row per day without changing the numbers', async () => {

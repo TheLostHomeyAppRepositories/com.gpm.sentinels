@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en": "Sentinels Range",
+    "da": "Sentinels Område",
+    "de": "Sentinels Bereich",
+    "es": "Sentinels Rango",
+    "fr": "Sentinels Plage",
+    "it": "Sentinels Intervallo",
+    "nl": "Sentinels Bereik",
+    "no": "Sentinels Område",
+    "sv": "Sentinels Intervall"
+  },
+  "height": 320,
+  "settings": [],
+  "api": {
+    "getSummary": {
+      "method": "GET",
+      "path": "/summary"
+    }
+  }
+}

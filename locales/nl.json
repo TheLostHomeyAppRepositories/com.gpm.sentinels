@@ -27,12 +27,12 @@
     },
     "contact": {
       "false": {
-        "zero": "%group% zijn allemaal gesloten.",
+        "zero": "Alles is gesloten.",
         "one": "%items% staat open.",
         "many": "%count% open: %items%."
       },
       "true": {
-        "zero": "%group% staan allemaal open.",
+        "zero": "Alles staat open.",
         "one": "%items% is gesloten.",
         "many": "%count% gesloten: %items%."
       }
@@ -48,18 +48,6 @@
         "one": "%items% is gesloten.",
         "many": "%count% kleppen gesloten: %items%."
       }
-    },
-    "garage": {
-      "false": {
-        "zero": "Alle garagedeuren (%group%) zijn gesloten.",
-        "one": "%items% staat open.",
-        "many": "%count% garagedeuren open: %items%."
-      },
-      "true": {
-        "zero": "Alle garagedeuren (%group%) staan open.",
-        "one": "%items% is gesloten.",
-        "many": "%count% garagedeuren gesloten: %items%."
-      }
     }
   },
   "voltageMessageDefaults": {
@@ -71,7 +59,15 @@
     "tooWarm": "%monitor% is te warm - %temperature% °C (grens %limit% °C).",
     "tooCold": "%monitor% is te koud - %temperature% °C (grens %limit% °C).",
     "normalized": "%monitor% is weer normaal na %duration_human% (%min_temperature% tot %max_temperature% °C).",
-    "silent": "%monitor% heeft al %duration_human% geen meting gestuurd (laatste: %temperature% °C). Controleer de batterij van de sensor."
+    "silent": "%monitor% heeft al %duration_human% geen meting gestuurd (laatste: %temperature% °C). Controleer de batterij van de sensor.",
+    "noEffect": "%source% staat al %duration_human% aan, maar %monitor% is niet veranderd zoals gewoonlijk (nu %temperature% °C)."
+  },
+  "rangeMessageDefaults": {
+    "tooHigh": "%monitor% is te hoog - %value% %unit% (grens %limit% %unit%).",
+    "tooLow": "%monitor% is te laag - %value% %unit% (grens %limit% %unit%).",
+    "normalized": "%monitor% is weer binnen het bereik na %duration_human% (%min_value% tot %max_value% %unit%).",
+    "silent": "%monitor% heeft al %duration_human% geen meting gestuurd (laatste: %value% %unit%). Controleer de sensor.",
+    "noEffect": "%source% staat al %duration_human% aan, maar %monitor% is niet veranderd zoals gewoonlijk (nu %value% %unit%)."
   },
   "activityMessageDefaults": {
     "started": "%monitor% is ingeschakeld (%power% W)",
@@ -136,7 +132,8 @@
     "voltage": "%monitor% (%period%): gemiddeld %average% V, bereik %min%-%max% V, incidenten %incidents%.",
     "state": "%monitor% (%period%): sessies %sessions%, %label% %duration%.",
     "temperature": "%monitor% (%period%): gemiddeld %average% °C, van %min% tot %max% °C, buiten bereik %outside%.",
-    "temperatureNone": "%monitor% (%period%): geen meting."
+    "temperatureNone": "%monitor% (%period%): geen meting.",
+    "range": "%monitor% (%period%): gemiddeld %average%, van %min% tot %max%, buiten bereik %outside%."
   },
   "anyChoice": {
     "activity": "Elke activiteitsmonitor",
@@ -146,7 +143,8 @@
     "device": "Elk bewaakt apparaat",
     "group": "Elke groep",
     "description": "Werkt voor allemaal",
-    "temperature": "Elke temperatuurmonitor"
+    "temperature": "Elke temperatuurmonitor",
+    "range": "Elke bereikmonitor"
   },
   "settingsLanguage": "nl"
 }

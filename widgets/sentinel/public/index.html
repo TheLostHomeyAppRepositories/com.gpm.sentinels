@@ -264,6 +264,22 @@
           document.getElementById('stat2-value').innerText = summary.minTemperature !== null ? formatNumber(summary.minTemperature, 1) + ' to ' + formatNumber(summary.maxTemperature, 1) + ' °C' : '—';
           document.getElementById('stat2-label').innerText = 'Range (' + periodLabel + ')';
         }
+        if (summary.kind === 'range') {
+          renderChart(null);
+          var noReading = summary.state === 'NO_READING';
+          var within = summary.state === 'NORMAL';
+          var withUnit = function (value) {
+            var size = Math.abs(value);
+            return formatNumber(value, size >= 100 || Number.isInteger(value) ? 0 : size >= 10 ? 1 : 2) + (summary.unit ? ' ' + summary.unit : '');
+          };
+          $status.className = within ? 'is-good' : (noReading ? '' : 'is-bad');
+          $statusLabel.innerText = within ? 'Normal' : (noReading ? 'No reading' : (summary.state === 'TOO_HIGH' ? 'Too high' : 'Too low'));
+          sinceMs = noReading ? summary.lastReadingAt : (within ? null : summary.eventSince);
+          document.getElementById('stat1-value').innerText = summary.currentValue !== null ? withUnit(summary.currentValue) : '—';
+          document.getElementById('stat1-label').innerText = noReading ? 'Last reading' : 'Now';
+          document.getElementById('stat2-value').innerText = summary.minValue !== null ? withUnit(summary.minValue) + ' to ' + withUnit(summary.maxValue) : '—';
+          document.getElementById('stat2-label').innerText = 'Range (' + periodLabel + ')';
+        }
         $liveTimer.classList.toggle('hidden', sinceMs === null);
         if (sinceMs !== null) tickLiveTimer();
       }

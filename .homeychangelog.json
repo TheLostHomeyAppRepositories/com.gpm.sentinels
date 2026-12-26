@@ -49,5 +49,8 @@
   },
   "1.0.16": {
     "en": "New Temperature monitor for a fridge, freezer or room: set a minimum, a maximum or both. It alerts only after the time you choose (30 minutes by default), so an opened door does not count, and it tells you when the sensor stops reporting. With Flow cards, statistics and a Temperature widget. State monitors now ask for the type of sensor (open/closed, on/off or rain) and fill in the texts for you. New Solar widget: production per day of the month or per month of the year, from Homey Energy. The app now asks for read-only access to your Homey; Homey applies this from version 13.7.1."
+  },
+  "1.0.17": {
+    "en": "Temperature and Range monitors can learn: choose what changes the value (an air conditioner, a pump) and after 5 runs the app knows the usual effect, and a Flow card tells you when it runs without it. New Range monitor for any other number, such as a tank level, humidity or CO2, with its history as a line, optional limits, Flow cards and a widget. Limits of a Temperature monitor are now optional. State monitors can join short pauses, so rain with a break counts once. Groups: doors, windows and garage doors are one type, and a door without a reading no longer counts as closed. Fixes the Edit form, which did not show the current device: saving a Voltage or Temperature monitor could move it to another device."
   }
 }

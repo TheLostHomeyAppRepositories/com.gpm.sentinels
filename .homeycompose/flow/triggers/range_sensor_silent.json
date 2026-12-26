@@ -1,0 +1,216 @@
+{
+  "title": {
+    "en": "Range sensor stopped reporting",
+    "da": "Områdesensor holdt op med at sende",
+    "de": "Bereichssensor meldet sich nicht mehr",
+    "es": "El sensor de rango dejó de enviar datos",
+    "fr": "Le capteur de plage n'envoie plus de données",
+    "it": "Il sensore di intervallo ha smesso di inviare dati",
+    "nl": "Bereiksensor meldt zich niet meer",
+    "no": "Områdesensor sluttet å rapportere",
+    "sv": "Intervallsensorn slutade rapportera"
+  },
+  "titleFormatted": {
+    "en": "Range sensor stopped reporting ([[monitor]])",
+    "da": "Områdesensor holdt op med at sende ([[monitor]])",
+    "de": "Bereichssensor meldet sich nicht mehr ([[monitor]])",
+    "es": "El sensor de rango dejó de enviar datos ([[monitor]])",
+    "fr": "Le capteur de plage n'envoie plus de données ([[monitor]])",
+    "it": "Il sensore di intervallo ha smesso di inviare dati ([[monitor]])",
+    "nl": "Bereiksensor meldt zich niet meer ([[monitor]])",
+    "no": "Områdesensor sluttet å rapportere ([[monitor]])",
+    "sv": "Intervallsensorn slutade rapportera ([[monitor]])"
+  },
+  "hint": {
+    "en": "Runs when the sensor of a range monitor has sent no reading for the time set in Settings.",
+    "da": "Kører, når sensoren i en områdemonitor ikke har sendt en måling i den tid, der er angivet i indstillingerne.",
+    "de": "Wird ausgeführt, wenn der Sensor eines Bereichsmonitors für die in den Einstellungen festgelegte Zeit keinen Messwert gesendet hat.",
+    "es": "Se ejecuta cuando el sensor de un monitor de rango no ha enviado lecturas durante el tiempo fijado en Ajustes.",
+    "fr": "Se déclenche quand le capteur d'un moniteur de plage n'a envoyé aucune mesure pendant la durée définie dans les réglages.",
+    "it": "Si avvia quando il sensore di un monitor di intervallo non invia letture per il tempo indicato nelle impostazioni.",
+    "nl": "Wordt uitgevoerd als de sensor van een bereikmonitor de in Instellingen ingestelde tijd geen meting heeft gestuurd.",
+    "no": "Kjører når sensoren til en områdemonitor ikke har sendt noen måling i tiden som er satt i innstillingene.",
+    "sv": "Körs när sensorn för en intervallövervakare inte har skickat någon mätning under den tid som anges i inställningarna."
+  },
+  "args": [
+    {
+      "name": "monitor",
+      "type": "autocomplete",
+      "required": true,
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      },
+      "hint": {
+        "en": "Which range monitor to watch. Pick \"Any range monitor\" to run for all of them; the tokens say which one it was.",
+        "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
+        "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Beliebiger Bereichsmonitor\", damit es für alle läuft; die Tokens sagen, welcher es war.",
+        "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango\" para que se ejecute con todos; las etiquetas indican cuál fue.",
+        "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage\" pour tous ; les jetons indiquent lequel c'était.",
+        "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo\" per tutti; i token dicono quale è stato.",
+        "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
+        "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor\" for å kjøre for alle; tokenene forteller hvilken det var.",
+        "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare\" för att köra för alla; taggarna säger vilken det var."
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "nl": "Apparaat",
+        "no": "Enhet",
+        "sv": "Enhet"
+      }
+    },
+    {
+      "name": "monitor",
+      "type": "string",
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      }
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "title": {
+        "en": "Value",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "nl": "Waarde",
+        "no": "Verdi",
+        "sv": "Värde"
+      }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "title": {
+        "en": "Unit",
+        "da": "Enhed",
+        "de": "Einheit",
+        "es": "Unidad",
+        "fr": "Unité",
+        "it": "Unità",
+        "nl": "Eenheid",
+        "no": "Enhet",
+        "sv": "Enhet"
+      }
+    },
+    {
+      "name": "last_reading",
+      "type": "string",
+      "title": {
+        "en": "Last reading (local time)",
+        "da": "Seneste måling (lokal tid)",
+        "de": "Letzter Messwert (Ortszeit)",
+        "es": "Última lectura (hora local)",
+        "fr": "Dernière mesure (heure locale)",
+        "it": "Ultima lettura (ora locale)",
+        "nl": "Laatste meting (lokale tijd)",
+        "no": "Siste måling (lokal tid)",
+        "sv": "Senaste mätning (lokal tid)"
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "title": {
+        "en": "Duration (seconds)",
+        "da": "Varighed (sekunder)",
+        "de": "Dauer (Sekunden)",
+        "es": "Duración (segundos)",
+        "fr": "Durée (secondes)",
+        "it": "Durata (secondi)",
+        "nl": "Duur (seconden)",
+        "no": "Varighet (sekunder)",
+        "sv": "Tid (sekunder)"
+      }
+    },
+    {
+      "name": "duration_human",
+      "type": "string",
+      "title": {
+        "en": "Duration",
+        "da": "Varighed",
+        "de": "Dauer",
+        "es": "Duración",
+        "fr": "Durée",
+        "it": "Durata",
+        "nl": "Duur",
+        "no": "Varighet",
+        "sv": "Tid"
+      }
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "title": {
+        "en": "Time (local)",
+        "da": "Tid (lokal)",
+        "de": "Zeit (lokal)",
+        "es": "Hora (local)",
+        "fr": "Heure (locale)",
+        "it": "Ora (locale)",
+        "nl": "Tijd (lokaal)",
+        "no": "Tid (lokal)",
+        "sv": "Tid (lokal)"
+      }
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "title": {
+        "en": "Timestamp",
+        "da": "Tidsstempel",
+        "de": "Zeitstempel",
+        "es": "Marca de tiempo",
+        "fr": "Horodatage",
+        "it": "Data e ora",
+        "nl": "Tijdstempel",
+        "no": "Tidsstempel",
+        "sv": "Tidsstämpel"
+      }
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "da": "Besked",
+        "de": "Nachricht",
+        "es": "Mensaje",
+        "fr": "Message",
+        "it": "Messaggio",
+        "nl": "Bericht",
+        "no": "Melding",
+        "sv": "Meddelande"
+      }
+    }
+  ]
+}

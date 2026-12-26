@@ -1,4 +1,4 @@
-/* global t, formatLastSeen, openModal, closeModal, formatEnergy, formatDuration, escapeHtml, renderSparkline, entityRow, actionLink, entityActions, renderEmptyList, byName */
+/* global t, formatLastSeen, openModal, closeModal, formatEnergy, formatDuration, escapeHtml, renderSparkline, renderLine, formatReading, entityRow, actionLink, entityActions, renderEmptyList, byName */
 
 // The Activity, State and Voltage lists and the actions on their rows.
 function setupMonitorLists(page) {
@@ -203,6 +203,16 @@ function setupMonitorLists(page) {
     });
   }
 
+  // What the app has learned about the thing that changes the value, in one sentence.
+  function effectText(monitor, reading) {
+    var name = escapeHtml(monitor.linkedName);
+    var effect = monitor.effect;
+    if (effect.state === 'learning') return t('Learning what {name} does: {n} of {needed} runs', { name: name, n: effect.runs, needed: effect.needed });
+    if (effect.state === 'unclear') return t('{name}: no clear effect so far', { name: name });
+    var values = { name: name, value: reading(Math.abs(effect.change)), duration: formatDuration(effect.minutes * 60) };
+    return '<strong>' + (effect.change < 0 ? t('{name} usually lowers it by {value} in {duration}', values) : t('{name} usually raises it by {value} in {duration}', values)) + '</strong>';
+  }
+
   function renderTemperatureMonitors(monitors) {
     renderEntityList({
       containerId: 'temperature-monitors-body', items: monitors, empty: t('No temperature monitors yet. Click "Add temperature monitor" to watch a fridge, a freezer or a room.'),
@@ -220,8 +230,9 @@ function setupMonitorLists(page) {
           metaBits.push(t('range {range}', { range: t('{min} to {max} °C', { min: monitor.minTemperature.toFixed(1), max: monitor.maxTemperature.toFixed(1) }) }));
           metaBits.push(t('average {average} °C', { average: monitor.averageTemperature.toFixed(1) }));
         }
-        metaBits.push(t('{warm} too warm · {cold} too cold', { warm: monitor.tooWarmCount, cold: monitor.tooColdCount }));
+        if (monitor.configuredMinTemperature !== null || monitor.configuredMaxTemperature !== null) metaBits.push(t('{warm} too warm · {cold} too cold', { warm: monitor.tooWarmCount, cold: monitor.tooColdCount }));
         if (monitor.outsideDuration >= 60) metaBits.push(t('out of range for {duration}', { duration: formatDuration(monitor.outsideDuration) }));
+        if (monitor.linkedName) metaBits.push(effectText(monitor, function (value) { return value.toFixed(1) + ' °C'; }));
         return { nameHtml: escapeHtml(monitor.name) + ' <span class="badge ' + badge + '">' + escapeHtml(t(monitor.state).replace('_', ' ')) + '</span>' + deviceMissingBadge(monitor), metaBits: metaBits };
       },
       actions: function (monitor) {
@@ -233,9 +244,42 @@ function setupMonitorLists(page) {
     });
   }
 
+  function renderRangeMonitors(monitors) {
+    renderEntityList({
+      containerId: 'range-monitors-body', items: monitors, empty: t('No range monitors yet. Click "Add range monitor" to follow a water tank, the humidity or any other measured value.'),
+      path: '/range-monitors', render: renderRangeMonitors, deleteWhat: 'Delete range monitor "{name}"?',
+      describe: function (monitor) {
+        var reading = function (value) { return escapeHtml(formatReading(value, monitor.unit)); };
+        var silent = monitor.state === 'NO_READING';
+        var badge = monitor.state === 'NORMAL' ? 'badge-active' : silent ? 'badge-standby' : 'badge-danger';
+        var metaBits = [escapeHtml(monitor.deviceName)];
+        if (monitor.currentValue === null) metaBits.push(t('no reading'));
+        else metaBits.push(t(silent ? 'last reading {value}' : '{value} now', { value: reading(monitor.currentValue) }) + ' (' + formatLastSeen(monitor.lastReadingAt) + ')');
+        if (monitor.battery !== null) metaBits.push(t('battery {battery} %', { battery: Math.round(monitor.battery) }));
+        if (monitor.minValue !== null) {
+          metaBits.push(t('range {range}', { range: t('{min} to {max}', { min: reading(monitor.minValue), max: reading(monitor.maxValue) }) }));
+          metaBits.push(t('average {average}', { average: reading(monitor.averageValue) }));
+        }
+        if (monitor.configuredMinValue !== null || monitor.configuredMaxValue !== null) metaBits.push(t('{low} too low · {high} too high', { low: monitor.tooLowCount, high: monitor.tooHighCount }));
+        if (monitor.outsideDuration >= 60) metaBits.push(t('out of range for {duration}', { duration: formatDuration(monitor.outsideDuration) }));
+        if (monitor.usualStart !== null) metaBits.push(t('When {name} starts: usually {value}', { name: escapeHtml(monitor.linkedName), value: reading(monitor.usualStart) }));
+        if (monitor.usualStop !== null) metaBits.push(t('When {name} stops: usually {value}', { name: escapeHtml(monitor.linkedName), value: reading(monitor.usualStop) }));
+        if (monitor.linkedName) metaBits.push(effectText(monitor, reading));
+        return { nameHtml: escapeHtml(monitor.name) + ' <span class="badge ' + badge + '">' + escapeHtml(t(monitor.state).replace('_', ' ')) + '</span>' + deviceMissingBadge(monitor), metaBits: metaBits, sparkline: renderLine(monitor.chart, monitor.unit) };
+      },
+      actions: function (monitor) {
+        return [
+          actionLink(t('Edit'), function () { page.openRangeEditForm(monitor); }),
+          actionLink(t('Messages'), function () { page.openRangeMessageForm(monitor); })
+        ];
+      }
+    });
+  }
+
   page.setupModalForm = setupModalForm;
   page.renderMonitors = renderMonitors;
   page.renderStateMonitors = renderStateMonitors;
   page.renderVoltageMonitors = renderVoltageMonitors;
   page.renderTemperatureMonitors = renderTemperatureMonitors;
+  page.renderRangeMonitors = renderRangeMonitors;
 }

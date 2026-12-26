@@ -11,7 +11,7 @@ For every detail, see [HOWTO.md](HOWTO.md). For worked examples with real tokens
 [What it is](#what-it-is) ·
 [Which monitor](#which-monitor-do-i-need) ·
 [First monitor](#your-first-monitor-in-two-minutes) ·
-[The six kinds](#the-six-kinds) ·
+[The seven kinds](#the-seven-kinds) ·
 [Flows](#flows) ·
 [Out of the ordinary](#when-something-is-out-of-the-ordinary) ·
 [Messages and language](#messages-and-language) ·
@@ -35,6 +35,7 @@ detail for 7 days, a summary per day for 90 days, and each cycle for a year.
 | When something is open, on or detected | State monitor | Door, light, motion sensor, "Running" state of an appliance |
 | If the mains voltage leaves a safe range | Voltage monitor | Each phase of an energy meter |
 | If a fridge, a freezer or a room gets too warm or too cold | Temperature monitor | Thermometer in the freezer |
+| How full a tank is over the day, or when the humidity gets too high | Range monitor | Level sensor in the water tank |
 | If several devices are all as expected | Group | All doors and windows closed, all lights off |
 | If a device stopped working or its battery is low | Availability | Any device; nothing to set up |
 
@@ -54,7 +55,7 @@ detail for 7 days, a summary per day for 90 days, and each cycle for a year.
 The message comes ready, for example *Bomba do poço desligou - 50 min, 1,24 kWh (3 hoje)*, in the language you
 chose (see [Messages and language](#messages-and-language)).
 
-## The six kinds
+## The seven kinds
 
 - **Activity**: turns a power reading into cycles: duration, energy, average and peak power. Learns its own
   threshold. For a device without a clean power signal, two Flows with **Start monitoring device** and **Stop
@@ -63,12 +64,37 @@ chose (see [Messages and language](#messages-and-language)).
   sessions and time in each state.
 - **Voltage**: set a minimum and maximum. A run of bad readings is one incident: one trigger when it starts, one
   with min, max and duration when it ends.
-- **Temperature**: set a minimum, a maximum or both. It alerts after 30 minutes outside, so an opened door does not
+- **Temperature**: set a minimum, a maximum, both or none (then it only keeps the history). It alerts after 30 minutes outside, so an opened door does not
   count. After 3 hours without a reading it says so instead of trusting the old value. Both times can be changed.
-- **Groups**: two or more doors, lights, switches, valves or garage doors with an expected state. Fires the moment
-  one member is wrong, and again when all are right.
+- **Range**: any other measured number, such as a tank level, humidity or CO2. It keeps the history as a line. A minimum
+  and a maximum are optional.
+- **Groups**: two or more doors (windows and garage doors too), lights, switches or valves with an expected state. Fires the moment
+  one member is wrong, and again when all are right. A member without a reading is not counted as closed or off: a check
+  lists it, and the group does not report that all is right until it has one. A door with both a contact sensor and an opener
+  is read through the sensor.
 - **Availability**: checks every device once an hour: not reporting, unavailable, low battery. Add a **watchdog**
   to a device you want its own triggers and limit for.
+
+### What changes this value?
+
+A Temperature or Range monitor can be told what acts on it: an air conditioner, a pump, an extractor fan. Choose a device
+that turns on and off, or an Activity or State monitor (the right choice for a pump on an energy meter). That is all to set.
+
+- **It learns.** The list says `Learning what Pump does: 3 of 5 runs`, then `Pump usually raises it by 33 % in 30 min`.
+- **It warns.** When a run lasts as long as it usually needs and does less than a quarter of the usual change, the card
+  **Temperature not changing as usual** or **Value not changing as usual** fires, once per run.
+- **It stays quiet** while learning, when the value was already where the appliance usually brings it (a room that is
+  already cold), when it was switched off early, when the sensor has no recent reading (it waits for the next one
+  first), when the appliance cannot be reached, and when there is no clear
+  pattern (`no clear effect so far`). A value that changes while the appliance is off means nothing to it.
+
+It compares with the last 20 runs. It shows that something is different, not why: an open window and a broken air
+conditioner look the same.
+
+### Short pauses
+
+**More options** on a State monitor joins short pauses: with `20` minutes, rain that stops for ten minutes and starts again
+is one rain. The pause counts as active, and the *finished* message comes 20 minutes after the real end, with the right duration.
 
 **Edit** on a monitor can rename it or move it to another device without losing its history. **Reset stats** clears
 the numbers and keeps the setup.
@@ -78,7 +104,7 @@ the numbers and keeps the setup.
 ### One Flow for all of them
 
 Every trigger that asks for a monitor, group or device starts its list with an **Any …** choice: Any activity
-monitor, Any state monitor, Any voltage monitor, Any temperature monitor, Any monitor, Any group, Any watched device. Pick it and one Flow
+monitor, Any state monitor, Any voltage monitor, Any temperature monitor, Any range monitor, Any monitor, Any group, Any watched device. Pick it and one Flow
 covers all of them, including the ones you add later. The `monitor`, `group` or `device` token says which one it
 was.
 
@@ -93,7 +119,7 @@ was.
 
 ### Cards that return numbers need Advanced Flow
 
-Get activity statistics, Get state statistics, Get voltage statistics, Get temperature statistics, Get usage pattern, Get group statistics,
+Get activity statistics, Get state statistics, Get voltage statistics, Get temperature statistics, Get range statistics, Get usage pattern, Get group statistics,
 Check state group, Generate text report, Get standby ranking, Get daily digest and Export data as JSON only show in
 the **Advanced Flow** editor. Homey hides action cards with tokens from the standard editor.
 
@@ -119,6 +145,7 @@ so you are told about the unusual and not about every event.
 | Voltage out of range | Triggers **Undervoltage** / **Overvoltage detected** | At once |
 | Fridge or freezer too warm | Trigger **Temperature out of range** | After the time you set, 30 min by default |
 | A thermometer that stopped sending readings | Trigger **Temperature sensor stopped reporting** | After the time you set, 3 h by default |
+| Water tank too low | Trigger **Value out of range** | Set a minimum on the range monitor |
 | A door left open, a light left on | Trigger **Group mismatch detected** | At once |
 | A device dead or its battery low | **A device needs attention**, or a watchdog's triggers | At the next scan |
 
@@ -158,10 +185,11 @@ Widgets work on the Homey mobile app and dashboards, not in the web app.
 | Sentinel | One monitor or group: status, today / 7 / 30 days, a small daily chart |
 | Overview | Several monitors as a compact list, problems first |
 | Timeline | The latest events of every monitor |
-| Health | Devices, running now, voltage, temperature and groups, each with a light |
+| Health | Devices, running now, voltage, temperature, range and groups, each with a light |
 | Watchdogs | Not reporting, unavailable, low battery, with Check now |
 | Voltage | Each phase against its band |
 | Temperature | Each thermometer now, today's range, last reading and battery |
+| Range | Each range monitor now, its line over 24 h or 7 days, and its usual value when what changes it starts and stops |
 | Solar | Production per day or per month, from Homey Energy |
 
 ## Problems and bug reports

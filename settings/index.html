@@ -22,6 +22,7 @@
       <button type="button" class="subtab-btn" data-subtab="state">State</button>
       <button type="button" class="subtab-btn" data-subtab="voltage">Voltage</button>
       <button type="button" class="subtab-btn" data-subtab="temperature">Temperature</button>
+      <button type="button" class="subtab-btn" data-subtab="range">Range</button>
     </div>
     <div class="period-tabs">
       <button type="button" class="period-btn active" data-period="day">Today</button>
@@ -225,6 +226,13 @@
         <label>Name (optional)
           <input type="text" id="state-add-name" placeholder="Defaults to the device name">
         </label>
+        <details class="more-options">
+          <summary>More options</summary>
+          <label>Join pauses of up to this many minutes (0 = off)
+            <input type="text" id="state-add-continuity">
+          </label>
+          <p class="hint">Rain that stops for ten minutes and starts again then counts once. The pause counts as active, and the finished message waits this long.</p>
+        </details>
         <div class="actions">
           <button type="submit">Save</button>
           <button type="button" id="state-add-cancel-btn">Cancel</button>
@@ -254,6 +262,13 @@
         <label>Label when false
           <input type="text" id="state-edit-false-label" placeholder="e.g. Closed">
         </label>
+        <details class="more-options">
+          <summary>More options</summary>
+          <label>Join pauses of up to this many minutes (0 = off)
+            <input type="text" id="state-edit-continuity">
+          </label>
+          <p class="hint">Rain that stops for ten minutes and starts again then counts once. The pause counts as active, and the finished message waits this long.</p>
+        </details>
         <div class="actions">
           <button type="submit">Save</button>
           <button type="button" id="state-edit-cancel-btn">Cancel</button>
@@ -434,20 +449,27 @@
         <label>Name (optional)
           <input type="text" id="temperature-add-name" placeholder="Defaults to the device name">
         </label>
+        <label>What changes this value? (optional)
+          <select id="temperature-add-linked"></select>
+        </label>
+        <p class="hint">Choose an air conditioner, a pump or anything else that acts on it. The app learns from its runs what it usually does, and warns when one has no effect. There is nothing else to set.</p>
         <label>Min temperature, in °C (optional)
           <input type="text" id="temperature-add-min">
         </label>
         <label>Max temperature, in °C (optional)
           <input type="text" id="temperature-add-max">
         </label>
-        <p class="hint">Set at least one limit. A freezer usually needs only the maximum, for example -12.</p>
-        <label>Alert after this many minutes out of range
-          <input type="text" id="temperature-add-delay" placeholder="Defaults to 30">
-        </label>
-        <label>Warn after this many minutes without a reading (0 = never)
-          <input type="text" id="temperature-add-stale" placeholder="Defaults to 180">
-        </label>
-        <p class="hint">A door opened for a moment does not alert. A reading older than the second time no longer counts as good or bad: the sensor's battery may be flat, which happens fast in a freezer.</p>
+        <p class="hint">Without limits it only keeps the history. A freezer usually needs only the maximum, for example -12.</p>
+        <details class="more-options">
+          <summary>More options</summary>
+          <label>Alert after this many minutes out of range
+            <input type="text" id="temperature-add-delay" placeholder="Defaults to 30">
+          </label>
+          <label>Warn after this many minutes without a reading (0 = never)
+            <input type="text" id="temperature-add-stale" placeholder="Defaults to 180">
+          </label>
+          <p class="hint">A door opened for a moment does not alert. A reading older than the second time no longer counts as good or bad: the sensor's battery may be flat, which happens fast in a freezer.</p>
+        </details>
         <div class="actions">
           <button type="submit">Save</button>
           <button type="button" id="temperature-add-cancel-btn">Cancel</button>
@@ -467,20 +489,27 @@
           <select id="temperature-edit-device" required></select>
         </label>
         <p class="hint">Changing the device keeps this monitor's history. Use it when replacing or re-pairing the same physical device.</p>
+        <label>What changes this value? (optional)
+          <select id="temperature-edit-linked"></select>
+        </label>
+        <p class="hint">Choose an air conditioner, a pump or anything else that acts on it. The app learns from its runs what it usually does, and warns when one has no effect. There is nothing else to set.</p>
         <label>Min temperature, in °C (optional)
           <input type="text" id="temperature-edit-min">
         </label>
         <label>Max temperature, in °C (optional)
           <input type="text" id="temperature-edit-max">
         </label>
-        <p class="hint">Set at least one limit. A freezer usually needs only the maximum, for example -12.</p>
-        <label>Alert after this many minutes out of range
-          <input type="text" id="temperature-edit-delay">
-        </label>
-        <label>Warn after this many minutes without a reading (0 = never)
-          <input type="text" id="temperature-edit-stale">
-        </label>
-        <p class="hint">A door opened for a moment does not alert. A reading older than the second time no longer counts as good or bad: the sensor's battery may be flat, which happens fast in a freezer.</p>
+        <p class="hint">Without limits it only keeps the history. A freezer usually needs only the maximum, for example -12.</p>
+        <details class="more-options">
+          <summary>More options</summary>
+          <label>Alert after this many minutes out of range
+            <input type="text" id="temperature-edit-delay">
+          </label>
+          <label>Warn after this many minutes without a reading (0 = never)
+            <input type="text" id="temperature-edit-stale">
+          </label>
+          <p class="hint">A door opened for a moment does not alert. A reading older than the second time no longer counts as good or bad: the sensor's battery may be flat, which happens fast in a freezer.</p>
+        </details>
         <div class="actions">
           <button type="submit">Save</button>
           <button type="button" id="temperature-edit-cancel-btn">Cancel</button>
@@ -507,6 +536,9 @@
         <label>Message — no reading</label>
         <input type="text" id="temperature-messageTemplateSilent" class="temperature-token-target">
         <div class="message-preview" id="temperature-message-preview-silent" aria-live="polite"></div>
+        <label>Message — no effect</label>
+        <input type="text" id="temperature-messageTemplateNoEffect" class="temperature-token-target">
+        <div class="message-preview" id="temperature-message-preview-no-effect" aria-live="polite"></div>
         <p class="hint">
           Free text, in any language. Tap a token to insert it into the last-used message field:
           <button type="button" class="temperature-token-btn" data-token="%device%">%device%</button>
@@ -519,12 +551,159 @@
           <button type="button" class="temperature-token-btn" data-token="%battery%">%battery%</button>
           <button type="button" class="temperature-token-btn" data-token="%last_reading%">%last_reading%</button>
           <button type="button" class="temperature-token-btn" data-token="%time%">%time%</button>
+          <button type="button" class="temperature-token-btn" data-token="%source%">%source%</button>
+          <button type="button" class="temperature-token-btn" data-token="%change%">%change%</button>
+          <button type="button" class="temperature-token-btn" data-token="%usual_change%">%usual_change%</button>
         </p>
 
         <div class="actions">
           <button type="submit" id="temperature-message-save-btn">Save</button>
           <button type="button" id="temperature-message-fill-btn">Fill default wording</button>
           <button type="button" id="temperature-message-cancel-btn">Cancel</button>
+        </div>
+      </form>
+      </div>
+      </div>
+    </div>
+
+    <div class="subtab-panel hidden" data-subtab="range">
+      <div class="actions"><button type="button" id="add-range-monitor-btn">Add range monitor</button></div>
+      <div class="entity-list" id="range-monitors-body"><div class="entity-empty">Loading…</div></div>
+
+      <div id="range-add-form-wrapper" class="hidden modal-overlay">
+      <div class="modal-box">
+      <h2>New range monitor</h2>
+      <form id="range-add-form">
+        <label>Capability
+          <select id="range-add-family" required></select>
+        </label>
+        <label>Zone
+          <select id="range-add-zone"></select>
+        </label>
+        <label>Search device
+          <input type="search" id="range-add-search" placeholder="Type part of the name">
+        </label>
+        <label>Device
+          <select id="range-add-device" required></select>
+        </label>
+        <label id="range-add-capability-wrap" class="hidden">Which one (phase or channel)
+          <select id="range-add-capability" required></select>
+        </label>
+        <label>Name (optional)
+          <input type="text" id="range-add-name" placeholder="Defaults to the device name">
+        </label>
+        <label>What changes this value? (optional)
+          <select id="range-add-linked"></select>
+        </label>
+        <p class="hint">Choose an air conditioner, a pump or anything else that acts on it. The app learns from its runs what it usually does, and warns when one has no effect. There is nothing else to set.</p>
+        <label>Min value (optional)
+          <input type="text" id="range-add-min">
+        </label>
+        <label>Max value (optional)
+          <input type="text" id="range-add-max">
+        </label>
+        <p class="hint">Without limits it only keeps the history and never alerts.</p>
+        <details class="more-options">
+          <summary>More options</summary>
+          <label>Alert after this many minutes out of range
+            <input type="text" id="range-add-delay" placeholder="Defaults to 30">
+          </label>
+          <label>Warn after this many minutes without a reading (0 = never)
+            <input type="text" id="range-add-stale" placeholder="Defaults to 180">
+          </label>
+          <p class="hint">A value out of range for a moment does not alert. A reading older than the second time no longer counts as good or bad: the sensor may have stopped.</p>
+        </details>
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button type="button" id="range-add-cancel-btn">Cancel</button>
+        </div>
+      </form>
+      </div>
+      </div>
+
+      <div id="range-edit-form-wrapper" class="hidden modal-overlay">
+      <div class="modal-box">
+      <form id="range-edit-form">
+        <h2>Edit range — <span id="range-edit-form-name"></span></h2>
+        <label>Name
+          <input type="text" id="range-edit-name" required>
+        </label>
+        <label>Device (must have the existing capability)
+          <select id="range-edit-device" required></select>
+        </label>
+        <p class="hint">Changing the device keeps this monitor's history. Use it when replacing or re-pairing the same physical device.</p>
+        <label>What changes this value? (optional)
+          <select id="range-edit-linked"></select>
+        </label>
+        <p class="hint">Choose an air conditioner, a pump or anything else that acts on it. The app learns from its runs what it usually does, and warns when one has no effect. There is nothing else to set.</p>
+        <label>Min value (optional)
+          <input type="text" id="range-edit-min">
+        </label>
+        <label>Max value (optional)
+          <input type="text" id="range-edit-max">
+        </label>
+        <p class="hint">Without limits it only keeps the history and never alerts.</p>
+        <details class="more-options">
+          <summary>More options</summary>
+          <label>Alert after this many minutes out of range
+            <input type="text" id="range-edit-delay">
+          </label>
+          <label>Warn after this many minutes without a reading (0 = never)
+            <input type="text" id="range-edit-stale">
+          </label>
+          <p class="hint">A value out of range for a moment does not alert. A reading older than the second time no longer counts as good or bad: the sensor may have stopped.</p>
+        </details>
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button type="button" id="range-edit-cancel-btn">Cancel</button>
+        </div>
+      </form>
+      </div>
+      </div>
+
+      <div id="range-message-form-wrapper" class="hidden modal-overlay">
+      <div class="modal-box">
+      <form id="range-message-form">
+        <h2>Message wording — <span id="range-message-form-name"></span></h2>
+        <p class="hint">Written once here, used automatically by the message token of that monitor's trigger cards, so the sentence is not built again in every Flow.</p>
+
+        <label>Message — too high</label>
+        <input type="text" id="range-messageTemplateTooHigh" class="range-token-target">
+        <div class="message-preview" id="range-message-preview-too-high" aria-live="polite"></div>
+        <label>Message — too low</label>
+        <input type="text" id="range-messageTemplateTooLow" class="range-token-target">
+        <div class="message-preview" id="range-message-preview-too-low" aria-live="polite"></div>
+        <label>Message — returned to normal</label>
+        <input type="text" id="range-messageTemplateNormalized" class="range-token-target">
+        <div class="message-preview" id="range-message-preview-normalized" aria-live="polite"></div>
+        <label>Message — no reading</label>
+        <input type="text" id="range-messageTemplateSilent" class="range-token-target">
+        <div class="message-preview" id="range-message-preview-silent" aria-live="polite"></div>
+        <label>Message — no effect</label>
+        <input type="text" id="range-messageTemplateNoEffect" class="range-token-target">
+        <div class="message-preview" id="range-message-preview-no-effect" aria-live="polite"></div>
+        <p class="hint">
+          Free text, in any language. Tap a token to insert it into the last-used message field:
+          <button type="button" class="range-token-btn" data-token="%device%">%device%</button>
+          <button type="button" class="range-token-btn" data-token="%monitor%">%monitor%</button>
+          <button type="button" class="range-token-btn" data-token="%value%">%value%</button>
+          <button type="button" class="range-token-btn" data-token="%unit%">%unit%</button>
+          <button type="button" class="range-token-btn" data-token="%limit%">%limit%</button>
+          <button type="button" class="range-token-btn" data-token="%duration_human%">%duration_human%</button>
+          <button type="button" class="range-token-btn" data-token="%min_value%">%min_value%</button>
+          <button type="button" class="range-token-btn" data-token="%max_value%">%max_value%</button>
+          <button type="button" class="range-token-btn" data-token="%battery%">%battery%</button>
+          <button type="button" class="range-token-btn" data-token="%last_reading%">%last_reading%</button>
+          <button type="button" class="range-token-btn" data-token="%time%">%time%</button>
+          <button type="button" class="range-token-btn" data-token="%source%">%source%</button>
+          <button type="button" class="range-token-btn" data-token="%change%">%change%</button>
+          <button type="button" class="range-token-btn" data-token="%usual_change%">%usual_change%</button>
+        </p>
+
+        <div class="actions">
+          <button type="submit" id="range-message-save-btn">Save</button>
+          <button type="button" id="range-message-fill-btn">Fill default wording</button>
+          <button type="button" id="range-message-cancel-btn">Cancel</button>
         </div>
       </form>
       </div>
@@ -659,11 +838,10 @@
       </label>
       <label>Type
         <select id="type">
-          <option value="contact">Contact (doors/windows)</option>
+          <option value="contact">Doors, windows and garage doors</option>
           <option value="light">Light</option>
           <option value="switch">Switch/plug</option>
           <option value="valve">Valve</option>
-          <option value="garage">Garage door</option>
         </select>
       </label>
       <label>Default expected state

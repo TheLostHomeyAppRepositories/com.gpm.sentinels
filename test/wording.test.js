@@ -39,7 +39,7 @@ test('a sentence a language lacks falls back to the English one instead of comin
   const only = { code: 'zz' };
   assert.equal(wordingFor(only.code).activityMessageDefaults.started, wordingFor('en').activityMessageDefaults.started);
   assert.equal(wordingFor('pt').activityMessageDefaults.finished, '%monitor% desligou - %duration_human%, %energy% kWh (%count% hoje)');
-  assert.equal(wordingFor('pt').messageWording.contact.false.zero, 'Todas as portas e janelas estão fechadas.');
+  assert.equal(wordingFor('pt').messageWording.contact.false.zero, 'Está tudo fechado.');
 });
 
 test('the wording stays plain enough for the settings store: no characters beyond Latin-1 in any sentence', () => {

@@ -27,12 +27,12 @@
     },
     "contact": {
       "false": {
-        "zero": "Todas as portas e janelas estão fechadas.",
+        "zero": "Está tudo fechado.",
         "one": "%items% está aberta.",
         "many": "Há %count% itens abertos: %items%."
       },
       "true": {
-        "zero": "Todas as portas e janelas estão abertas.",
+        "zero": "Está tudo aberto.",
         "one": "%items% está fechada.",
         "many": "Há %count% itens fechados: %items%."
       }
@@ -48,18 +48,6 @@
         "one": "%items% está fechada.",
         "many": "%count% válvulas fechadas: %items%."
       }
-    },
-    "garage": {
-      "false": {
-        "zero": "Todos os portões de garagem (%group%) estão fechados.",
-        "one": "%items% está aberto.",
-        "many": "%count% portões de garagem abertos: %items%."
-      },
-      "true": {
-        "zero": "Todos os portões de garagem (%group%) estão abertos.",
-        "one": "%items% está fechado.",
-        "many": "%count% portões de garagem fechados: %items%."
-      }
     }
   },
   "voltageMessageDefaults": {
@@ -71,7 +59,15 @@
     "tooWarm": "%monitor% está quente demais - %temperature% °C (limite %limit% °C).",
     "tooCold": "%monitor% está frio demais - %temperature% °C (limite %limit% °C).",
     "normalized": "%monitor% voltou ao normal depois de %duration_human% (de %min_temperature% a %max_temperature% °C).",
-    "silent": "%monitor% está sem leitura há %duration_human% (última: %temperature% °C). Verifique a bateria do sensor."
+    "silent": "%monitor% está sem leitura há %duration_human% (última: %temperature% °C). Verifique a bateria do sensor.",
+    "noEffect": "%source% está ligado há %duration_human%, mas %monitor% não mudou como de costume (agora %temperature% °C)."
+  },
+  "rangeMessageDefaults": {
+    "tooHigh": "%monitor% está alto demais - %value% %unit% (limite %limit% %unit%).",
+    "tooLow": "%monitor% está baixo demais - %value% %unit% (limite %limit% %unit%).",
+    "normalized": "%monitor% voltou para a faixa depois de %duration_human% (de %min_value% a %max_value% %unit%).",
+    "silent": "%monitor% está sem leitura há %duration_human% (última: %value% %unit%). Verifique o sensor.",
+    "noEffect": "%source% está ligado há %duration_human%, mas %monitor% não mudou como de costume (agora %value% %unit%)."
   },
   "activityMessageDefaults": {
     "started": "%monitor% ligou (%power% W)",
@@ -136,7 +132,8 @@
     "voltage": "%monitor% (%period%): média %average% V, faixa %min%-%max% V, ocorrências %incidents%.",
     "state": "%monitor% (%period%): sessões %sessions%, %label% %duration%.",
     "temperature": "%monitor% (%period%): média %average% °C, de %min% a %max% °C, fora da faixa %outside%.",
-    "temperatureNone": "%monitor% (%period%): sem leitura."
+    "temperatureNone": "%monitor% (%period%): sem leitura.",
+    "range": "%monitor% (%period%): média %average%, de %min% a %max%, fora da faixa %outside%."
   },
   "anyChoice": {
     "activity": "Qualquer monitor de atividade",
@@ -146,7 +143,8 @@
     "device": "Qualquer dispositivo vigiado",
     "group": "Qualquer grupo",
     "description": "Vale para todos",
-    "temperature": "Qualquer monitor de temperatura"
+    "temperature": "Qualquer monitor de temperatura",
+    "range": "Qualquer monitor de faixa"
   },
   "settingsLanguage": "pt"
 }

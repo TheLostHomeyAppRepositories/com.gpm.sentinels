@@ -156,6 +156,9 @@ With *Português* the last message is `Parou de chover depois de 1 h 20 min (2 h
 **How much did it rain today?** **Get state statistics** (Advanced Flow), period `today`: `cycle_count` = `2` and `true_duration` = `6300`
 seconds, which is 1 h 45 min. It counts time, not millimetres.
 
+**One rain with short pauses.** Under **More options**, *Join pauses of up to this many minutes* set to `20` counts rain that stops for ten minutes
+and starts again once. *It stopped raining* then comes 20 minutes after the real end; `duration` still ends when the sensor dried.
+
 ## 4. Voltage: one monitor per phase
 
 **Set up.** Settings → Monitors → Voltage → **Add voltage monitor** (device: the meter, capability `Voltage Phase A`). The range depends on
@@ -223,7 +226,7 @@ The last row is the mistake to avoid: two different kinds of reading, so the num
 
 ## 5. Temperature: a fridge and a freezer
 
-**Set up.** Settings → Monitors → Temperature → **Add temperature monitor**, once per thermometer. A minimum, a maximum or both: here only a
+**Set up.** Settings → Monitors → Temperature → **Add temperature monitor**, once per thermometer. A minimum, a maximum, both or none: here only a
 maximum, `8` °C for the fridge and `-12` °C for the freezer. The two times keep their defaults: alert after `30` minutes outside,
 "no reading" after `180` minutes.
 
@@ -260,9 +263,26 @@ From then on the monitor shows *No reading*: the old value starts no alert, and 
 | **Temperature returned to normal** | `✅ [Message]` |
 | **Temperature sensor stopped reporting** | `🔋 [Message]` |
 
+**A water tank and its pump.** Settings → Monitors → Range → **Add range monitor**, on the level sensor. Leave the limits empty to keep
+only the history, or set a minimum of `30` to hear of a tank that is not filling. Under **What changes this value?** choose the
+pump's Activity monitor. After its first run the list shows, for example, `When Pump starts: usually 47 %` and `When Pump stops: usually 80 %`:
+the middle value of its last 20 runs. The level at the stop is read 5 minutes later, because the water moves while it is filling.
+**Get range statistics** gives the same two as `usual_start_value` and `usual_stop_value`, with the number of runs in `run_count`
+(both are `0` until a run was seen).
+
+**The pump runs and the tank does not fill.** After 5 runs the list says `Pump usually raises it by 33 % in 30 min`. The next time it runs
+for 30 minutes and the level only goes from 46 to 46.5 %:
+
+| Card | Tokens |
+|---|---|
+| **Value not changing as usual** | `source` = `Pump`, `value` = `46.5`, `change` = `0.5`, `usual_change` = `33`, `duration` = `1800`, `message` = `Pump has been on for 30 min, but Water tank did not change as usual (now 46.5 %).` |
+
+A room works the same way with a Temperature monitor: choose the air conditioner itself, and **Temperature not changing as usual** tells you
+that it is on and the room stays warm.
+
 ## 6. Groups: are all the doors closed?
 
-**Set up.** Settings → Groups → new group **"Portas e janelas"**, type *Contact (doors/windows)*, expected
+**Set up.** Settings → Groups → new group **"Portas e janelas"**, type *Doors, windows and garage doors*, expected
 *closed*, three devices. Then **Group mismatch detected** / **Group matched again** triggers, the condition
 *has a mismatch*, and **Check state group** (Advanced Flow) for an on-demand reading.
 
@@ -270,7 +290,7 @@ The three message boxes are the sentence for 0, 1 and several mismatches. *Fill 
 type* fills them in the *Default message language* chosen under Settings → Monitors → Message format (Same as
 Homey, English, Português, Nederlands, Deutsch, Français, Italiano, Svenska, Norsk, Español or Dansk; Homey's
 own language when it is left on *Same as Homey*, English if the app has no wording for it), and only when you
-click it, never over text you wrote. The same language is what a **new** Activity, State, Voltage or Temperature monitor
+click it, never over text you wrote. The same language is what a **new** Activity, State, Voltage, Temperature or Range monitor
 starts with; monitors that already exist keep their text.
 Placeholders: `%group%`, `%count%`, `%items%` and `%count:mismatch|mismatches%`.
 
@@ -318,6 +338,7 @@ The `message` of these cards, the timeline entries and the *Threshold calibrated
 | State | the same set, plus `%label%` (the state just entered) |
 | Voltage | `%device%` `%monitor%` `%voltage%` `%event_type%` `%time%` `%duration%` `%duration_human%` `%min_voltage%` `%max_voltage%` `%average_voltage%` `%power%` `%energy%` |
 | Temperature | `%device%` `%monitor%` `%temperature%` `%limit%` `%time%` `%duration%` `%duration_human%` `%min_temperature%` `%max_temperature%` `%battery%` `%last_reading%` |
+| Range | `%device%` `%monitor%` `%value%` `%unit%` `%limit%` `%time%` `%duration%` `%duration_human%` `%min_value%` `%max_value%` `%battery%` `%last_reading%` |
 | Group | `%group%` `%count%` `%items%` `%count:word\|words%` |
 
 A placeholder that does not apply to that message renders as nothing. One switch in Settings (message

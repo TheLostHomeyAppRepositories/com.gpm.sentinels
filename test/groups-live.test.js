@@ -5,9 +5,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { fakeApp: baseApp, memoryStore } = require('./helpers/fake-app');
 
-async function fakeApp({ initial = {}, groupType = 'switch', expectedState = true, deviceIds = ['a', 'b', 'c'], gone = [] } = {}) {
+async function fakeApp({ initial = {}, groupType = 'switch', expectedState = true, deviceIds = ['a', 'b', 'c'], gone = [], capabilities = {} } = {}) {
   const store = await memoryStore();
-  const group = store.createGroup({ name: 'Fontes', type: groupType, expectedState, devices: deviceIds.map((id) => ({ id, name: `Dev ${id}` })) });
+  const group = store.createGroup({ name: 'Fontes', type: groupType, expectedState, devices: deviceIds.map((id) => ({ id, name: `Dev ${id}`, capability: capabilities[id] })) });
+  const subscribed = {};
   const handlers = new Map(); // `${owner}|${deviceId}` -> handler
   const values = { ...initial };
   const fired = { mismatch: [], matched: [] };
@@ -24,17 +25,18 @@ async function fakeApp({ initial = {}, groupType = 'switch', expectedState = tru
       async subscribeCapabilities(owner, deviceId, capability, aux, handler) {
         if (gone.includes(deviceId)) throw Object.assign(new Error(`Not Found: Device with ID ${deviceId}`), { statusCode: 404 });
         handlers.set(`${owner}|${deviceId}`, handler);
+        subscribed[deviceId] = capability;
         if (typeof values[deviceId] === 'boolean') await handler(values[deviceId], Date.now(), {}); // the gateway calls back with the current value
       },
       unsubscribeCapabilities(owner, deviceId) { handlers.delete(`${owner}|${deviceId}`); this.unsubscribed.push(deviceId); },
       async getDevice(id) {
         if (gone.includes(id)) throw Object.assign(new Error(`Not Found: Device with ID ${id}`), { statusCode: 404 });
-        return { id, name: `Dev ${id}`, capabilitiesObj: { [groupType === 'switch' ? 'onoff' : 'alarm_contact']: { value: values[id] } } };
+        return { id, name: `Dev ${id}`, capabilitiesObj: { [capabilities[id] || (groupType === 'switch' ? 'onoff' : 'alarm_contact')]: { value: values[id] } } };
       }
     }
   });
   const emit = (deviceId, value) => { values[deviceId] = value; return handlers.get(`group:${group.id}|${deviceId}`)(value, Date.now(), {}); };
-  return { app, group, emit, fired, handlers, values };
+  return { app, group, emit, fired, handlers, values, subscribed };
 }
 
 test('a member turning off fires group_mismatch_detected immediately, and back on fires matched_again', async () => {
@@ -89,13 +91,18 @@ test('the poll refreshes the live values and applies the same transitions', asyn
   assert.equal(fired.mismatch.length, 1);
 });
 
-test('garage groups keep their inverted polarity live', async () => {
-  const { app, group, emit, fired } = await fakeApp({ groupType: 'garage', expectedState: false, deviceIds: ['g1', 'g2'], initial: { g1: true, g2: true } });
-  // garagedoor_closed true = closed; expected "closed" (expectedState false) means target raw value true
+test('a door and a garage door in one group are each watched through their own capability', async () => {
+  const { app, group, emit, fired, values, subscribed } = await fakeApp({ groupType: 'contact', expectedState: false, deviceIds: ['door', 'garage'], capabilities: { garage: 'garagedoor_closed' }, initial: { door: false, garage: true } });
   await app._watchGroup(group);
-  assert.equal(fired.mismatch.length, 0);
-  await emit('g2', false); // opened
-  assert.equal(fired.mismatch.length, 1);
+  assert.deepEqual(subscribed, { door: 'alarm_contact', garage: 'garagedoor_closed' });
+  assert.equal(fired.mismatch.length, 0); // door not open, garage closed
+  await emit('garage', false); // opened
+  assert.equal(fired.mismatch[0].tokens.mismatch_list, 'Dev garage');
+  await emit('garage', true);
+  assert.equal(fired.matched.length, 1);
+  values.garage = false; // opened without an event: the poll reads the right capability too
+  await app._pollGroups();
+  assert.equal(fired.mismatch.length, 2);
 });
 
 test('unwatching removes the subscriptions and ignores later events', async () => {
@@ -215,4 +222,45 @@ test('the group triggers carry exactly the tokens their cards declare', async ()
   await app._applyGroupResult(group, { mismatchCount: 0, matchCount: 3, checkedCount: 3, mismatchList: '', message: 'ok' });
   assert.deepEqual(Object.keys(fired.mismatch[0].tokens).sort(), declared('group_mismatch_detected'));
   assert.deepEqual(Object.keys(fired.matched[0].tokens).sort(), declared('group_matched_again'));
+});
+
+test('a door that has no reading is not closed: listed by the check, no alarm from the poll, and no "all well" either', async () => {
+  const { app, group, emit, fired, values } = await fakeApp({ groupType: 'contact', expectedState: false, capabilities: { b: 'garagedoor_closed' }, initial: { a: false, b: true, c: undefined } });
+  const checked = await app._checkGroup(group);
+  assert.deepEqual([checked.mismatchList, checked.unknownCount], ['Dev c', 1]);
+  await app._watchGroup(group);
+  await app._pollGroups();
+  assert.deepEqual([fired.mismatch.length, fired.matched.length], [0, 0]);
+
+  // An open door is still reported with another one unknown...
+  values.a = true;
+  await app._pollGroups();
+  assert.equal(fired.mismatch[0].tokens.mismatch_list, 'Dev a');
+  // ...and when it loses its own reading, or closes while the other is unknown, nothing says all is closed.
+  values.a = undefined;
+  await app._pollGroups();
+  await emit('a', false);
+  await app._pollGroups();
+  assert.equal(fired.matched.length, 0);
+  await emit('c', false);
+  assert.equal(fired.matched.length, 1);
+});
+
+test('a device with a sensor and an opener is followed live through the sensor, whichever type the group had before', async () => {
+  const { groupMember } = require('../lib/groups');
+  const both = { id: 'a', name: 'Garage', capabilities: ['garagedoor_closed', 'onoff', 'alarm_contact'] };
+  assert.equal(groupMember('contact', both).capability, 'alarm_contact');
+  assert.equal(groupMember('contact', both, groupMember('light', both)).capability, 'alarm_contact');
+  const { app, group, emit, fired, subscribed } = await fakeApp({ groupType: 'contact', expectedState: false, capabilities: { a: groupMember('contact', both).capability }, initial: { a: false, b: false, c: false } });
+  await app._watchGroup(group);
+  assert.equal(subscribed.a, 'alarm_contact');
+  await emit('a', true);
+  assert.equal(fired.mismatch.length, 1);
+});
+
+test('the Settings page offers the same capabilities per group type as the app accepts', () => {
+  const { GROUP_TYPES } = require('../lib/groups');
+  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, '../settings/groups.js'), 'utf8');
+  const offered = require('node:vm').runInNewContext(`(${source.match(/CAPABILITIES_BY_TYPE = (\{.*?\});/s)[1]})`);
+  assert.deepEqual(JSON.parse(JSON.stringify(offered)), Object.fromEntries(Object.entries(GROUP_TYPES).map(([type, { sources }]) => [type, sources.map(({ capability }) => capability)])));
 });

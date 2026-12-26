@@ -1,4 +1,5 @@
-var CAPABILITY_BY_TYPE = { contact: 'alarm_contact', light: 'onoff', switch: 'onoff', valve: 'onoff', garage: 'garagedoor_closed' };
+// The capabilities each group type accepts, as in GROUP_TYPES (lib/groups.js).
+var CAPABILITIES_BY_TYPE = { contact: ['alarm_contact', 'alarm_open', 'garagedoor_closed'], light: ['onoff'], switch: ['onoff'], valve: ['onoff'] };
 
 /* global t, openModal, closeModal, escapeHtml, actionLink, entityActions, bindTokenInserter */
 
@@ -35,8 +36,9 @@ function setupGroups(page) {
   }
 
   function renderDeviceList() {
-    var capability = CAPABILITY_BY_TYPE[typeSelect.value];
-    var compatible = page.allDevices.filter(function (d) { return d.capabilities.indexOf(capability) !== -1; });
+    var accepted = CAPABILITIES_BY_TYPE[typeSelect.value];
+    var capability = accepted.join(' / ');
+    var compatible = page.allDevices.filter(function (d) { return accepted.some(function (id) { return d.capabilities.indexOf(id) !== -1; }); });
     document.getElementById('device-hint').textContent = compatible.length
       ? t('{n} device(s) with capability {capability}.', { n: compatible.length, capability: capability })
       : t('No device with capability {capability} was found.', { capability: capability });
@@ -112,7 +114,7 @@ function setupGroups(page) {
   // Matches the wording of the #type <select> options exactly — showing the raw group.type
   // value ("switch", "light") read as a rough placeholder, not a real label, especially since
   // light/switch share the same onoff capability and are easy to pick between by mistake.
-  var GROUP_TYPE_LABELS = { contact: 'Contact (doors/windows)', light: 'Light', switch: 'Switch/plug', valve: 'Valve', garage: 'Garage door' };
+  var GROUP_TYPE_LABELS = { contact: 'Doors, windows and garage doors', light: 'Light', switch: 'Switch/plug', valve: 'Valve' };
   var lastGroups = [];
   function renderGroups(groups) {
     lastGroups = groups;

@@ -658,6 +658,14 @@ test('migrateGroup backfills the conjunction and message templates', () => {
   assert.equal(group.mismatchSince, null);
 });
 
+test('migrateGroup turns a garage door group into a doors group and keeps everything else', () => {
+  const group = { id: 'g', name: 'Garages', type: 'garage', expectedState: false, mismatchSince: 5, messageTemplateOne: 'mine', dailySummaries: [{ date: '2026-12-01', mismatchSeconds: 60, checkCount: 2 }], devices: [{ id: 'd1', name: 'A' }, { id: 'd2', name: 'B' }] };
+  SentinelStore.migrateGroup(group);
+  assert.equal(group.type, 'contact');
+  assert.deepEqual(group.devices, [{ id: 'd1', name: 'A', capability: 'garagedoor_closed' }, { id: 'd2', name: 'B', capability: 'garagedoor_closed' }]);
+  assert.deepEqual([group.mismatchSince, group.messageTemplateOne, group.dailySummaries.length], [5, 'mine', 1]);
+});
+
 test('migrateGroup leaves an already-set mismatchSince untouched', () => {
   const group = { mismatchSince: 12345 };
   SentinelStore.migrateGroup(group);

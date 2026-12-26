@@ -27,12 +27,12 @@
     },
     "contact": {
       "false": {
-        "zero": "Alla %group% är stängda.",
+        "zero": "Allt är stängt.",
         "one": "%items% är öppen.",
         "many": "%count% öppna: %items%."
       },
       "true": {
-        "zero": "Alla %group% är öppna.",
+        "zero": "Allt är öppet.",
         "one": "%items% är stängd.",
         "many": "%count% stängda: %items%."
       }
@@ -48,18 +48,6 @@
         "one": "%items% är stängd.",
         "many": "%count% ventiler stängda: %items%."
       }
-    },
-    "garage": {
-      "false": {
-        "zero": "Alla garageportar (%group%) är stängda.",
-        "one": "%items% är öppen.",
-        "many": "%count% garageportar öppna: %items%."
-      },
-      "true": {
-        "zero": "Alla garageportar (%group%) är öppna.",
-        "one": "%items% är stängd.",
-        "many": "%count% garageportar stängda: %items%."
-      }
     }
   },
   "voltageMessageDefaults": {
@@ -71,7 +59,15 @@
     "tooWarm": "%monitor% är för varm - %temperature% °C (gräns %limit% °C).",
     "tooCold": "%monitor% är för kall - %temperature% °C (gräns %limit% °C).",
     "normalized": "%monitor% är normal igen efter %duration_human% (%min_temperature% till %max_temperature% °C).",
-    "silent": "%monitor% har inte skickat någon mätning på %duration_human% (senaste: %temperature% °C). Kontrollera sensorns batteri."
+    "silent": "%monitor% har inte skickat någon mätning på %duration_human% (senaste: %temperature% °C). Kontrollera sensorns batteri.",
+    "noEffect": "%source% har varit på i %duration_human%, men %monitor% har inte ändrats som vanligt (nu %temperature% °C)."
+  },
+  "rangeMessageDefaults": {
+    "tooHigh": "%monitor% är för hög - %value% %unit% (gräns %limit% %unit%).",
+    "tooLow": "%monitor% är för låg - %value% %unit% (gräns %limit% %unit%).",
+    "normalized": "%monitor% är inom intervallet igen efter %duration_human% (%min_value% till %max_value% %unit%).",
+    "silent": "%monitor% har inte skickat någon mätning på %duration_human% (senaste: %value% %unit%). Kontrollera sensorn.",
+    "noEffect": "%source% har varit på i %duration_human%, men %monitor% har inte ändrats som vanligt (nu %value% %unit%)."
   },
   "activityMessageDefaults": {
     "started": "%monitor% slogs på (%power% W)",
@@ -136,7 +132,8 @@
     "voltage": "%monitor% (%period%): medel %average% V, intervall %min%-%max% V, incidenter %incidents%.",
     "state": "%monitor% (%period%): sessioner %sessions%, %label% %duration%.",
     "temperature": "%monitor% (%period%): medel %average% °C, från %min% till %max% °C, utanför gränserna %outside%.",
-    "temperatureNone": "%monitor% (%period%): ingen mätning."
+    "temperatureNone": "%monitor% (%period%): ingen mätning.",
+    "range": "%monitor% (%period%): medel %average%, från %min% till %max%, utanför intervallet %outside%."
   },
   "anyChoice": {
     "activity": "Valfri aktivitetsövervakare",
@@ -146,7 +143,8 @@
     "device": "Valfri bevakad enhet",
     "group": "Valfri grupp",
     "description": "Gäller alla",
-    "temperature": "Valfri temperaturövervakare"
+    "temperature": "Valfri temperaturövervakare",
+    "range": "Valfri intervallövervakare"
   },
   "settingsLanguage": "sv"
 }

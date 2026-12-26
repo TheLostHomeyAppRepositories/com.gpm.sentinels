@@ -27,12 +27,12 @@
     },
     "contact": {
       "false": {
-        "zero": "Todas las %group% están cerradas.",
+        "zero": "Todo está cerrado.",
         "one": "%items% está abierta.",
         "many": "%count% abiertas: %items%."
       },
       "true": {
-        "zero": "Todas las %group% están abiertas.",
+        "zero": "Todo está abierto.",
         "one": "%items% está cerrada.",
         "many": "%count% cerradas: %items%."
       }
@@ -48,18 +48,6 @@
         "one": "%items% está cerrada.",
         "many": "%count% válvulas cerradas: %items%."
       }
-    },
-    "garage": {
-      "false": {
-        "zero": "Todas las puertas de garaje (%group%) están cerradas.",
-        "one": "%items% está abierta.",
-        "many": "%count% puertas de garaje abiertas: %items%."
-      },
-      "true": {
-        "zero": "Todas las puertas de garaje (%group%) están abiertas.",
-        "one": "%items% está cerrada.",
-        "many": "%count% puertas de garaje cerradas: %items%."
-      }
     }
   },
   "voltageMessageDefaults": {
@@ -71,7 +59,15 @@
     "tooWarm": "%monitor% está demasiado caliente - %temperature% °C (límite %limit% °C).",
     "tooCold": "%monitor% está demasiado frío - %temperature% °C (límite %limit% °C).",
     "normalized": "%monitor% volvió a la normalidad tras %duration_human% (de %min_temperature% a %max_temperature% °C).",
-    "silent": "%monitor% no envía lecturas desde hace %duration_human% (última: %temperature% °C). Revisa la batería del sensor."
+    "silent": "%monitor% no envía lecturas desde hace %duration_human% (última: %temperature% °C). Revisa la batería del sensor.",
+    "noEffect": "%source% lleva %duration_human% en marcha, pero %monitor% no ha cambiado como de costumbre (ahora %temperature% °C)."
+  },
+  "rangeMessageDefaults": {
+    "tooHigh": "%monitor% está demasiado alto - %value% %unit% (límite %limit% %unit%).",
+    "tooLow": "%monitor% está demasiado bajo - %value% %unit% (límite %limit% %unit%).",
+    "normalized": "%monitor% volvió al rango tras %duration_human% (de %min_value% a %max_value% %unit%).",
+    "silent": "%monitor% no envía lecturas desde hace %duration_human% (última: %value% %unit%). Revisa el sensor.",
+    "noEffect": "%source% lleva %duration_human% en marcha, pero %monitor% no ha cambiado como de costumbre (ahora %value% %unit%)."
   },
   "activityMessageDefaults": {
     "started": "%monitor% encendido (%power% W)",
@@ -136,7 +132,8 @@
     "voltage": "%monitor% (%period%): media %average% V, rango %min%-%max% V, incidentes %incidents%.",
     "state": "%monitor% (%period%): sesiones %sessions%, %label% %duration%.",
     "temperature": "%monitor% (%period%): media %average% °C, de %min% a %max% °C, fuera de rango %outside%.",
-    "temperatureNone": "%monitor% (%period%): sin lecturas."
+    "temperatureNone": "%monitor% (%period%): sin lecturas.",
+    "range": "%monitor% (%period%): promedio %average%, de %min% a %max%, fuera de rango %outside%."
   },
   "anyChoice": {
     "activity": "Cualquier monitor de actividad",
@@ -146,7 +143,8 @@
     "device": "Cualquier dispositivo vigilado",
     "group": "Cualquier grupo",
     "description": "Se aplica a todos",
-    "temperature": "Cualquier monitor de temperatura"
+    "temperature": "Cualquier monitor de temperatura",
+    "range": "Cualquier monitor de rango"
   },
   "settingsLanguage": "es"
 }

@@ -1,0 +1,277 @@
+{
+  "title": {
+    "en": "Get range statistics",
+    "da": "Hent områdestatistik",
+    "de": "Bereichsstatistik abrufen",
+    "es": "Obtener estadísticas de rango",
+    "fr": "Obtenir les statistiques de plage",
+    "it": "Ottieni statistiche di intervallo",
+    "nl": "Bereikstatistieken ophalen",
+    "no": "Hent områdestatistikk",
+    "sv": "Hämta intervallstatistik"
+  },
+  "titleFormatted": {
+    "en": "Get range statistics for [[monitor]], period: [[period]]",
+    "da": "Hent områdestatistik for [[monitor]], periode: [[period]]",
+    "de": "Bereichsstatistik für [[monitor]] abrufen, Zeitraum: [[period]]",
+    "es": "Obtener estadísticas de rango de [[monitor]], periodo: [[period]]",
+    "fr": "Obtenir les statistiques de plage de [[monitor]], période : [[period]]",
+    "it": "Ottieni statistiche di intervallo per [[monitor]], periodo: [[period]]",
+    "nl": "Bereikstatistieken ophalen voor [[monitor]], periode: [[period]]",
+    "no": "Hent områdestatistikk for [[monitor]], periode: [[period]]",
+    "sv": "Hämta intervallstatistik för [[monitor]], period: [[period]]"
+  },
+  "args": [
+    {
+      "name": "monitor",
+      "type": "autocomplete",
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      }
+    },
+    {
+      "name": "period",
+      "type": "dropdown",
+      "title": {
+        "en": "Period",
+        "da": "Periode",
+        "de": "Zeitraum",
+        "es": "Periodo",
+        "fr": "Période",
+        "it": "Periodo",
+        "nl": "Periode",
+        "no": "Periode",
+        "sv": "Period"
+      },
+      "values": [
+        {
+          "id": "day",
+          "label": {
+            "en": "Today",
+            "da": "I dag",
+            "de": "Heute",
+            "es": "Hoy",
+            "fr": "Aujourd'hui",
+            "it": "Oggi",
+            "nl": "Vandaag",
+            "no": "I dag",
+            "sv": "I dag"
+          }
+        },
+        {
+          "id": "week",
+          "label": {
+            "en": "Last 7 days",
+            "da": "Seneste 7 dage",
+            "de": "Letzte 7 Tage",
+            "es": "Últimos 7 días",
+            "fr": "7 derniers jours",
+            "it": "Ultimi 7 giorni",
+            "nl": "Laatste 7 dagen",
+            "no": "Siste 7 dager",
+            "sv": "Senaste 7 dagarna"
+          }
+        },
+        {
+          "id": "month",
+          "label": {
+            "en": "Last 30 days",
+            "da": "Seneste 30 dage",
+            "de": "Letzte 30 Tage",
+            "es": "Últimos 30 días",
+            "fr": "30 derniers jours",
+            "it": "Ultimi 30 giorni",
+            "nl": "Laatste 30 dagen",
+            "no": "Siste 30 dager",
+            "sv": "Senaste 30 dagarna"
+          }
+        },
+        {
+          "id": "all",
+          "label": {
+            "en": "All history",
+            "da": "Hele historikken",
+            "de": "Gesamter Verlauf",
+            "es": "Todo el historial",
+            "fr": "Tout l'historique",
+            "it": "Tutto lo storico",
+            "nl": "Hele geschiedenis",
+            "no": "Hele historikken",
+            "sv": "Hela historiken"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "average_value",
+      "type": "number",
+      "title": {
+        "en": "Average value",
+        "da": "Gennemsnitlig værdi",
+        "de": "Durchschnittswert",
+        "es": "Valor medio",
+        "fr": "Valeur moyenne",
+        "it": "Valore medio",
+        "nl": "Gemiddelde waarde",
+        "no": "Gjennomsnittlig verdi",
+        "sv": "Medelvärde"
+      }
+    },
+    {
+      "name": "min_value",
+      "type": "number",
+      "title": {
+        "en": "Minimum value",
+        "da": "Laveste værdi",
+        "de": "Tiefstwert",
+        "es": "Valor mínimo",
+        "fr": "Valeur minimale",
+        "it": "Valore minimo",
+        "nl": "Minimumwaarde",
+        "no": "Laveste verdi",
+        "sv": "Lägsta värde"
+      }
+    },
+    {
+      "name": "max_value",
+      "type": "number",
+      "title": {
+        "en": "Maximum value",
+        "da": "Højeste værdi",
+        "de": "Höchstwert",
+        "es": "Valor máximo",
+        "fr": "Valeur maximale",
+        "it": "Valore massimo",
+        "nl": "Maximumwaarde",
+        "no": "Høyeste verdi",
+        "sv": "Högsta värde"
+      }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "title": {
+        "en": "Unit",
+        "da": "Enhed",
+        "de": "Einheit",
+        "es": "Unidad",
+        "fr": "Unité",
+        "it": "Unità",
+        "nl": "Eenheid",
+        "no": "Enhet",
+        "sv": "Enhet"
+      }
+    },
+    {
+      "name": "too_high_count",
+      "type": "number",
+      "title": {
+        "en": "Too high events",
+        "da": "Hændelser med for høj værdi",
+        "de": "Ereignisse zu hoch",
+        "es": "Eventos de valor alto",
+        "fr": "Événements trop haut",
+        "it": "Eventi troppo alto",
+        "nl": "Gebeurtenissen te hoog",
+        "no": "Hendelser med for høy verdi",
+        "sv": "Händelser för hög"
+      }
+    },
+    {
+      "name": "too_low_count",
+      "type": "number",
+      "title": {
+        "en": "Too low events",
+        "da": "Hændelser med for lav værdi",
+        "de": "Ereignisse zu niedrig",
+        "es": "Eventos de valor bajo",
+        "fr": "Événements trop bas",
+        "it": "Eventi troppo basso",
+        "nl": "Gebeurtenissen te laag",
+        "no": "Hendelser med for lav verdi",
+        "sv": "Händelser för låg"
+      }
+    },
+    {
+      "name": "outside_duration",
+      "type": "number",
+      "title": {
+        "en": "Time out of range (seconds)",
+        "da": "Tid uden for grænserne (sekunder)",
+        "de": "Zeit außerhalb des Bereichs (Sekunden)",
+        "es": "Tiempo fuera de rango (segundos)",
+        "fr": "Durée hors limites (secondes)",
+        "it": "Tempo fuori intervallo (secondi)",
+        "nl": "Tijd buiten bereik (seconden)",
+        "no": "Tid utenfor grensene (sekunder)",
+        "sv": "Tid utanför gränserna (sekunder)"
+      }
+    },
+    {
+      "name": "usual_start_value",
+      "type": "number",
+      "title": {
+        "en": "Usual value when the linked appliance starts",
+        "da": "Normal værdi, når det tilknyttede apparat starter",
+        "de": "Üblicher Wert beim Start des verknüpften Geräts",
+        "es": "Valor habitual al empezar el aparato vinculado",
+        "fr": "Valeur habituelle au démarrage de l'appareil lié",
+        "it": "Valore abituale all'avvio dell'apparecchio collegato",
+        "nl": "Gebruikelijke waarde als het gekoppelde apparaat start",
+        "no": "Vanlig verdi når det tilknyttede apparatet starter",
+        "sv": "Vanligt värde när den länkade apparaten startar"
+      }
+    },
+    {
+      "name": "usual_stop_value",
+      "type": "number",
+      "title": {
+        "en": "Usual value when the linked appliance stops",
+        "da": "Normal værdi, når det tilknyttede apparat stopper",
+        "de": "Üblicher Wert beim Stopp des verknüpften Geräts",
+        "es": "Valor habitual al terminar el aparato vinculado",
+        "fr": "Valeur habituelle à l'arrêt de l'appareil lié",
+        "it": "Valore abituale all'arresto dell'apparecchio collegato",
+        "nl": "Gebruikelijke waarde als het gekoppelde apparaat stopt",
+        "no": "Vanlig verdi når det tilknyttede apparatet stopper",
+        "sv": "Vanligt värde när den länkade apparaten stannar"
+      }
+    },
+    {
+      "name": "run_count",
+      "type": "number",
+      "title": {
+        "en": "Runs of the linked appliance",
+        "da": "Kørsler af det tilknyttede apparat",
+        "de": "Läufe des verknüpften Geräts",
+        "es": "Usos del aparato vinculado",
+        "fr": "Mises en marche de l'appareil lié",
+        "it": "Accensioni dell'apparecchio collegato",
+        "nl": "Keren dat het gekoppelde apparaat aanstond",
+        "no": "Kjøringer av det tilknyttede apparatet",
+        "sv": "Körningar för den länkade apparaten"
+      }
+    }
+  ],
+  "hint": {
+    "en": "Its tokens are only available in an Advanced Flow.",
+    "da": "Dens tokens findes kun i et Advanced Flow.",
+    "de": "Die Tokens gibt es nur in einem Advanced Flow.",
+    "es": "Sus tokens solo están disponibles en un Advanced Flow.",
+    "fr": "Ses jetons ne sont disponibles que dans un Advanced Flow.",
+    "it": "I suoi token sono disponibili solo in un Advanced Flow.",
+    "nl": "De tokens zijn alleen beschikbaar in een Advanced Flow.",
+    "no": "Tokenene finnes bare i en Advanced Flow.",
+    "sv": "Dess tokens finns bara i ett Advanced Flow."
+  }
+}

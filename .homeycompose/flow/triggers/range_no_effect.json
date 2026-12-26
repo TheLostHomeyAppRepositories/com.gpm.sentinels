@@ -1,0 +1,246 @@
+{
+  "title": {
+    "en": "Value not changing as usual",
+    "da": "Værdien ændrer sig ikke som normalt",
+    "de": "Wert ändert sich nicht wie üblich",
+    "es": "El valor no cambia como de costumbre",
+    "fr": "La valeur ne change pas comme d'habitude",
+    "it": "Il valore non cambia come al solito",
+    "nl": "Waarde verandert niet zoals gewoonlijk",
+    "no": "Verdien endrer seg ikke som vanlig",
+    "sv": "Värdet ändras inte som vanligt"
+  },
+  "titleFormatted": {
+    "en": "Value not changing as usual ([[monitor]])",
+    "da": "Værdien ændrer sig ikke som normalt ([[monitor]])",
+    "de": "Wert ändert sich nicht wie üblich ([[monitor]])",
+    "es": "El valor no cambia como de costumbre ([[monitor]])",
+    "fr": "La valeur ne change pas comme d'habitude ([[monitor]])",
+    "it": "Il valore non cambia come al solito ([[monitor]])",
+    "nl": "Waarde verandert niet zoals gewoonlijk ([[monitor]])",
+    "no": "Verdien endrer seg ikke som vanlig ([[monitor]])",
+    "sv": "Värdet ändras inte som vanligt ([[monitor]])"
+  },
+  "hint": {
+    "en": "Runs when what changes the value of a range monitor (an air conditioner, a pump) has been on for as long as it usually needs, without its usual effect. The app learns what is usual from at least 5 runs, and this card runs at most once per run.",
+    "da": "Kører, når det, der ændrer værdien for en områdemonitor (et klimaanlæg, en pumpe), har været tændt så længe, som det plejer at behøve, uden den sædvanlige virkning. Appen lærer det normale af mindst 5 kørsler, og kortet kører højst én gang pr. kørsel.",
+    "de": "Wird ausgeführt, wenn das, was den Wert eines Bereichsmonitors verändert (eine Klimaanlage, eine Pumpe), so lange an ist, wie es üblicherweise braucht, aber nicht wie üblich wirkt. Die App lernt das Übliche aus mindestens 5 Läufen, und die Karte läuft höchstens einmal pro Lauf.",
+    "es": "Se ejecuta cuando lo que cambia el valor de un monitor de rango (un aire acondicionado, una bomba) lleva en marcha el tiempo que suele necesitar sin su efecto habitual. La app aprende lo habitual con al menos 5 usos, y la tarjeta se ejecuta como máximo una vez por uso.",
+    "fr": "Se déclenche quand ce qui change la valeur d'un moniteur de plage (une climatisation, une pompe) est en marche depuis le temps qu'il lui faut d'habitude, sans son effet habituel. L'app apprend ce qui est habituel sur au moins 5 mises en marche, et la carte se déclenche au plus une fois par mise en marche.",
+    "it": "Si avvia quando ciò che cambia il valore di un monitor di intervallo (un condizionatore, una pompa) è in funzione da quanto gli serve di solito, senza il suo effetto abituale. L'app impara cosa è abituale da almeno 5 accensioni, e la scheda si avvia al massimo una volta per accensione.",
+    "nl": "Wordt uitgevoerd als wat de waarde van een bereikmonitor verandert (een airco, een pomp) zo lang aanstaat als het gewoonlijk nodig heeft, zonder het gebruikelijke effect. De app leert wat gebruikelijk is uit minstens 5 keer aanstaan, en de kaart werkt hoogstens één keer per keer.",
+    "no": "Kjører når det som endrer verdien til en områdemonitor (et klimaanlegg, en pumpe), har vært på så lenge som det vanligvis trenger, uten den vanlige virkningen. Appen lærer hva som er vanlig av minst 5 kjøringer, og kortet kjører høyst én gang per kjøring.",
+    "sv": "Körs när det som ändrar värdet för en intervallövervakare (en luftkonditionering, en pump) har varit på så länge som det brukar behöva, utan sin vanliga verkan. Appen lär sig vad som är vanligt av minst 5 körningar, och kortet körs högst en gång per körning."
+  },
+  "args": [
+    {
+      "name": "monitor",
+      "type": "autocomplete",
+      "required": true,
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      },
+      "hint": {
+        "en": "Which range monitor to watch. Pick \"Any range monitor\" to run for all of them; the tokens say which one it was.",
+        "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
+        "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Beliebiger Bereichsmonitor\", damit es für alle läuft; die Tokens sagen, welcher es war.",
+        "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango\" para que se ejecute con todos; las etiquetas indican cuál fue.",
+        "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage\" pour tous ; les jetons indiquent lequel c'était.",
+        "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo\" per tutti; i token dicono quale è stato.",
+        "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
+        "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor\" for å kjøre for alle; tokenene forteller hvilken det var.",
+        "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare\" för att köra för alla; taggarna säger vilken det var."
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "nl": "Apparaat",
+        "no": "Enhet",
+        "sv": "Enhet"
+      }
+    },
+    {
+      "name": "monitor",
+      "type": "string",
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      }
+    },
+    {
+      "name": "source",
+      "type": "string",
+      "title": {
+        "en": "What was on",
+        "da": "Hvad der var tændt",
+        "de": "Was an war",
+        "es": "Qué estaba en marcha",
+        "fr": "Ce qui était en marche",
+        "it": "Cosa era in funzione",
+        "nl": "Wat er aanstond",
+        "no": "Hva som var på",
+        "sv": "Vad som var på"
+      }
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "title": {
+        "en": "Value",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "nl": "Waarde",
+        "no": "Verdi",
+        "sv": "Värde"
+      }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "title": {
+        "en": "Unit",
+        "da": "Enhed",
+        "de": "Einheit",
+        "es": "Unidad",
+        "fr": "Unité",
+        "it": "Unità",
+        "nl": "Eenheid",
+        "no": "Enhet",
+        "sv": "Enhet"
+      }
+    },
+    {
+      "name": "change",
+      "type": "number",
+      "title": {
+        "en": "Change since it turned on",
+        "da": "Ændring siden det blev tændt",
+        "de": "Änderung seit dem Einschalten",
+        "es": "Cambio desde que se encendió",
+        "fr": "Changement depuis la mise en marche",
+        "it": "Variazione dall'accensione",
+        "nl": "Verandering sinds het aanging",
+        "no": "Endring siden det ble slått på",
+        "sv": "Ändring sedan det slogs på"
+      }
+    },
+    {
+      "name": "usual_change",
+      "type": "number",
+      "title": {
+        "en": "Usual change",
+        "da": "Sædvanlig ændring",
+        "de": "Übliche Änderung",
+        "es": "Cambio habitual",
+        "fr": "Changement habituel",
+        "it": "Variazione abituale",
+        "nl": "Gebruikelijke verandering",
+        "no": "Vanlig endring",
+        "sv": "Vanlig ändring"
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "title": {
+        "en": "Duration (seconds)",
+        "da": "Varighed (sekunder)",
+        "de": "Dauer (Sekunden)",
+        "es": "Duración (segundos)",
+        "fr": "Durée (secondes)",
+        "it": "Durata (secondi)",
+        "nl": "Duur (seconden)",
+        "no": "Varighet (sekunder)",
+        "sv": "Tid (sekunder)"
+      }
+    },
+    {
+      "name": "duration_human",
+      "type": "string",
+      "title": {
+        "en": "Duration",
+        "da": "Varighed",
+        "de": "Dauer",
+        "es": "Duración",
+        "fr": "Durée",
+        "it": "Durata",
+        "nl": "Duur",
+        "no": "Varighet",
+        "sv": "Tid"
+      }
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "title": {
+        "en": "Time (local)",
+        "da": "Tid (lokal)",
+        "de": "Zeit (lokal)",
+        "es": "Hora (local)",
+        "fr": "Heure (locale)",
+        "it": "Ora (locale)",
+        "nl": "Tijd (lokaal)",
+        "no": "Tid (lokal)",
+        "sv": "Tid (lokal)"
+      }
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "title": {
+        "en": "Timestamp",
+        "da": "Tidsstempel",
+        "de": "Zeitstempel",
+        "es": "Marca de tiempo",
+        "fr": "Horodatage",
+        "it": "Data e ora",
+        "nl": "Tijdstempel",
+        "no": "Tidsstempel",
+        "sv": "Tidsstämpel"
+      }
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "da": "Besked",
+        "de": "Nachricht",
+        "es": "Mensaje",
+        "fr": "Message",
+        "it": "Messaggio",
+        "nl": "Bericht",
+        "no": "Melding",
+        "sv": "Meddelande"
+      }
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "title": {
+    "en": "Value back in range",
+    "da": "Værdi tilbage i området",
+    "de": "Wert wieder im Bereich",
+    "es": "Valor de nuevo en rango",
+    "fr": "Valeur revenue dans la plage",
+    "it": "Valore tornato nell'intervallo",
+    "nl": "Waarde weer binnen bereik",
+    "no": "Verdi tilbake i området",
+    "sv": "Värde inom intervallet igen"
+  },
+  "titleFormatted": {
+    "en": "Value back in range ([[monitor]])",
+    "da": "Værdi tilbage i området ([[monitor]])",
+    "de": "Wert wieder im Bereich ([[monitor]])",
+    "es": "Valor de nuevo en rango ([[monitor]])",
+    "fr": "Valeur revenue dans la plage ([[monitor]])",
+    "it": "Valore tornato nell'intervallo ([[monitor]])",
+    "nl": "Waarde weer binnen bereik ([[monitor]])",
+    "no": "Verdi tilbake i området ([[monitor]])",
+    "sv": "Värde inom intervallet igen ([[monitor]])"
+  },
+  "args": [
+    {
+      "name": "monitor",
+      "type": "autocomplete",
+      "required": true,
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      },
+      "hint": {
+        "en": "Which range monitor to watch. Pick \"Any range monitor\" to run for all of them; the tokens say which one it was.",
+        "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
+        "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Beliebiger Bereichsmonitor\", damit es für alle läuft; die Tokens sagen, welcher es war.",
+        "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango\" para que se ejecute con todos; las etiquetas indican cuál fue.",
+        "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage\" pour tous ; les jetons indiquent lequel c'était.",
+        "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo\" per tutti; i token dicono quale è stato.",
+        "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
+        "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor\" for å kjøre for alle; tokenene forteller hvilken det var.",
+        "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare\" för att köra för alla; taggarna säger vilken det var."
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "device",
+      "type": "string",
+      "title": {
+        "en": "Device",
+        "da": "Enhed",
+        "de": "Gerät",
+        "es": "Dispositivo",
+        "fr": "Appareil",
+        "it": "Dispositivo",
+        "nl": "Apparaat",
+        "no": "Enhet",
+        "sv": "Enhet"
+      }
+    },
+    {
+      "name": "monitor",
+      "type": "string",
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      }
+    },
+    {
+      "name": "event_type",
+      "type": "string",
+      "title": {
+        "en": "Event (TOO_LOW/TOO_HIGH)",
+        "da": "Hændelse (TOO_LOW/TOO_HIGH)",
+        "de": "Ereignis (TOO_LOW/TOO_HIGH)",
+        "es": "Evento (TOO_LOW/TOO_HIGH)",
+        "fr": "Événement (TOO_LOW/TOO_HIGH)",
+        "it": "Evento (TOO_LOW/TOO_HIGH)",
+        "nl": "Gebeurtenis (TOO_LOW/TOO_HIGH)",
+        "no": "Hendelse (TOO_LOW/TOO_HIGH)",
+        "sv": "Händelse (TOO_LOW/TOO_HIGH)"
+      }
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "title": {
+        "en": "Value",
+        "da": "Værdi",
+        "de": "Wert",
+        "es": "Valor",
+        "fr": "Valeur",
+        "it": "Valore",
+        "nl": "Waarde",
+        "no": "Verdi",
+        "sv": "Värde"
+      }
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "title": {
+        "en": "Unit",
+        "da": "Enhed",
+        "de": "Einheit",
+        "es": "Unidad",
+        "fr": "Unité",
+        "it": "Unità",
+        "nl": "Eenheid",
+        "no": "Enhet",
+        "sv": "Enhet"
+      }
+    },
+    {
+      "name": "min_value",
+      "type": "number",
+      "title": {
+        "en": "Minimum value",
+        "da": "Laveste værdi",
+        "de": "Tiefstwert",
+        "es": "Valor mínimo",
+        "fr": "Valeur minimale",
+        "it": "Valore minimo",
+        "nl": "Minimumwaarde",
+        "no": "Laveste verdi",
+        "sv": "Lägsta värde"
+      }
+    },
+    {
+      "name": "max_value",
+      "type": "number",
+      "title": {
+        "en": "Maximum value",
+        "da": "Højeste værdi",
+        "de": "Höchstwert",
+        "es": "Valor máximo",
+        "fr": "Valeur maximale",
+        "it": "Valore massimo",
+        "nl": "Maximumwaarde",
+        "no": "Høyeste verdi",
+        "sv": "Högsta värde"
+      }
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "title": {
+        "en": "Duration (seconds)",
+        "da": "Varighed (sekunder)",
+        "de": "Dauer (Sekunden)",
+        "es": "Duración (segundos)",
+        "fr": "Durée (secondes)",
+        "it": "Durata (secondi)",
+        "nl": "Duur (seconden)",
+        "no": "Varighet (sekunder)",
+        "sv": "Tid (sekunder)"
+      }
+    },
+    {
+      "name": "duration_human",
+      "type": "string",
+      "title": {
+        "en": "Duration",
+        "da": "Varighed",
+        "de": "Dauer",
+        "es": "Duración",
+        "fr": "Durée",
+        "it": "Durata",
+        "nl": "Duur",
+        "no": "Varighet",
+        "sv": "Tid"
+      }
+    },
+    {
+      "name": "time",
+      "type": "string",
+      "title": {
+        "en": "Time (local)",
+        "da": "Tid (lokal)",
+        "de": "Zeit (lokal)",
+        "es": "Hora (local)",
+        "fr": "Heure (locale)",
+        "it": "Ora (locale)",
+        "nl": "Tijd (lokaal)",
+        "no": "Tid (lokal)",
+        "sv": "Tid (lokal)"
+      }
+    },
+    {
+      "name": "timestamp",
+      "type": "string",
+      "title": {
+        "en": "Timestamp",
+        "da": "Tidsstempel",
+        "de": "Zeitstempel",
+        "es": "Marca de tiempo",
+        "fr": "Horodatage",
+        "it": "Data e ora",
+        "nl": "Tijdstempel",
+        "no": "Tidsstempel",
+        "sv": "Tidsstämpel"
+      }
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "title": {
+        "en": "Message",
+        "da": "Besked",
+        "de": "Nachricht",
+        "es": "Mensaje",
+        "fr": "Message",
+        "it": "Messaggio",
+        "nl": "Bericht",
+        "no": "Melding",
+        "sv": "Meddelande"
+      }
+    }
+  ],
+  "hint": {
+    "en": "Runs when a range monitor is back inside its limits.",
+    "da": "Kører, når en områdemonitor igen er inden for sine grænser.",
+    "de": "Wird ausgeführt, wenn ein Bereichsmonitor wieder innerhalb seiner Grenzen ist.",
+    "es": "Se ejecuta cuando un monitor de rango vuelve a estar dentro de sus límites.",
+    "fr": "Se déclenche quand un moniteur de plage est revenu dans ses limites.",
+    "it": "Si avvia quando un monitor di intervallo è tornato entro i limiti.",
+    "nl": "Wordt uitgevoerd als een bereikmonitor weer binnen zijn grenzen is.",
+    "no": "Kjører når en områdemonitor er innenfor grensene igjen.",
+    "sv": "Körs när en intervallövervakare är inom sina gränser igen."
+  }
+}

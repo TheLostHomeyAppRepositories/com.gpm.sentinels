@@ -12,7 +12,7 @@ read-only scopes the gateway needs (enforced by Homey 13.7.1 and later).
 app.js                    The App class: onInit, timers, event log, time zone, widget registration
 api.js                    HTTP bridge consumed by settings/index.html (routes listed in .homeycompose/app.json)
 lib/app/                  The rest of the App's behaviour, one file per concern, mixed into the class prototype
-  activity.js state.js voltage.js temperature.js   runtime of each monitor family (subscribe, sample, react to events)
+  activity.js state.js voltage.js temperature.js range.js   runtime of each monitor family (subscribe, sample, react to events)
   groups.js                         State groups: live watching, the 5-minute poll, Flow autocompletes
   availability-watchdogs.js         watchdog polling, delays, battery, timeline notes
   availability-scan.js              the all-devices availability scan
@@ -26,7 +26,10 @@ lib/                      Pure logic and storage (each file has a test)
   history-db.js           SQLite history under /userdata, rows in encrypted blocks of 64 (key in settings); storage-format.js: compact tuple rows
   activity-engine.js      Shared cycle/duration state machine (Activity + State monitors)
   voltage-engine.js       Episode-based over/undervoltage tracking
-  temperature-engine.js   Temperature limits with a wait, and sensors that go silent
+  limit-engine.js         Limits with a wait, and sensors that go silent (shared by the two below)
+  temperature-engine.js   The names and buckets of a Temperature monitor
+  range-engine.js         The same for a Range monitor
+  linked-runs.js          What an appliance usually does to a sensor's value, learned from its runs, and a run without effect
   statistics.js groups.js availability.js availability-scan.js widget-summaries.js   domain logic
   homey-device-gateway.js Capability subscriptions and device reads (wraps homey-api)
   device-directory.js     The full device list, read on demand only
@@ -34,7 +37,7 @@ lib/                      Pure logic and storage (each file has a test)
   message-template.js     %token% rendering with singular/plural support
   time.js                 Timezone-aware local-day helpers and the local time text
 settings/                 Settings UI (tabs: Monitors, Availability, Groups), plain HTML/CSS/JS
-widgets/                  Dashboard widgets: sentinel, overview, timeline, availability (Watchdogs), voltage, temperature, health, solar
+widgets/                  Dashboard widgets: sentinel, overview, timeline, availability (Watchdogs), voltage, temperature, range, health, solar
 .homeycompose/            Source of truth for app.json (flow cards, capabilities, api routes)
 test/                     node:test suites (see section 8)
 ```
@@ -48,7 +51,7 @@ resolves to a method.
 
 ## 2. Monitor families
 
-Five independent ways to watch something (Activity, State, Voltage, Temperature, Group), each with its own Flow card family and its own store collection. None of them control a device.
+Six independent ways to watch something (Activity, State, Voltage, Temperature, Range, Group), each with its own Flow card family and its own store collection. None of them control a device.
 
 ### 2.1 Activity Monitor (`store.data.monitors`)
 
@@ -176,23 +179,32 @@ Watches a `measure_temperature*` capability against a minimum, a maximum or both
   `temperature_is_state`, action `get_temperature_statistics`, and the shared `reset_monitor`, `monitor_has_recent_reading`,
   `generate_text_report`. `get_temperature_statistics` fails for a period with no reading: 0 would look like a temperature.
 
-### 2.5 State Group (`store.data.groups`)
+### 2.5 Range Monitor (`store.data.rangeMonitors`)
 
-Checks whether two or more devices of the same logical type (contact/light/switch/valve/garage)
+Watches any `measure_*` capability except power, voltage, temperature and battery. The limits, waits and silence are those of the
+Temperature monitor (`lib/limit-engine.js`), but both limits are optional: without them it only keeps the history.
+
+- Periods are 10-minute buckets (`rangePeriod`), folded per day after 7 days. `rangeChart` turns them into points for a line; a stretch
+  without readings is a gap.
+- `linkedMonitorId` names an Activity or State monitor. `_noteLinkedRun` notes the value at each start and, 5 minutes after each stop,
+  the value at the stop (`runs`, the last 50). A stop the app did not see gives no value. The usual start and stop are medians of the
+  last 20 runs.
+- Cards: triggers `range_out_of_range`, `range_returned_to_normal`, `range_sensor_silent`, condition `range_is_state`, action
+  `get_range_statistics`, and the shared ones listed for Temperature.
+
+### 2.6 State Group (`store.data.groups`)
+
+Checks whether two or more devices of the same logical type (contact/light/switch/valve)
 are all in an expected state. `check_state_group`/`_checkGroup` remain fully on-demand (reads
 the devices live, no continuous subscription). `Devices` never get modified.
 
 - Cards: `check_state_group`, condition `state_group_has_mismatch`, triggers `group_mismatch_detected`/
   `group_matched_again`.
-- Type→capability mapping lives once, in `lib/groups.js`'s `GROUP_TYPES` (`contact`→
-  `alarm_contact`, `light`/`switch`/`valve`→`onoff`, `garage`→`garagedoor_closed`) — shared by
-  device compatibility checks and the live comparison, so there's one place to get it right
-  instead of two that can drift out of sync (they already had, before this was unified).
-- `garagedoor_closed` reports `true` for *closed*, the opposite direction from `alarm_contact`/
-  `onoff` — `GROUP_TYPES.garage.invert` flips the comparison so "expected: On / Open" still
-  means what it says from the user's side, without exposing that polarity anywhere. Same
-  footgun class as the old State Monitor `active_value` picker, handled once here instead of
-  per-group.
+- Type→capability mapping lives once, in `lib/groups.js`'s `GROUP_TYPES`: `light`/`switch`/`valve`→`onoff`, and
+  `contact` (doors, windows and garage doors) takes the first of `alarm_contact`, `alarm_open` and `garagedoor_closed`
+  that the device has. Device compatibility checks and the live comparison share it.
+- `garagedoor_closed` reports `true` for *closed*, the opposite of `alarm_contact`: its `invert` flips the comparison, so
+  "expected: open" means what it says for every member.
 - Message wording (zero/one/many mismatches) uses `%group%`, `%count%`, `%items%`,
   `%count:word|word%`.
 - **Live triggers, driven by capability events** (`lib/app/groups.js`): every member device is subscribed
@@ -221,7 +233,7 @@ the devices live, no continuous subscription). `Devices` never get modified.
   are now exact, so the reason no longer holds fully; it stays undone until decided again. Exact per-device numbers come from State Monitors (event-driven);
   a "Generate individual monitors" button on a group is the planned way to get them.
 
-### 2.6 Availability (`store.data.availabilityWatchdogs`, `availabilitySettings`, `availabilityScan`)
+### 2.7 Availability (`store.data.availabilityWatchdogs`, `availabilitySettings`, `availabilityScan`)
 
 Flags a plain Homey device (not a Sentinels monitor) that went offline or quiet. Two layers share
 the same rules (`lib/availability.js`):

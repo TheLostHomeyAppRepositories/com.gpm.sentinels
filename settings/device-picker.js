@@ -24,6 +24,8 @@ function setupDevicePicker(page) {
     if (kind === 'activity') return caps.filter(function (c) { return c.indexOf('measure_power') === 0; });
     if (kind === 'voltage') return caps.filter(function (c) { return c.indexOf('measure_voltage') === 0; });
     if (kind === 'temperature') return caps.filter(function (c) { return c.indexOf('measure_temperature') === 0; });
+    // Any other number a device measures; power, voltage, temperature and battery have their own monitors.
+    if (kind === 'range') return caps.filter(function (c) { return /^measure_/.test(c) && !/^measure_(power|voltage|temperature|battery)(\.|$)/.test(c); });
     if (kind === 'state') return caps.filter(function (c) {
       var type = device.capabilitiesObj && device.capabilitiesObj[c] && device.capabilitiesObj[c].type;
       if (type !== 'boolean' && type !== 'enum' && type !== 'string') return false;
@@ -145,6 +147,10 @@ function setupDevicePicker(page) {
       missing.textContent = t('{name} (not available)', { name: currentName || t('Current device') });
       selectEl.appendChild(missing);
       selectEl.value = currentId;
+    } else {
+      // The current device is not known: a blank choice, which leaves it as it is. The first of the list would move the monitor there.
+      emptyOption(selectEl, '');
+      selectEl.value = '';
     }
   }
   // Wires Capability (family) -> Zone -> Device -> phase/channel for all three "Add monitor" forms (one place instead of

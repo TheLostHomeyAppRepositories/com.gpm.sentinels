@@ -106,10 +106,17 @@ function setupMessages(page) {
     max_voltage: { group: 'power', type: 'number (V)', example: '240' },
     average_voltage: { group: 'power', type: 'number (V)', example: '229' },
     temperature: { group: 'power', type: 'number (°C)', example: '9.4' },
-    limit: { group: 'power', type: 'number (°C)', example: '8' },
+    limit: { group: 'power', type: 'number', example: '8' },
     min_temperature: { group: 'power', type: 'number (°C)', example: '8.2' },
     max_temperature: { group: 'power', type: 'number (°C)', example: '11.6' },
+    value: { group: 'power', type: 'number', example: '28' },
+    unit: { group: 'power', type: 'text', example: '%' },
+    min_value: { group: 'power', type: 'number', example: '22' },
+    max_value: { group: 'power', type: 'number', example: '80' },
     battery: { group: 'power', type: 'number (%)', example: '48' },
+    source: { group: 'identification', type: 'text', example: 'Air conditioner' },
+    change: { group: 'power', type: 'number', example: '-0.1' },
+    usual_change: { group: 'power', type: 'number', example: '-2.4' },
     last_reading: { group: 'time', type: 'text', example: previewTime },
     count: { group: 'count', type: 'number', example: '3' },
     total: { group: 'count', type: 'number', example: '17' },
@@ -144,7 +151,13 @@ function setupMessages(page) {
   };
   var temperaturePreviewData = {
     device: 'Example thermometer', monitor: 'Fridge', temperature: 9.4, limit: 8, time: previewTime, last_reading: previewTime,
-    duration: 2520, duration_human: '42 min', min_temperature: 8.2, max_temperature: 11.6, battery: 48
+    duration: 2520, duration_human: '42 min', min_temperature: 8.2, max_temperature: 11.6, battery: 48,
+    source: 'Air conditioner', change: -0.1, usual_change: -2.4
+  };
+  var rangePreviewData = {
+    device: 'Example sensor', monitor: 'Water tank', value: 28, unit: '%', limit: 30, time: previewTime, last_reading: previewTime,
+    duration: 2520, duration_human: '42 min', min_value: 22, max_value: 80, battery: 48,
+    source: 'Pump', change: 0.5, usual_change: 33
   };
   var groupPreviewZeroData = { group: 'Downstairs lights', count: 0, items: '' };
   var groupPreviewOneData = { group: 'Downstairs lights', count: 1, items: 'Kitchen' };
@@ -160,6 +173,12 @@ function setupMessages(page) {
   bindMessagePreview('temperature-messageTemplateTooCold', 'temperature-message-preview-too-cold', temperaturePreviewData);
   bindMessagePreview('temperature-messageTemplateNormalized', 'temperature-message-preview-normalized', temperaturePreviewData);
   bindMessagePreview('temperature-messageTemplateSilent', 'temperature-message-preview-silent', temperaturePreviewData);
+  bindMessagePreview('temperature-messageTemplateNoEffect', 'temperature-message-preview-no-effect', temperaturePreviewData);
+  bindMessagePreview('range-messageTemplateTooHigh', 'range-message-preview-too-high', rangePreviewData);
+  bindMessagePreview('range-messageTemplateTooLow', 'range-message-preview-too-low', rangePreviewData);
+  bindMessagePreview('range-messageTemplateNormalized', 'range-message-preview-normalized', rangePreviewData);
+  bindMessagePreview('range-messageTemplateSilent', 'range-message-preview-silent', rangePreviewData);
+  bindMessagePreview('range-messageTemplateNoEffect', 'range-message-preview-no-effect', rangePreviewData);
   bindMessagePreview('messageTemplateZero', 'group-message-preview-zero', groupPreviewZeroData);
   bindMessagePreview('messageTemplateOne', 'group-message-preview-one', groupPreviewOneData);
   bindMessagePreview('messageTemplateMany', 'group-message-preview-many', groupPreviewData);
@@ -183,12 +202,14 @@ function setupMessages(page) {
   setupFillDefaultWording('activity-message-fill-btn', 'activityMessageDefaults', { started: 'activity-messageTemplateStarted', finished: 'activity-messageTemplateFinished' });
   setupFillDefaultWording('state-message-fill-btn', 'stateMessageDefaults', { started: 'state-messageTemplateStarted', finished: 'state-messageTemplateFinished' });
   setupFillDefaultWording('voltage-message-fill-btn', 'voltageMessageDefaults', { undervoltage: 'messageTemplateUndervoltage', overvoltage: 'messageTemplateOvervoltage', normalized: 'messageTemplateNormalized' });
-  setupFillDefaultWording('temperature-message-fill-btn', 'temperatureMessageDefaults', { tooWarm: 'temperature-messageTemplateTooWarm', tooCold: 'temperature-messageTemplateTooCold', normalized: 'temperature-messageTemplateNormalized', silent: 'temperature-messageTemplateSilent' });
+  setupFillDefaultWording('temperature-message-fill-btn', 'temperatureMessageDefaults', { tooWarm: 'temperature-messageTemplateTooWarm', tooCold: 'temperature-messageTemplateTooCold', normalized: 'temperature-messageTemplateNormalized', silent: 'temperature-messageTemplateSilent', noEffect: 'temperature-messageTemplateNoEffect' });
+  setupFillDefaultWording('range-message-fill-btn', 'rangeMessageDefaults', { tooHigh: 'range-messageTemplateTooHigh', tooLow: 'range-messageTemplateTooLow', normalized: 'range-messageTemplateNormalized', silent: 'range-messageTemplateSilent', noEffect: 'range-messageTemplateNoEffect' });
 
   page.refreshMessagePreviews = refreshMessagePreviews;
   page.activityPreviewData = activityPreviewData;
   page.statePreviewData = statePreviewData;
   page.temperaturePreviewData = temperaturePreviewData;
+  page.rangePreviewData = rangePreviewData;
   page.voltagePreviewData = voltagePreviewData;
   page.groupPreviewZeroData = groupPreviewZeroData;
   page.groupPreviewOneData = groupPreviewOneData;

@@ -160,7 +160,7 @@ test('api.getDefaultWording offers the languages, says which is in use and serve
   const info = await api.getDefaultWording({ homey });
   assert.equal(info.language, 'pt');
   assert.ok(info.languages.some((language) => language.code === 'pt' && language.name === 'Português'));
-  assert.equal(info.messageWording.contact.false.zero, 'Todas as portas e janelas estão fechadas.');
+  assert.equal(info.messageWording.contact.false.zero, 'Está tudo fechado.');
   const saved = await api.setMessageSettings({ homey, body: { messageLanguage: 'de' } });
   assert.equal(saved.messageLanguage, 'de');
   assert.equal((await api.getDefaultWording({ homey })).messageWording.light.false.zero, 'Alle Lichter (%group%) sind aus.');

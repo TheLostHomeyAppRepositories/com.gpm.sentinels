@@ -451,9 +451,9 @@ but rejected anyway, on UX/architecture grounds, not a technical one:
 **Instead: add a "Generate individual monitors" button to the Group's Settings row/detail.**
 One click calls `_createStateMonitor` once per device in the group — reuses the accurate,
 event-driven engine instead of building a parallel approximate one. Capability needs no
-prompting: it's already known from the group's own type (`GROUP_TYPES[group.type].capability`
-— `alarm_contact`/`onoff`/`garagedoor_closed`). Only needs sensible true/false label defaults
-per group type (e.g. contact → "Open"/"Closed"; garage → careful with `GROUP_TYPES.garage`'s
+prompting: it's already known from each member (`memberSource(group, member)`
+— `alarm_contact`/`alarm_open`/`garagedoor_closed`/`onoff`). Only needs sensible true/false label defaults
+per group type (e.g. contact → "Open"/"Closed"; a garage door → careful with its
 inverted polarity, since a State Monitor's boolean is the raw capability value, not the group's
 inverted "expected" framing — label garage's raw `garagedoor_closed` as true="Closed"/
 false="Open", not the other way round). Not started.

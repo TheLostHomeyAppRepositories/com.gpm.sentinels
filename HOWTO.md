@@ -28,7 +28,7 @@ the one to use:
    device"** wired to whatever tells you it started, a second Flow with **"Stop monitoring
    device"** wired to whatever tells you it stopped. Two Flows instead of one card, in
    exchange for you deciding exactly what "on" means instead of a threshold guessing it.
-5. **Is it about voltage staying in range**, not power/duration? → **Voltage Monitor**. A temperature (fridge, freezer, room)? → **Temperature Monitor**, see [MANUAL.md](MANUAL.md#the-six-kinds).
+5. **Is it about voltage staying in range**, not power/duration? → **Voltage Monitor**. A temperature (fridge, freezer, room)? → **Temperature Monitor**. Any other number (a tank level, humidity)? → **Range Monitor**. Both: see [MANUAL.md](MANUAL.md#the-seven-kinds).
 6. **Do you just want to know if a device stops working entirely** — not its activity, just
    whether it's still there and reporting? → **Availability**. Nothing to set up: the scan already
    checks every device; add a **watchdog** only to one you want a Flow for, with its own limit.
@@ -174,7 +174,7 @@ two kinds must not be compared with each other.
 For "are all the doors closed", "are all the lights off" — any check across two or more
 devices of the same logical type.
 
-1. In Settings → Groups tab, click **Add group** — give it a name, a type (contact/light/switch/valve/garage door), and pick which devices belong
+1. In Settings → Groups tab, click **Add group** — give it a name, a type (doors, windows and garage doors/light/switch/valve), and pick which devices belong
    to it (at least two, all compatible with the chosen type).
 2. Use **"Check state group"** in a Flow whenever you want the live result — it reads every
    device in the group right then. Tokens: matched/mismatch counts and a rendered message (edit
@@ -337,6 +337,7 @@ refresh every 30 seconds while on screen, and their settings can be changed afte
   problem".
 - **Sentinels Voltage** — each voltage monitor's current reading against its configured band.
 - **Sentinels Temperature** — each thermometer now, today's range, last reading and battery.
+- **Sentinels Range** — each range monitor now, its line over 24 hours or 7 days, and its usual value when what changes it starts and stops.
 - **Sentinels Solar** — solar production per day of a month or per month of a year, every solar panel together, from Homey Energy's own reports; arrows go back in time and a tap on a bar shows its value.
 
 ## Message wording — examples in Portuguese

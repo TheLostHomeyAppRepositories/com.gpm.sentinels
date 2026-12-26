@@ -233,3 +233,14 @@ input[type=text]:focus, input[type=number]:focus, select:focus, textarea:focus {
 .status-value { text-align: right; flex: 1 1 55%; overflow-wrap: anywhere; }
 .status-warn .status-value { color: var(--color-warn); font-weight: 700; }
 .status-report { width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, monospace; font-size: 12px; margin-bottom: 12px; }
+
+/* The history of a range monitor, under its row. */
+.history-line { margin-top: 6px; max-width: 420px; font-size: 11px; line-height: 1.2; color: var(--color-muted); }
+.history-line span { display: block; }
+.history-line svg { display: block; width: 100%; height: 60px; }
+.history-line polygon { fill: var(--color-success); opacity: 0.18; }
+.history-line polyline { fill: none; stroke: var(--color-success); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+/* The settings of a form that are already right for most people */
+.more-options { margin: 12px 0; }
+.more-options summary { cursor: pointer; font-weight: 600; color: var(--color-accent); padding: 6px 0; }

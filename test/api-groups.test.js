@@ -97,3 +97,17 @@ test('a blank conjunction takes the word of the chosen language, and a typed one
   await api.updateGroup({ homey, params: { id: group.id }, body: { name: 'Outro' } });
   assert.equal(group.conjunction, 'y');
 });
+
+test('a garage door joins the doors group, and a type change alone picks the capability too', async () => {
+  const garage = { id: 'g', name: 'g', capabilities: ['garagedoor_closed', 'onoff'] };
+  const homey = await fakeHomey([contact('c1'), garage, light('d1')]);
+  const group = await api.createGroup({ homey, body: { name: 'Casa', type: 'contact', expectedState: false, deviceIds: ['c1', 'g'] } });
+  assert.deepEqual(group.devices.map((d) => d.capability), ['alarm_contact', 'garagedoor_closed']);
+  const lamps = await api.createGroup({ homey, body: { name: 'X', type: 'light', expectedState: false, deviceIds: ['g', 'd1'] } });
+  await assert.rejects(api.updateGroup({ homey, params: { id: lamps.id }, body: { type: 'contact' } }), /isn't compatible/);
+  const both = [garage, { ...garage, id: 'h' }];
+  const homey2 = await fakeHomey(both);
+  const switches = await api.createGroup({ homey: homey2, body: { name: 'Y', type: 'switch', expectedState: false, deviceIds: ['g', 'h'] } });
+  const updated = await api.updateGroup({ homey: homey2, params: { id: switches.id }, body: { type: 'contact' } });
+  assert.deepEqual(updated.devices.map((d) => d.capability), ['garagedoor_closed', 'garagedoor_closed']);
+});

@@ -13,7 +13,7 @@ const root = path.join(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const LANGUAGES = ['nl', 'de', 'fr', 'it', 'es', 'sv', 'no', 'da'];
 // Texts the scripts pass to t() through a variable, so the scan below cannot see them.
-const THROUGH_VARIABLES = ['Delete monitor "{name}"?', 'Delete voltage monitor "{name}"?', 'Delete temperature monitor "{name}"?', 'NORMAL', 'UNDERVOLTAGE', 'OVERVOLTAGE', 'TOO_WARM', 'TOO_COLD', 'NO_READING', 'activity', 'state',
+const THROUGH_VARIABLES = ['Delete monitor "{name}"?', 'Delete voltage monitor "{name}"?', 'Delete temperature monitor "{name}"?', 'Delete range monitor "{name}"?', 'NORMAL', 'UNDERVOLTAGE', 'OVERVOLTAGE', 'TOO_WARM', 'TOO_COLD', 'TOO_LOW', 'TOO_HIGH', 'NO_READING', 'activity', 'state',
   'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'text', 'number', 'number (seconds)', 'number (kWh)', 'number (W)', 'number (A)', 'number (V)', 'number (°C)', 'number (%)'];
 
 function pageTexts() {

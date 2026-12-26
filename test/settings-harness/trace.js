@@ -12,10 +12,10 @@ window.runTrace = async () => {
   const click = (el) => el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
   const fields = (ids) => Object.fromEntries(ids.map((id) => [id, $(id).value]));
   await wait(400);
-  rec('initial', { calls: window.__log.map((x) => x.call || x.alert || x.confirm).filter(Boolean).length, rows: ['monitors-body', 'state-monitors-body', 'voltage-monitors-body', 'temperature-monitors-body'].map((id) => $(id).querySelectorAll('.entity-row').length) });
+  rec('initial', { calls: window.__log.map((x) => x.call || x.alert || x.confirm).filter(Boolean).length, rows: ['monitors-body', 'state-monitors-body', 'voltage-monitors-body', 'temperature-monitors-body', 'range-monitors-body'].map((id) => $(id).querySelectorAll('.entity-row').length) });
 
   // What each list actually shows: the HTML of every row (names, badges, meta line, sparkline, actions)
-  const lists = ['monitors-body', 'state-monitors-body', 'voltage-monitors-body', 'temperature-monitors-body'];
+  const lists = ['monitors-body', 'state-monitors-body', 'voltage-monitors-body', 'temperature-monitors-body', 'range-monitors-body'];
   rec('rendered lists | day', lists.map((id) => $(id).innerHTML));
   click(document.querySelector('.period-btn[data-period="week"]')); await wait(120);
   rec('rendered lists | week', lists.map((id) => $(id).innerHTML));
@@ -43,6 +43,8 @@ window.runTrace = async () => {
     { name: 'state messages', body: 'state-monitors-body', open: 'Messages', wrapper: 'state-message-form-wrapper', form: 'state-message-form', cancel: 'state-message-cancel-btn', ids: ['state-messageTemplateStarted', 'state-messageTemplateFinished'], set: { 'state-messageTemplateStarted': 'opened' } },
     { name: 'temperature edit', body: 'temperature-monitors-body', open: 'Edit', wrapper: 'temperature-edit-form-wrapper', form: 'temperature-edit-form', cancel: 'temperature-edit-cancel-btn', ids: ['temperature-edit-name', 'temperature-edit-device', 'temperature-edit-min', 'temperature-edit-max', 'temperature-edit-delay', 'temperature-edit-stale'], set: { 'temperature-edit-max': '7' } },
     { name: 'temperature messages', body: 'temperature-monitors-body', open: 'Messages', wrapper: 'temperature-message-form-wrapper', form: 'temperature-message-form', cancel: 'temperature-message-cancel-btn', ids: ['temperature-messageTemplateTooWarm', 'temperature-messageTemplateTooCold', 'temperature-messageTemplateNormalized', 'temperature-messageTemplateSilent'], set: { 'temperature-messageTemplateSilent': 'quiet %battery%' } },
+    { name: 'range edit', body: 'range-monitors-body', open: 'Edit', wrapper: 'range-edit-form-wrapper', form: 'range-edit-form', cancel: 'range-edit-cancel-btn', ids: ['range-edit-name', 'range-edit-device', 'range-edit-min', 'range-edit-max', 'range-edit-delay', 'range-edit-stale', 'range-edit-linked'], set: { 'range-edit-max': '90', 'range-edit-linked': 's1' } },
+    { name: 'range messages', body: 'range-monitors-body', open: 'Messages', wrapper: 'range-message-form-wrapper', form: 'range-message-form', cancel: 'range-message-cancel-btn', ids: ['range-messageTemplateTooHigh', 'range-messageTemplateTooLow', 'range-messageTemplateNormalized', 'range-messageTemplateSilent'], set: { 'range-messageTemplateSilent': 'quiet %battery%' } },
     { name: 'voltage edit', body: 'voltage-monitors-body', open: 'Edit', wrapper: 'voltage-edit-form-wrapper', form: 'voltage-edit-form', cancel: 'voltage-edit-cancel-btn', ids: ['voltage-edit-name', 'voltage-edit-device', 'voltage-edit-min', 'voltage-edit-max', 'voltage-edit-stabilization'], set: { 'voltage-edit-max': '245' } },
     { name: 'voltage messages', body: 'voltage-monitors-body', open: 'Messages', wrapper: 'voltage-message-form-wrapper', form: 'voltage-message-form', cancel: 'voltage-message-cancel-btn', ids: ['messageTemplateUndervoltage', 'messageTemplateOvervoltage', 'messageTemplateNormalized'], set: { messageTemplateOvervoltage: 'high %voltage%' } },
   ];
@@ -88,7 +90,7 @@ window.runTrace = async () => {
   await insert('group', async () => {}, 'messageTemplateMany', '.token-btn[data-token="%items%"]');
 
   // Reset and Delete on every list: confirm text, calls, and the list re-fetched afterwards
-  for (const [body, labels] of [['monitors-body', ['Reset', 'Delete']], ['state-monitors-body', ['Reset', 'Delete']], ['voltage-monitors-body', ['Reset', 'Delete']], ['temperature-monitors-body', ['Reset', 'Delete']]]) {
+  for (const [body, labels] of [['monitors-body', ['Reset', 'Delete']], ['state-monitors-body', ['Reset', 'Delete']], ['voltage-monitors-body', ['Reset', 'Delete']], ['temperature-monitors-body', ['Reset', 'Delete']], ['range-monitors-body', ['Reset', 'Delete']]]) {
     for (const label of labels) {
       const m = mark(); click(link(body, label)); await wait(120);
       rec('row action | ' + body + ' | ' + label, { calls: since(m), rowsAfter: $(body).querySelectorAll('.entity-row').length });
@@ -99,7 +101,7 @@ window.runTrace = async () => {
   const opts = (id) => [...$(id).options].map((o) => o.value + '=' + o.textContent);
   const pick = (id) => ({ family: $(id + '-family').value, families: opts(id + '-family'), zones: opts(id + '-zone'), devices: opts(id + '-device'), device: $(id + '-device').value, which: $(id + '-capability').value, whichOptions: opts(id + '-capability'), whichVisible: !$(id + '-capability-wrap').classList.contains('hidden') });
   const change = (el, value) => { el.value = value; el.dispatchEvent(new Event('change', { bubbles: true })); };
-  for (const [kind, button, payload] of [['activity', 'add-activity-monitor-btn', { 'activity-add-name': 'New pump' }], ['voltage', 'add-voltage-monitor-btn', { 'voltage-add-min': '210', 'voltage-add-max': '240' }], ['temperature', 'add-temperature-monitor-btn', { 'temperature-add-max': '8' }], ['state', 'add-state-monitor-btn', {}]]) {
+  for (const [kind, button, payload] of [['activity', 'add-activity-monitor-btn', { 'activity-add-name': 'New pump' }], ['voltage', 'add-voltage-monitor-btn', { 'voltage-add-min': '210', 'voltage-add-max': '240' }], ['temperature', 'add-temperature-monitor-btn', { 'temperature-add-max': '8' }], ['range', 'add-range-monitor-btn', { 'range-add-min': '30', 'range-add-linked': 'a1' }], ['state', 'add-state-monitor-btn', {}]]) {
     click($(button)); await wait();
     rec('add ' + kind + ' | opened', pick(kind + '-add'));
     const families = [...$(kind + '-add-family').options].map((o) => o.value).filter(Boolean);
@@ -141,9 +143,9 @@ window.runTrace = async () => {
   lm = mark(); click($('fill-wording-btn')); await wait(120);
   rec('fill default wording', { calls: since(lm), fields: fields(['messageTemplateZero', 'messageTemplateOne', 'messageTemplateMany']) });
   // a week period hides the actions
-  rec('actions per list on day period', ['monitors-body', 'state-monitors-body', 'voltage-monitors-body', 'temperature-monitors-body'].map((id) => [...$(id).querySelectorAll('.btn-link')].map((b) => b.textContent)));
+  rec('actions per list on day period', ['monitors-body', 'state-monitors-body', 'voltage-monitors-body', 'temperature-monitors-body', 'range-monitors-body'].map((id) => [...$(id).querySelectorAll('.btn-link')].map((b) => b.textContent)));
   // The "..." menu of the monitor lists: what stays on the row and what is in the menu; an item closes the menu
-  rec('row menu | what stays and what is in the menu', ['monitors-body', 'state-monitors-body', 'voltage-monitors-body', 'temperature-monitors-body'].map((id) => {
+  rec('row menu | what stays and what is in the menu', ['monitors-body', 'state-monitors-body', 'voltage-monitors-body', 'temperature-monitors-body', 'range-monitors-body'].map((id) => {
     const row = $(id).querySelector('.entity-row');
     return { onRow: [...row.querySelectorAll('.entity-actions > .btn-link')].map((b) => b.textContent), inMenu: [...row.querySelectorAll('.more-menu .btn-link')].map((b) => b.textContent) };
   }));

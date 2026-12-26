@@ -1,19 +1,42 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { GROUP_TYPES, assertGroupDevice, checkGroup, groupStatistics, groupDailyBreakdown } = require('../lib/groups');
+const { GROUP_TYPES, assertGroupDevice, groupMember, checkGroup, groupStatistics, groupDailyBreakdown } = require('../lib/groups');
 
 function fakeGateway(devicesById) {
   return { async getDevice(id) { return devicesById[id] || null; } };
 }
 
-test('GROUP_TYPES maps each group type to its capability and polarity', () => {
-  assert.equal(GROUP_TYPES.contact.capability, 'alarm_contact');
-  assert.equal(GROUP_TYPES.contact.invert, false);
+test('GROUP_TYPES: doors, windows and garage doors are one type, garagedoor_closed inverted', () => {
   // garagedoor_closed reports true when CLOSED — inverted so "Open" as the expected state
   // means "capability should read false", not a silent polarity mixup.
-  assert.equal(GROUP_TYPES.garage.capability, 'garagedoor_closed');
-  assert.equal(GROUP_TYPES.garage.invert, true);
+  assert.deepEqual(GROUP_TYPES.contact.sources.map(({ capability, invert }) => [capability, invert]), [['alarm_contact', false], ['alarm_open', false], ['garagedoor_closed', true]]);
+  assert.equal(GROUP_TYPES.garage, undefined);
+});
+
+test('groupMember stores the capability a member is read through, and an edit keeps it', () => {
+  const garage = { id: 'g', name: 'Garage', capabilities: ['garagedoor_closed'] };
+  assert.deepEqual(groupMember('contact', garage), { id: 'g', name: 'Garage', capability: 'garagedoor_closed' });
+  const both = { id: 'b', name: 'Both', capabilities: ['garagedoor_closed', 'alarm_contact'] };
+  assert.equal(groupMember('contact', both).capability, 'alarm_contact'); // the sensor, not the opener
+  assert.equal(groupMember('contact', both, { id: 'b', capability: 'garagedoor_closed' }).capability, 'garagedoor_closed');
+  assert.equal(groupMember('contact', { id: 'g', name: 'G', capability: 'garagedoor_closed' }).capability, 'garagedoor_closed'); // a stored member, as when another one is pruned
+  assert.deepEqual(groupMember('light', { id: 'l', name: 'L', capabilities: ['onoff'] }), { id: 'l', name: 'L' });
+});
+
+test('checkGroup judges a door, an open alarm and a garage door together, each by its own capability', async () => {
+  const group = {
+    type: 'contact', expectedState: false, conjunction: 'and', messageTemplateZero: 'All closed', messageTemplateOne: '%items% open', messageTemplateMany: '%count% open: %items%',
+    devices: [{ id: 'd', name: 'Door' }, { id: 'l', name: 'Lid', capability: 'alarm_open' }, { id: 'g', name: 'Garage', capability: 'garagedoor_closed' }]
+  };
+  const home = (door, lid, garageClosed) => fakeGateway({
+    d: { name: 'Door', capabilitiesObj: { alarm_contact: { value: door } } },
+    l: { name: 'Lid', capabilitiesObj: { alarm_open: { value: lid } } },
+    g: { name: 'Garage', capabilitiesObj: { garagedoor_closed: { value: garageClosed } } }
+  });
+  assert.equal((await checkGroup(group, home(false, false, true))).message, 'All closed');
+  assert.equal((await checkGroup(group, home(false, false, false))).message, 'Garage open');
+  assert.equal((await checkGroup(group, home(true, true, true))).message, '2 open: Door and Lid');
 });
 
 test('assertGroupDevice throws for a device missing the group type\'s capability', () => {
@@ -55,11 +78,11 @@ test('checkGroup lists mismatching devices by name and renders the "one" vs "man
   assert.match(result.message, /Front door is open/);
 });
 
-test('checkGroup applies the garage type\'s inverted polarity correctly', async () => {
+test('checkGroup applies the inverted polarity of garage doors correctly', async () => {
   const group = {
-    type: 'garage', expectedState: true /* "Open" */, conjunction: 'and',
+    type: 'contact', expectedState: true /* "Open" */, conjunction: 'and',
     messageTemplateZero: 'All open', messageTemplateOne: '%items% closed', messageTemplateMany: '%items%',
-    devices: [{ id: 'd1', name: 'Main garage' }, { id: 'd2', name: 'Side garage' }]
+    devices: [{ id: 'd1', name: 'Main garage', capability: 'garagedoor_closed' }, { id: 'd2', name: 'Side garage', capability: 'garagedoor_closed' }]
   };
   // garagedoor_closed === true means CLOSED — expecting "Open" (target=false after invert)
   // means a device reporting closed:true is a mismatch.

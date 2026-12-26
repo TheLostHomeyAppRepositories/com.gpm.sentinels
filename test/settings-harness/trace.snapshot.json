@@ -1,19 +1,19 @@
 [
  {
   "name": "initial",
-  "hash": "1e4f6ee1fb40"
+  "hash": "84d60e9ea94e"
  },
  {
   "name": "rendered lists | day",
-  "hash": "f78218dfc444"
+  "hash": "358290fe2322"
  },
  {
   "name": "rendered lists | week",
-  "hash": "b95d95c1a521"
+  "hash": "6f82890bc164"
  },
  {
   "name": "availability | list",
-  "hash": "c4404e81f41b"
+  "hash": "101f57bc646d"
  },
  {
   "name": "availability | filtered by name",
@@ -25,7 +25,7 @@
  },
  {
   "name": "availability | remove watchdog",
-  "hash": "c108b071ea99"
+  "hash": "54ae651f3530"
  },
  {
   "name": "availability | ignore app",
@@ -85,7 +85,7 @@
  },
  {
   "name": "state edit | submitted",
-  "hash": "0da10c920eaa"
+  "hash": "b3dafa1aa6e2"
  },
  {
   "name": "state edit | second submit (id cleared)",
@@ -125,7 +125,7 @@
  },
  {
   "name": "temperature edit | submitted",
-  "hash": "dbe4e9279f14"
+  "hash": "84c68bf51290"
  },
  {
   "name": "temperature edit | second submit (id cleared)",
@@ -145,10 +145,50 @@
  },
  {
   "name": "temperature messages | submitted",
-  "hash": "37f4f3bbe82b"
+  "hash": "dbcb12fad116"
  },
  {
   "name": "temperature messages | second submit (id cleared)",
+  "hash": "97d170e1550e"
+ },
+ {
+  "name": "range edit | submit while closed",
+  "hash": "97d170e1550e"
+ },
+ {
+  "name": "range edit | opened",
+  "hash": "8db4e6629af9"
+ },
+ {
+  "name": "range edit | cancelled",
+  "hash": "f3bf9820b6ca"
+ },
+ {
+  "name": "range edit | submitted",
+  "hash": "e34466cfeb93"
+ },
+ {
+  "name": "range edit | second submit (id cleared)",
+  "hash": "97d170e1550e"
+ },
+ {
+  "name": "range messages | submit while closed",
+  "hash": "97d170e1550e"
+ },
+ {
+  "name": "range messages | opened",
+  "hash": "fab3cf02fc6a"
+ },
+ {
+  "name": "range messages | cancelled",
+  "hash": "f3bf9820b6ca"
+ },
+ {
+  "name": "range messages | submitted",
+  "hash": "1d29e191ea26"
+ },
+ {
+  "name": "range messages | second submit (id cleared)",
   "hash": "97d170e1550e"
  },
  {
@@ -244,6 +284,14 @@
   "hash": "4607370e65f3"
  },
  {
+  "name": "row action | range-monitors-body | Reset",
+  "hash": "3e6dfbe47977"
+ },
+ {
+  "name": "row action | range-monitors-body | Delete",
+  "hash": "d00b948ec57d"
+ },
+ {
   "name": "add activity | opened",
   "hash": "6af55580276c"
  },
@@ -277,7 +325,23 @@
  },
  {
   "name": "add temperature | submitted",
-  "hash": "f57179a4be73"
+  "hash": "f2032fb084b7"
+ },
+ {
+  "name": "add range | opened",
+  "hash": "8c288348d1eb"
+ },
+ {
+  "name": "add range | other family",
+  "hash": "8d2ecf2ef086"
+ },
+ {
+  "name": "add range | zone Roof",
+  "hash": "d88752bdf0ae"
+ },
+ {
+  "name": "add range | submitted",
+  "hash": "227b9ae85a2e"
  },
  {
   "name": "add state | opened",
@@ -293,7 +357,7 @@
  },
  {
   "name": "add state | submitted",
-  "hash": "48c1f5cf8f01"
+  "hash": "16a239e3eb55"
  },
  {
   "name": "add voltage | a device with phases",
@@ -321,11 +385,11 @@
  },
  {
   "name": "actions per list on day period",
-  "hash": "af1005504c45"
+  "hash": "67ab4e8babca"
  },
  {
   "name": "row menu | what stays and what is in the menu",
-  "hash": "a5035533a462"
+  "hash": "a49adce663cd"
  },
  {
   "name": "row menu | an item closes the menu and opens its window",

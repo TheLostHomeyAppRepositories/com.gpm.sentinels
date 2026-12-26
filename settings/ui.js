@@ -59,6 +59,32 @@ function renderSparkline(breakdown, field, formatter) {
   return '<div class="sparkline" title="' + escapeHtml(t('Daily trend')) + '">' + bars + '</div>';
 }
 
+// A measured value with its unit ("53 %", "0.26 m"), with two decimals only for small numbers.
+function formatReading(value, unit) {
+  var size = Math.abs(value);
+  return Number(Number(value).toFixed(size >= 100 ? 0 : size >= 10 ? 1 : 2)) + (unit ? ' ' + unit : '');
+}
+
+// The history of a range monitor as a line over the band from lowest to highest. A point is [time, average, min, max];
+// null is a stretch without readings, a gap.
+function renderLine(points, unit) {
+  var known = (points || []).filter(Boolean);
+  if (known.length < 2) return '';
+  var low = Math.min.apply(null, known.map(function (p) { return p[2]; }));
+  var high = Math.max.apply(null, known.map(function (p) { return p[3]; }));
+  var pad = (high - low) * 0.05 || 1;
+  var x = function (index) { return (index / (points.length - 1) * 300).toFixed(1); };
+  var y = function (value) { return (60 - (value - low + pad) / (high - low + 2 * pad) * 60).toFixed(1); };
+  var runs = [[]];
+  points.forEach(function (p, index) { if (p) runs[runs.length - 1].push([index, p]); else if (runs[runs.length - 1].length) runs.push([]); });
+  var shapes = runs.filter(function (run) { return run.length; }).map(function (run) {
+    var top = run.map(function (r) { return x(r[0]) + ',' + y(r[1][3]); });
+    var bottom = run.map(function (r) { return x(r[0]) + ',' + y(r[1][2]); }).reverse();
+    return '<polygon points="' + top.concat(bottom).join(' ') + '"></polygon><polyline points="' + run.map(function (r) { return x(r[0]) + ',' + y(r[1][1]); }).join(' ') + '"></polyline>';
+  }).join('');
+  return '<div class="history-line"><span>' + escapeHtml(formatReading(high, unit)) + '</span><svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">' + shapes + '</svg><span>' + escapeHtml(formatReading(low, unit)) + '</span></div>';
+}
+
 // Shared by every entity list (monitors, counters, availability): the top line (name +
 // state badge) and one wrapping meta line of secondary stats, joined with " · " — the
 // same "fold everything into a sentence instead of a column" idea used by comparable

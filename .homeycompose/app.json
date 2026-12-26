@@ -1,6 +1,6 @@
 {
   "id": "com.gpm.sentinels",
-  "version": "1.0.16",
+  "version": "1.0.17",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "runtime": "nodejs",
@@ -205,6 +205,30 @@
     "updateTemperatureMonitorMessages": {
       "method": "PUT",
       "path": "/temperature-monitors/:id/messages"
+    },
+    "getRangeMonitorsSummary": {
+      "method": "GET",
+      "path": "/range-monitors"
+    },
+    "createRangeMonitor": {
+      "method": "POST",
+      "path": "/range-monitors"
+    },
+    "deleteRangeMonitor": {
+      "method": "DELETE",
+      "path": "/range-monitors/:id"
+    },
+    "resetRangeMonitor": {
+      "method": "POST",
+      "path": "/range-monitors/:id/reset"
+    },
+    "updateRangeMonitor": {
+      "method": "PUT",
+      "path": "/range-monitors/:id"
+    },
+    "updateRangeMonitorMessages": {
+      "method": "PUT",
+      "path": "/range-monitors/:id/messages"
     },
     "createGroup": {
       "method": "POST",

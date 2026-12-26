@@ -67,7 +67,7 @@ module.exports = {
     return {
       language: homey.app._messageLanguage(), languages: LANGUAGES, messageWording: wording.messageWording, groupConjunction: wording.groupConjunction,
       activityMessageDefaults: wording.activityMessageDefaults, stateMessageDefaults: wording.stateMessageDefaults, voltageMessageDefaults: wording.voltageMessageDefaults,
-      temperatureMessageDefaults: wording.temperatureMessageDefaults
+      temperatureMessageDefaults: wording.temperatureMessageDefaults, rangeMessageDefaults: wording.rangeMessageDefaults
     };
   },
   // The Diagnostics tab: read-only, from what the app already has in memory.
@@ -201,8 +201,8 @@ module.exports = {
     return homey.app.getTemperatureMonitorsSummary(query.period);
   },
   async createTemperatureMonitor({ homey, body }) {
-    const { deviceId, capability, name, minTemperature, maxTemperature, delayMinutes, staleMinutes } = body;
-    return homey.app.inAppContext(() => homey.app._createTemperatureMonitor({ deviceId, capability, name, minTemperature, maxTemperature, delayMinutes, staleMinutes }));
+    const { deviceId, capability, name, minTemperature, maxTemperature, delayMinutes, staleMinutes, linkedMonitorId } = body;
+    return homey.app.inAppContext(() => homey.app._createTemperatureMonitor({ deviceId, capability, name, minTemperature, maxTemperature, delayMinutes, staleMinutes, linkedMonitorId }));
   },
   async deleteTemperatureMonitor({ homey, params }) {
     await homey.app.removeTemperatureMonitor(homey.app._temperatureMonitor(params));
@@ -214,8 +214,8 @@ module.exports = {
   },
   async updateTemperatureMonitor({ homey, params, body }) {
     const item = homey.app._temperatureMonitor(params);
-    const { minTemperature, maxTemperature, delayMinutes, staleMinutes } = body;
-    const settings = { minTemperature, maxTemperature, delayMinutes, staleMinutes };
+    const { minTemperature, maxTemperature, delayMinutes, staleMinutes, linkedMonitorId } = body;
+    const settings = { minTemperature, maxTemperature, delayMinutes, staleMinutes, linkedMonitorId };
     homey.app.store.updateTemperatureMonitor({ ...item }, settings); // on a copy, same reason as updateMonitor
     await homey.app.inAppContext(async () => {
       if (body.name !== undefined || body.deviceId !== undefined) await homey.app.updateTemperatureMonitorIdentity(item, body);
@@ -225,8 +225,41 @@ module.exports = {
   },
   async updateTemperatureMonitorMessages({ homey, params, body }) {
     const item = homey.app._temperatureMonitor(params);
-    const { messageTemplateTooWarm, messageTemplateTooCold, messageTemplateNormalized, messageTemplateSilent } = body;
-    homey.app.store.updateTemperatureMonitor(item, { messageTemplateTooWarm, messageTemplateTooCold, messageTemplateNormalized, messageTemplateSilent });
+    const { messageTemplateTooWarm, messageTemplateTooCold, messageTemplateNormalized, messageTemplateSilent, messageTemplateNoEffect } = body;
+    homey.app.store.updateTemperatureMonitor(item, { messageTemplateTooWarm, messageTemplateTooCold, messageTemplateNormalized, messageTemplateSilent, messageTemplateNoEffect });
+    await homey.app.store.save();
+    return item;
+  },
+  async getRangeMonitorsSummary({ homey, query }) {
+    return homey.app.getRangeMonitorsSummary(query.period);
+  },
+  async createRangeMonitor({ homey, body }) {
+    const { deviceId, capability, name, minValue, maxValue, delayMinutes, staleMinutes, linkedMonitorId } = body;
+    return homey.app.inAppContext(() => homey.app._createRangeMonitor({ deviceId, capability, name, minValue, maxValue, delayMinutes, staleMinutes, linkedMonitorId }));
+  },
+  async deleteRangeMonitor({ homey, params }) {
+    await homey.app.removeRangeMonitor(homey.app._rangeMonitor(params));
+    return { ok: true };
+  },
+  async resetRangeMonitor({ homey, params }) {
+    await homey.app.resetRangeMonitorStats(homey.app._rangeMonitor(params));
+    return { ok: true };
+  },
+  async updateRangeMonitor({ homey, params, body }) {
+    const item = homey.app._rangeMonitor(params);
+    const { minValue, maxValue, delayMinutes, staleMinutes, linkedMonitorId } = body;
+    const settings = { minValue, maxValue, delayMinutes, staleMinutes, linkedMonitorId };
+    homey.app.store.updateRangeMonitor({ ...item }, settings); // on a copy, same reason as updateMonitor
+    await homey.app.inAppContext(async () => {
+      if (body.name !== undefined || body.deviceId !== undefined) await homey.app.updateRangeMonitorIdentity(item, body);
+      await homey.app.updateRangeMonitorSettings(item, settings);
+    });
+    return item;
+  },
+  async updateRangeMonitorMessages({ homey, params, body }) {
+    const item = homey.app._rangeMonitor(params);
+    const { messageTemplateTooHigh, messageTemplateTooLow, messageTemplateNormalized, messageTemplateSilent, messageTemplateNoEffect } = body;
+    homey.app.store.updateRangeMonitor(item, { messageTemplateTooHigh, messageTemplateTooLow, messageTemplateNormalized, messageTemplateSilent, messageTemplateNoEffect });
     await homey.app.store.save();
     return item;
   },
@@ -234,7 +267,7 @@ module.exports = {
     return homey.app.getStateMonitorsSummary(query.period);
   },
   async createStateMonitor({ homey, body }) {
-    return homey.app.inAppContext(() => homey.app._createStateMonitor({ type: body.type, deviceId: body.deviceId, capability: body.capability, trueLabel: body.trueLabel, falseLabel: body.falseLabel, name: body.name, activeValues: body.activeValues }));
+    return homey.app.inAppContext(() => homey.app._createStateMonitor({ type: body.type, deviceId: body.deviceId, capability: body.capability, trueLabel: body.trueLabel, falseLabel: body.falseLabel, name: body.name, activeValues: body.activeValues, continuityMinutes: body.continuityMinutes }));
   },
   async deleteStateMonitor({ homey, params }) {
     const item = homey.app.store.data.stateMonitors[params.id];
@@ -251,12 +284,13 @@ module.exports = {
   async updateStateMonitor({ homey, params, body }) {
     const item = homey.app.store.data.stateMonitors[params.id];
     if (!item) throw new Error('State monitor not found.');
-    const labels = { trueLabel: body.trueLabel, falseLabel: body.falseLabel, activeValues: body.activeValues };
+    const labels = { trueLabel: body.trueLabel, falseLabel: body.falseLabel, activeValues: body.activeValues, continuityMinutes: body.continuityMinutes };
     homey.app.store.updateStateMonitor({ ...item }, labels); // on a copy, same reason as updateMonitor
     await homey.app.inAppContext(async () => {
       if (body.name !== undefined || body.deviceId !== undefined) await homey.app.updateStateMonitorIdentity(item, body);
       homey.app.store.updateStateMonitor(item, labels);
       await homey.app.store.save();
+      await homey.app._resolveStateContinuity(item); // a pause already going is judged by the new time
     });
     homey.app.log(`[${item.name}] state monitor settings updated`);
     return item;
@@ -309,7 +343,9 @@ module.exports = {
     if (selected) selected.forEach((device) => homey.app._assertGroupDevice(candidate, device));
     const listWord = conjunction === undefined ? undefined : conjunction.trim() || homey.app._defaultWording().groupConjunction;
     homey.app.store.updateGroup(group, { name, type, expectedState, conjunction: listWord, messageTemplateZero, messageTemplateOne, messageTemplateMany });
+    // Also on a type change alone: which capability a member is read through depends on the type.
     if (Array.isArray(deviceIds)) homey.app.store.setGroupDevices(group, selected);
+    else if (selected) homey.app.store.setGroupDevices(group, group.devices.map((member) => selected.find(({ id }) => id === member.id) || member));
     await homey.app.store.save();
     watchGroupInApp(homey, group.id);
     return group;

@@ -27,12 +27,12 @@
     },
     "contact": {
       "false": {
-        "zero": "Alle %group% er lukket.",
+        "zero": "Alt er lukket.",
         "one": "%items% er åpen.",
         "many": "%count% åpne: %items%."
       },
       "true": {
-        "zero": "Alle %group% er åpne.",
+        "zero": "Alt er åpent.",
         "one": "%items% er lukket.",
         "many": "%count% lukket: %items%."
       }
@@ -48,18 +48,6 @@
         "one": "%items% er lukket.",
         "many": "%count% ventiler lukket: %items%."
       }
-    },
-    "garage": {
-      "false": {
-        "zero": "Alle garasjeporter (%group%) er lukket.",
-        "one": "%items% er åpen.",
-        "many": "%count% garasjeporter åpne: %items%."
-      },
-      "true": {
-        "zero": "Alle garasjeporter (%group%) er åpne.",
-        "one": "%items% er lukket.",
-        "many": "%count% garasjeporter lukket: %items%."
-      }
     }
   },
   "voltageMessageDefaults": {
@@ -71,7 +59,15 @@
     "tooWarm": "%monitor% er for varm - %temperature% °C (grense %limit% °C).",
     "tooCold": "%monitor% er for kald - %temperature% °C (grense %limit% °C).",
     "normalized": "%monitor% er normal igjen etter %duration_human% (%min_temperature% til %max_temperature% °C).",
-    "silent": "%monitor% har ikke sendt noen måling på %duration_human% (siste: %temperature% °C). Sjekk batteriet i sensoren."
+    "silent": "%monitor% har ikke sendt noen måling på %duration_human% (siste: %temperature% °C). Sjekk batteriet i sensoren.",
+    "noEffect": "%source% har vært på i %duration_human%, men %monitor% har ikke endret seg som vanlig (nå %temperature% °C)."
+  },
+  "rangeMessageDefaults": {
+    "tooHigh": "%monitor% er for høy - %value% %unit% (grense %limit% %unit%).",
+    "tooLow": "%monitor% er for lav - %value% %unit% (grense %limit% %unit%).",
+    "normalized": "%monitor% er innenfor området igjen etter %duration_human% (%min_value% til %max_value% %unit%).",
+    "silent": "%monitor% har ikke sendt noen måling på %duration_human% (siste: %value% %unit%). Sjekk sensoren.",
+    "noEffect": "%source% har vært på i %duration_human%, men %monitor% har ikke endret seg som vanlig (nå %value% %unit%)."
   },
   "activityMessageDefaults": {
     "started": "%monitor% ble slått på (%power% W)",
@@ -136,7 +132,8 @@
     "voltage": "%monitor% (%period%): snitt %average% V, område %min%-%max% V, hendelser %incidents%.",
     "state": "%monitor% (%period%): økter %sessions%, %label% %duration%.",
     "temperature": "%monitor% (%period%): snitt %average% °C, fra %min% til %max% °C, utenfor grensene %outside%.",
-    "temperatureNone": "%monitor% (%period%): ingen måling."
+    "temperatureNone": "%monitor% (%period%): ingen måling.",
+    "range": "%monitor% (%period%): gjennomsnitt %average%, fra %min% til %max%, utenfor området %outside%."
   },
   "anyChoice": {
     "activity": "Hvilken som helst aktivitetsmonitor",
@@ -146,7 +143,8 @@
     "device": "Hvilken som helst overvåket enhet",
     "group": "Hvilken som helst gruppe",
     "description": "Gjelder alle",
-    "temperature": "Enhver temperaturmonitor"
+    "temperature": "Enhver temperaturmonitor",
+    "range": "Enhver områdemonitor"
   },
   "settingsLanguage": "no"
 }
