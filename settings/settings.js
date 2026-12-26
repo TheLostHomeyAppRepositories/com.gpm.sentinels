@@ -111,10 +111,12 @@ function onHomeyReady(Homey) {
     return Promise.all([
       api('GET', '/groups'), api('GET', '/monitors?period=' + page.monitorPeriod), api('GET', '/voltage-monitors?period=' + page.monitorPeriod),
       api('GET', '/state-monitors?period=' + page.monitorPeriod), api('GET', '/availability-watchdogs'), api('GET', '/temperature-monitors?period=' + page.monitorPeriod),
-      api('GET', '/range-monitors?period=' + page.monitorPeriod), api('GET', '/zone-monitors?period=' + page.monitorPeriod)
-    ]).then(function (r) { return { groups: r[0], monitors: r[1], voltage: r[2], state: r[3], watchdogs: r[4], temperature: r[5], range: r[6], zone: r[7] }; });
+      api('GET', '/range-monitors?period=' + page.monitorPeriod), api('GET', '/zone-monitors?period=' + page.monitorPeriod),
+      api('GET', '/flow-alerts').catch(function () { return null; }) // only a remark on each row: the lists must not fail with it
+    ]).then(function (r) { return { flowAlerts: r[8], groups: r[0], monitors: r[1], voltage: r[2], state: r[3], watchdogs: r[4], temperature: r[5], range: r[6], zone: r[7] }; });
   }
   function renderLiveLists(lists, devices) {
+    page.flowAlerts = lists.flowAlerts;
     page.renderGroups(lists.groups);
     page.renderMonitors(lists.monitors);
     page.renderVoltageMonitors(lists.voltage);

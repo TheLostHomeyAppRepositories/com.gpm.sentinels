@@ -90,7 +90,8 @@ that turns on and off, or an Activity or State monitor (the right choice for a p
 
 - **It learns.** The list says `Learning what Pump does: 3 of 5 runs`, then `Pump usually raises it by 33 % in 30 min`.
 - **It warns.** When a run lasts as long as it usually needs and does less than a quarter of the usual change, the card
-  **Temperature not changing as usual** or **Value not changing as usual** fires, once per run.
+  **Appliance not heating or cooling as usual** or **Appliance not changing the value as usual** fires, once per run. Its
+  list shows only the monitors that have something chosen here.
 - **It stays quiet** while learning, when the value was already where the appliance usually brings it (a room that is
   already cold), when it was switched off early, when the sensor has no recent reading (it waits for the next one
   first), when the appliance cannot be reached, and when there is no clear
@@ -111,13 +112,30 @@ the numbers and keeps the setup.
 
 ### One Flow for all of them
 
-Every trigger that asks for a monitor, group or device starts its list with an **Any …** choice: Any activity
-monitor, Any state monitor, Any voltage monitor, Any temperature monitor, Any range monitor, Any zone monitor, Any monitor, Any group, Any watched device. Pick it and one Flow
-covers all of them, including the ones you add later. The `monitor`, `group` or `device` token says which one it
+Every trigger that asks for a monitor, group or device starts its list with an **Any …** choice: Any voltage
+monitor in Sentinels, Any group in Sentinels, Any watched device in Sentinels and so on. Pick it and one Flow
+covers all of them, including the ones you add later. It means the monitors you made in Sentinels, not every device in
+Homey that has such a value, and the list says how many there are now. The `monitor`, `group` or `device` token says which one it
 was.
 
-> **WHEN** State session started · *Any state monitor* \
+**Several, but not all.** Type the names in the card's search box with a comma after each: `Phase A, Phase B, ` offers *Phase A,
+Phase B* and that pair with every other monitor. Pick the line you want. A monitor you add later is not included until you choose
+again.
+
+> **WHEN** State session started · *Any state monitor in Sentinels* \
 > **THEN** Send notification: `[[message]]` at `[[time]]`
+
+### Which monitors have a Flow?
+
+In Settings, every monitor, zone and group says which triggers your Flows use for it:
+
+- `Flow alerts: overvoltage, back to normal (through "Any")`: only cards set to **Any …** cover it.
+- `Flow alerts: out of range`: at least one card is set to this monitor.
+- `No Flow alerts`: no trigger of this app covers it. That is fine for a monitor that only keeps history.
+
+A trigger that cannot fire is left out: *out of range* without a limit, *no usual effect* without an appliance. Homey does not
+tell the app which Flow a card is in, and Flows that are switched off may be counted too. Flows that only use conditions
+or actions are not counted.
 
 ### Tokens worth knowing
 

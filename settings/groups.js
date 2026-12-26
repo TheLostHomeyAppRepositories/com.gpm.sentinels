@@ -1,7 +1,7 @@
 // The capabilities each group type accepts, as in GROUP_TYPES (lib/groups.js).
 var CAPABILITIES_BY_TYPE = { contact: ['alarm_contact', 'alarm_open', 'garagedoor_closed'], light: ['onoff'], switch: ['onoff'], valve: ['onoff'] };
 
-/* global t, openModal, closeModal, escapeHtml, actionLink, entityActions, bindTokenInserter */
+/* global t, openModal, closeModal, escapeHtml, actionLink, entityActions, flowAlertsText, bindTokenInserter */
 
 // The Groups tab: the list, the form and its device checklist.
 function setupGroups(page) {
@@ -155,6 +155,13 @@ function setupGroups(page) {
       info.appendChild(meta);
       info.appendChild(status);
       info.appendChild(flowStatus);
+      var alerts = flowAlertsText((page.flowAlerts || {})[group.id]);
+      if (alerts) {
+        var alertsEl = document.createElement('div');
+        alertsEl.className = 'meta';
+        alertsEl.textContent = alerts;
+        info.appendChild(alertsEl);
+      }
       var buttons = entityActions([]);
       var checkBtn = actionLink(t('Check now'), function () {
         checkBtn.disabled = true;

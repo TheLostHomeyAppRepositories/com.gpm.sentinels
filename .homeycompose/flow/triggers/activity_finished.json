@@ -11,15 +11,15 @@
     "sv": "Aktivitet avslutad"
   },
   "titleFormatted": {
-    "en": "Activity finished ([[monitor]])",
-    "da": "Aktivitet afsluttet ([[monitor]])",
-    "de": "Aktivität beendet ([[monitor]])",
-    "es": "Actividad terminada ([[monitor]])",
-    "fr": "Activité terminée ([[monitor]])",
-    "it": "Attività terminata ([[monitor]])",
-    "nl": "Activiteit beëindigd ([[monitor]])",
-    "no": "Aktivitet avsluttet ([[monitor]])",
-    "sv": "Aktivitet avslutad ([[monitor]])"
+    "en": "[[monitor]] finished",
+    "da": "[[monitor]] er færdig",
+    "de": "[[monitor]] fertig",
+    "es": "Fin de [[monitor]]",
+    "fr": "Fin de [[monitor]]",
+    "it": "Fine di [[monitor]]",
+    "nl": "[[monitor]] is klaar",
+    "no": "[[monitor]] er ferdig",
+    "sv": "[[monitor]] är klar"
   },
   "args": [
     {
@@ -38,15 +38,15 @@
         "sv": "Övervakare"
       },
       "hint": {
-        "en": "Which activity monitor to watch. Pick \"Any activity monitor\" to run for all of them; the tokens say which one it was.",
-        "da": "Hvilken aktivitetsmonitor der skal følges. Vælg \"Enhver aktivitetsmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-        "de": "Welcher Aktivitätsmonitor beobachtet wird. Wähle \"Jeder Aktivitätsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-        "es": "Qué monitor de actividad seguir. Elige \"Cualquier monitor de actividad\" para seguirlos todos; los tokens dicen cuál fue.",
-        "fr": "Quel moniteur d'activité suivre. Choisissez \"N'importe quel moniteur d'activité\" pour tous les suivre ; les jetons disent lequel c'était.",
-        "it": "Quale monitor di attività seguire. Scegli \"Qualsiasi monitor di attività\" per seguirli tutti; i token dicono quale era.",
-        "nl": "Welke activiteitsmonitor je wilt volgen. Kies \"Elke activiteitsmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-        "no": "Hvilken aktivitetsmonitor som skal følges. Velg \"Hvilken som helst aktivitetsmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-        "sv": "Vilken aktivitetsövervakare som ska följas. Välj \"Valfri aktivitetsövervakare\" för att köra för alla; tokens säger vilken det var."
+        "en": "Which activity monitor to watch. Pick \"Any activity monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Hvilken aktivitetsmonitor der skal følges. Vælg \"Enhver aktivitetsmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Welcher Aktivitätsmonitor beobachtet wird. Wähle \"Jeder Aktivitätsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "Qué monitor de actividad seguir. Elige \"Cualquier monitor de actividad en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "Quel moniteur d'activité suivre. Choisissez \"N'importe quel moniteur d'activité dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "Quale monitor di attività seguire. Scegli \"Qualsiasi monitor di attività in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Welke activiteitsmonitor je wilt volgen. Kies \"Elke activiteitsmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Hvilken aktivitetsmonitor som skal følges. Velg \"Enhver aktivitetsmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Vilken aktivitetsövervakare som ska följas. Välj \"Valfri aktivitetsövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     }
   ],

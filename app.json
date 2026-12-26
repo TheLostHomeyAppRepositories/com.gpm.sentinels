@@ -231,6 +231,10 @@
       "method": "PUT",
       "path": "/range-monitors/:id/messages"
     },
+    "getFlowAlerts": {
+      "method": "GET",
+      "path": "/flow-alerts"
+    },
     "getZoneMonitorsSummary": {
       "method": "GET",
       "path": "/zone-monitors"
@@ -370,15 +374,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Activity and state monitors (a door left open far longer than usual). Pick \"Any monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Aktivitets- og statusmonitorer (en dør, der står åben meget længere end normalt). Vælg \"Enhver monitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Aktivitäts- und Zustandsmonitore (eine Tür, die viel länger als sonst offen steht). Wähle \"Jeder Monitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Monitores de actividad y de estado (una puerta abierta mucho más de lo normal). Elige \"Cualquier monitor\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Moniteurs d'activité et d'état (une porte restée ouverte bien plus longtemps que d'habitude). Choisissez \"N'importe quel moniteur\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Monitor di attività e di stato (una porta lasciata aperta molto più a lungo del solito). Scegli \"Qualsiasi monitor\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Activiteits- en statusmonitors (een deur die veel langer dan normaal open staat). Kies \"Elke monitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Aktivitets- og statusmonitorer (en dør som står åpen mye lenger enn vanlig). Velg \"Hvilken som helst monitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Aktivitets- och statusövervakare (en dörr som står öppen mycket längre än vanligt). Välj \"Valfri övervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Activity and state monitors (a door left open far longer than usual). Pick \"Any monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Aktivitets- og statusmonitorer (en dør, der står åben meget længere end normalt). Vælg \"Enhver monitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Aktivitäts- und Zustandsmonitore (eine Tür, die viel länger als sonst offen steht). Wähle \"Jeder Monitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Monitores de actividad y de estado (una puerta abierta mucho más de lo normal). Elige \"Cualquier monitor en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Moniteurs d'activité et d'état (une porte restée ouverte bien plus longtemps que d'habitude). Choisissez \"N'importe quel moniteur dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Monitor di attività e di stato (una porta lasciata aperta molto più a lungo del solito). Scegli \"Qualsiasi monitor in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Activiteits- en statusmonitors (een deur die veel langer dan normaal open staat). Kies \"Elke monitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Aktivitets- og statusmonitorer (en dør som står åpen mye lenger enn vanlig). Velg \"Enhver monitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Aktivitets- och statusövervakare (en dörr som står öppen mycket längre än vanligt). Välj \"Valfri övervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           },
           {
@@ -584,15 +588,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Activity and state monitors (a window opened five times today). Pick \"Any monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Aktivitets- og statusmonitorer (et vindue, der er åbnet fem gange i dag). Vælg \"Enhver monitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Aktivitäts- und Zustandsmonitore (ein Fenster, das heute fünfmal geöffnet wurde). Wähle \"Jeder Monitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Monitores de actividad y de estado (una ventana abierta cinco veces hoy). Elige \"Cualquier monitor\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Moniteurs d'activité et d'état (une fenêtre ouverte cinq fois aujourd'hui). Choisissez \"N'importe quel moniteur\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Monitor di attività e di stato (una finestra aperta cinque volte oggi). Scegli \"Qualsiasi monitor\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Activiteits- en statusmonitors (een raam dat vandaag vijf keer is geopend). Kies \"Elke monitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Aktivitets- og statusmonitorer (et vindu som er åpnet fem ganger i dag). Velg \"Hvilken som helst monitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Aktivitets- och statusövervakare (ett fönster som öppnats fem gånger i dag). Välj \"Valfri övervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Activity and state monitors (a window opened five times today). Pick \"Any monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Aktivitets- og statusmonitorer (et vindue, der er åbnet fem gange i dag). Vælg \"Enhver monitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Aktivitäts- und Zustandsmonitore (ein Fenster, das heute fünfmal geöffnet wurde). Wähle \"Jeder Monitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Monitores de actividad y de estado (una ventana abierta cinco veces hoy). Elige \"Cualquier monitor en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Moniteurs d'activité et d'état (une fenêtre ouverte cinq fois aujourd'hui). Choisissez \"N'importe quel moniteur dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Monitor di attività e di stato (una finestra aperta cinque volte oggi). Scegli \"Qualsiasi monitor in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Activiteits- en statusmonitors (een raam dat vandaag vijf keer is geopend). Kies \"Elke monitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Aktivitets- og statusmonitorer (et vindu som er åpnet fem ganger i dag). Velg \"Enhver monitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Aktivitets- och statusövervakare (ett fönster som öppnats fem gånger i dag). Välj \"Valfri övervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           },
           {
@@ -719,15 +723,15 @@
           "sv": "Aktivitet avslutad"
         },
         "titleFormatted": {
-          "en": "Activity finished ([[monitor]])",
-          "da": "Aktivitet afsluttet ([[monitor]])",
-          "de": "Aktivität beendet ([[monitor]])",
-          "es": "Actividad terminada ([[monitor]])",
-          "fr": "Activité terminée ([[monitor]])",
-          "it": "Attività terminata ([[monitor]])",
-          "nl": "Activiteit beëindigd ([[monitor]])",
-          "no": "Aktivitet avsluttet ([[monitor]])",
-          "sv": "Aktivitet avslutad ([[monitor]])"
+          "en": "[[monitor]] finished",
+          "da": "[[monitor]] er færdig",
+          "de": "[[monitor]] fertig",
+          "es": "Fin de [[monitor]]",
+          "fr": "Fin de [[monitor]]",
+          "it": "Fine di [[monitor]]",
+          "nl": "[[monitor]] is klaar",
+          "no": "[[monitor]] er ferdig",
+          "sv": "[[monitor]] är klar"
         },
         "args": [
           {
@@ -746,15 +750,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which activity monitor to watch. Pick \"Any activity monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken aktivitetsmonitor der skal følges. Vælg \"Enhver aktivitetsmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Aktivitätsmonitor beobachtet wird. Wähle \"Jeder Aktivitätsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de actividad seguir. Elige \"Cualquier monitor de actividad\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur d'activité suivre. Choisissez \"N'importe quel moniteur d'activité\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di attività seguire. Scegli \"Qualsiasi monitor di attività\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Welke activiteitsmonitor je wilt volgen. Kies \"Elke activiteitsmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken aktivitetsmonitor som skal følges. Velg \"Hvilken som helst aktivitetsmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken aktivitetsövervakare som ska följas. Välj \"Valfri aktivitetsövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which activity monitor to watch. Pick \"Any activity monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken aktivitetsmonitor der skal følges. Vælg \"Enhver aktivitetsmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Aktivitätsmonitor beobachtet wird. Wähle \"Jeder Aktivitätsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de actividad seguir. Elige \"Cualquier monitor de actividad en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur d'activité suivre. Choisissez \"N'importe quel moniteur d'activité dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di attività seguire. Scegli \"Qualsiasi monitor di attività in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke activiteitsmonitor je wilt volgen. Kies \"Elke activiteitsmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken aktivitetsmonitor som skal følges. Velg \"Enhver aktivitetsmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken aktivitetsövervakare som ska följas. Välj \"Valfri aktivitetsövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -985,15 +989,15 @@
           "sv": "Aktivitet startad"
         },
         "titleFormatted": {
-          "en": "Activity started ([[monitor]])",
-          "da": "Aktivitet startet ([[monitor]])",
-          "de": "Aktivität gestartet ([[monitor]])",
-          "es": "Actividad iniciada ([[monitor]])",
-          "fr": "Activité démarrée ([[monitor]])",
-          "it": "Attività iniziata ([[monitor]])",
-          "nl": "Activiteit gestart ([[monitor]])",
-          "no": "Aktivitet startet ([[monitor]])",
-          "sv": "Aktivitet startad ([[monitor]])"
+          "en": "[[monitor]] started",
+          "da": "[[monitor]] startede",
+          "de": "[[monitor]] gestartet",
+          "es": "Inicio de [[monitor]]",
+          "fr": "Démarrage de [[monitor]]",
+          "it": "Avvio di [[monitor]]",
+          "nl": "[[monitor]] is gestart",
+          "no": "[[monitor]] startet",
+          "sv": "[[monitor]] startade"
         },
         "args": [
           {
@@ -1012,15 +1016,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which activity monitor to watch. Pick \"Any activity monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken aktivitetsmonitor der skal følges. Vælg \"Enhver aktivitetsmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Aktivitätsmonitor beobachtet wird. Wähle \"Jeder Aktivitätsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de actividad seguir. Elige \"Cualquier monitor de actividad\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur d'activité suivre. Choisissez \"N'importe quel moniteur d'activité\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di attività seguire. Scegli \"Qualsiasi monitor di attività\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Welke activiteitsmonitor je wilt volgen. Kies \"Elke activiteitsmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken aktivitetsmonitor som skal følges. Velg \"Hvilken som helst aktivitetsmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken aktivitetsövervakare som ska följas. Välj \"Valfri aktivitetsövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which activity monitor to watch. Pick \"Any activity monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken aktivitetsmonitor der skal følges. Vælg \"Enhver aktivitetsmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Aktivitätsmonitor beobachtet wird. Wähle \"Jeder Aktivitätsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de actividad seguir. Elige \"Cualquier monitor de actividad en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur d'activité suivre. Choisissez \"N'importe quel moniteur d'activité dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di attività seguire. Scegli \"Qualsiasi monitor di attività in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke activiteitsmonitor je wilt volgen. Kies \"Elke activiteitsmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken aktivitetsmonitor som skal følges. Velg \"Enhver aktivitetsmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken aktivitetsövervakare som ska följas. Välj \"Valfri aktivitetsövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -1169,15 +1173,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Activity and state monitors (a door left open far longer than usual). Pick \"Any monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Aktivitets- og statusmonitorer (en dør, der står åben meget længere end normalt). Vælg \"Enhver monitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Aktivitäts- und Zustandsmonitore (eine Tür, die viel länger als sonst offen steht). Wähle \"Jeder Monitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Monitores de actividad y de estado (una puerta abierta mucho más de lo normal). Elige \"Cualquier monitor\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Moniteurs d'activité et d'état (une porte restée ouverte bien plus longtemps que d'habitude). Choisissez \"N'importe quel moniteur\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Monitor di attività e di stato (una porta lasciata aperta molto più a lungo del solito). Scegli \"Qualsiasi monitor\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Activiteits- en statusmonitors (een deur die veel langer dan normaal open staat). Kies \"Elke monitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Aktivitets- og statusmonitorer (en dør som står åpen mye lenger enn vanlig). Velg \"Hvilken som helst monitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Aktivitets- och statusövervakare (en dörr som står öppen mycket längre än vanligt). Välj \"Valfri övervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Activity and state monitors (a door left open far longer than usual). Pick \"Any monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Aktivitets- og statusmonitorer (en dør, der står åben meget længere end normalt). Vælg \"Enhver monitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Aktivitäts- und Zustandsmonitore (eine Tür, die viel länger als sonst offen steht). Wähle \"Jeder Monitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Monitores de actividad y de estado (una puerta abierta mucho más de lo normal). Elige \"Cualquier monitor en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Moniteurs d'activité et d'état (une porte restée ouverte bien plus longtemps que d'habitude). Choisissez \"N'importe quel moniteur dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Monitor di attività e di stato (una porta lasciata aperta molto più a lungo del solito). Scegli \"Qualsiasi monitor in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Activiteits- en statusmonitors (een deur die veel langer dan normaal open staat). Kies \"Elke monitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Aktivitets- og statusmonitorer (en dør som står åpen mye lenger enn vanlig). Velg \"Enhver monitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Aktivitets- och statusövervakare (en dörr som står öppen mycket längre än vanligt). Välj \"Valfri övervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           },
           {
@@ -1399,15 +1403,15 @@
               "sv": "Enhet"
             },
             "hint": {
-              "en": "Which watched device to react to. Pick \"Any watched device\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät\", um für alle zu laufen; die Tokens sagen, welches es war.",
-              "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat\" om voor allemaal te werken; de tokens zeggen welk het was.",
-              "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Hvilken som helst overvåket enhet\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which watched device to react to. Pick \"Any watched device in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät in Sentinels\", um für alle zu laufen; die Tokens sagen, welches es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat in Sentinels\" om voor allemaal te werken; de tokens zeggen welk het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Enhver overvåket enhet i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -1556,15 +1560,15 @@
               "sv": "Enhet"
             },
             "hint": {
-              "en": "Which watched device to react to. Pick \"Any watched device\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät\", um für alle zu laufen; die Tokens sagen, welches es war.",
-              "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat\" om voor allemaal te werken; de tokens zeggen welk het was.",
-              "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Hvilken som helst overvåket enhet\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which watched device to react to. Pick \"Any watched device in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät in Sentinels\", um für alle zu laufen; die Tokens sagen, welches es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat in Sentinels\" om voor allemaal te werken; de tokens zeggen welk het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Enhver overvåket enhet i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -1713,15 +1717,15 @@
               "sv": "Enhet"
             },
             "hint": {
-              "en": "Which watched device to react to. Pick \"Any watched device\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät\", um für alle zu laufen; die Tokens sagen, welches es war.",
-              "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat\" om voor allemaal te werken; de tokens zeggen welk het was.",
-              "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Hvilken som helst overvåket enhet\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which watched device to react to. Pick \"Any watched device in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät in Sentinels\", um für alle zu laufen; die Tokens sagen, welches es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat in Sentinels\" om voor allemaal te werken; de tokens zeggen welk het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Enhver overvåket enhet i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -1870,15 +1874,15 @@
               "sv": "Enhet"
             },
             "hint": {
-              "en": "Which watched device to react to. Pick \"Any watched device\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät\", um für alle zu laufen; die Tokens sagen, welches es war.",
-              "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat\" om voor allemaal te werken; de tokens zeggen welk het was.",
-              "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Hvilken som helst overvåket enhet\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which watched device to react to. Pick \"Any watched device in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät in Sentinels\", um für alle zu laufen; die Tokens sagen, welches es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat in Sentinels\" om voor allemaal te werken; de tokens zeggen welk het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Enhver overvåket enhet i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -2200,15 +2204,15 @@
               "sv": "Grupp"
             },
             "hint": {
-              "en": "Pick \"Any group\" to run for all of them; the tokens say which one it was.",
-              "da": "Vælg \"Enhver gruppe\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Wähle \"Jede Gruppe\", um für alle zu laufen; die Tokens sagen, welche es war.",
-              "es": "Elige \"Cualquier grupo\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Choisissez \"N'importe quel groupe\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Scegli \"Qualsiasi gruppo\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Kies \"Elke groep\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Velg \"Hvilken som helst gruppe\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Välj \"Valfri grupp\" för att köra för alla; tokens säger vilken det var."
+              "en": "Pick \"Any group in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Vælg \"Enhver gruppe i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Wähle \"Jede Gruppe in Sentinels\", um für alle zu laufen; die Tokens sagen, welche es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Elige \"Cualquier grupo en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Choisissez \"N'importe quel groupe dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Scegli \"Qualsiasi gruppo in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Kies \"Elke groep in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Velg \"Enhver gruppe i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Välj \"Valfri grupp i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -2357,15 +2361,15 @@
               "sv": "Grupp"
             },
             "hint": {
-              "en": "Pick \"Any group\" to run for all of them; the tokens say which one it was.",
-              "da": "Vælg \"Enhver gruppe\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Wähle \"Jede Gruppe\", um für alle zu laufen; die Tokens sagen, welche es war.",
-              "es": "Elige \"Cualquier grupo\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Choisissez \"N'importe quel groupe\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Scegli \"Qualsiasi gruppo\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Kies \"Elke groep\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Velg \"Hvilken som helst gruppe\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Välj \"Valfri grupp\" för att köra för alla; tokens säger vilken det var."
+              "en": "Pick \"Any group in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Vælg \"Enhver gruppe i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Wähle \"Jede Gruppe in Sentinels\", um für alle zu laufen; die Tokens sagen, welche es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Elige \"Cualquier grupo en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Choisissez \"N'importe quel groupe dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Scegli \"Qualsiasi gruppo in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Kies \"Elke groep in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Velg \"Enhver gruppe i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Välj \"Valfri grupp i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -2495,26 +2499,26 @@
       },
       {
         "title": {
-          "en": "Value not changing as usual",
-          "da": "Værdien ændrer sig ikke som normalt",
-          "de": "Wert ändert sich nicht wie üblich",
-          "es": "El valor no cambia como de costumbre",
-          "fr": "La valeur ne change pas comme d'habitude",
-          "it": "Il valore non cambia come al solito",
-          "nl": "Waarde verandert niet zoals gewoonlijk",
-          "no": "Verdien endrer seg ikke som vanlig",
-          "sv": "Värdet ändras inte som vanligt"
+          "en": "Appliance not changing the value as usual",
+          "da": "Apparatet ændrer ikke værdien som normalt",
+          "de": "Gerät verändert den Wert nicht wie üblich",
+          "es": "El aparato no cambia el valor como de costumbre",
+          "fr": "L'appareil ne change pas la valeur comme d'habitude",
+          "it": "L'apparecchio non cambia il valore come al solito",
+          "nl": "Apparaat verandert de waarde niet zoals gewoonlijk",
+          "no": "Apparatet endrer ikke verdien som vanlig",
+          "sv": "Apparaten ändrar inte värdet som vanligt"
         },
         "titleFormatted": {
-          "en": "Value not changing as usual ([[monitor]])",
-          "da": "Værdien ændrer sig ikke som normalt ([[monitor]])",
-          "de": "Wert ändert sich nicht wie üblich ([[monitor]])",
-          "es": "El valor no cambia como de costumbre ([[monitor]])",
-          "fr": "La valeur ne change pas comme d'habitude ([[monitor]])",
-          "it": "Il valore non cambia come al solito ([[monitor]])",
-          "nl": "Waarde verandert niet zoals gewoonlijk ([[monitor]])",
-          "no": "Verdien endrer seg ikke som vanlig ([[monitor]])",
-          "sv": "Värdet ändras inte som vanligt ([[monitor]])"
+          "en": "[[monitor]] is not changing as usual",
+          "da": "[[monitor]] ændrer sig ikke som normalt",
+          "de": "[[monitor]] verändert sich nicht wie üblich",
+          "es": "[[monitor]] no cambia como de costumbre",
+          "fr": "[[monitor]] ne change pas comme d'habitude",
+          "it": "[[monitor]] non cambia come al solito",
+          "nl": "[[monitor]] verandert niet zoals gewoonlijk",
+          "no": "[[monitor]] endrer seg ikke som vanlig",
+          "sv": "[[monitor]] ändras inte som vanligt"
         },
         "hint": {
           "en": "Runs when what changes the value of a range monitor (an air conditioner, a pump) has been on for as long as it usually needs, without its usual effect. The app learns what is usual from at least 5 runs, and this card runs at most once per run.",
@@ -2544,15 +2548,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which range monitor to watch. Pick \"Any range monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
-              "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Beliebiger Bereichsmonitor\", damit es für alle läuft; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango\" para que se ejecute con todos; las etiquetas indican cuál fue.",
-              "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage\" pour tous ; les jetons indiquent lequel c'était.",
-              "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo\" per tutti; i token dicono quale è stato.",
-              "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor\" for å kjøre for alle; tokenene forteller hvilken det var.",
-              "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare\" för att köra för alla; taggarna säger vilken det var."
+              "en": "Lists the monitors with something chosen under \"What changes this value?\". Pick \"Any monitor with an appliance\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Viser monitorer, hvor der er valgt noget under \"Hvad ændrer denne værdi?\". Vælg \"Enhver monitor med et apparat\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Zeigt die Monitore, bei denen unter \"Was verändert diesen Wert?\" etwas gewählt ist. Wähle \"Jeder Monitor mit einem Gerät\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Muestra los monitores con algo elegido en \"¿Qué cambia este valor?\". Elige \"Cualquier monitor con un aparato\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Affiche les moniteurs pour lesquels quelque chose est choisi sous \"Qu'est-ce qui change cette valeur ?\". Choisissez \"N'importe quel moniteur avec un appareil\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Mostra i monitor con qualcosa scelto in \"Cosa cambia questo valore?\". Scegli \"Qualsiasi monitor con un apparecchio\" per seguirli tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Toont de monitoren waarbij iets gekozen is onder \"Wat verandert deze waarde?\". Kies \"Elke monitor met een apparaat\" om voor allemaal te starten; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Viser monitorene der noe er valgt under \"Hva endrer denne verdien?\". Velg \"Enhver monitor med et apparat\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Visar övervakarna där något är valt under \"Vad ändrar det här värdet?\". Välj \"Valfri övervakare med en apparat\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -2753,15 +2757,15 @@
           "sv": "Värde utanför intervallet"
         },
         "titleFormatted": {
-          "en": "Value out of range ([[monitor]])",
-          "da": "Værdi uden for området ([[monitor]])",
-          "de": "Wert außerhalb des Bereichs ([[monitor]])",
-          "es": "Valor fuera de rango ([[monitor]])",
-          "fr": "Valeur hors plage ([[monitor]])",
-          "it": "Valore fuori intervallo ([[monitor]])",
-          "nl": "Waarde buiten bereik ([[monitor]])",
-          "no": "Verdi utenfor området ([[monitor]])",
-          "sv": "Värde utanför intervallet ([[monitor]])"
+          "en": "[[monitor]] is out of its range",
+          "da": "[[monitor]] er uden for sit område",
+          "de": "[[monitor]] ist außerhalb des Bereichs",
+          "es": "[[monitor]] está fuera de su rango",
+          "fr": "[[monitor]] est hors de sa plage",
+          "it": "[[monitor]] è fuori dal suo intervallo",
+          "nl": "[[monitor]] is buiten zijn bereik",
+          "no": "[[monitor]] er utenfor sitt område",
+          "sv": "[[monitor]] är utanför sitt intervall"
         },
         "hint": {
           "en": "Runs when a range monitor (a tank level, the humidity) has been outside its limits for the time set in Settings.",
@@ -2791,15 +2795,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which range monitor to watch. Pick \"Any range monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
-              "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Beliebiger Bereichsmonitor\", damit es für alle läuft; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango\" para que se ejecute con todos; las etiquetas indican cuál fue.",
-              "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage\" pour tous ; les jetons indiquent lequel c'était.",
-              "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo\" per tutti; i token dicono quale è stato.",
-              "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor\" for å kjøre for alle; tokenene forteller hvilken det var.",
-              "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare\" för att köra för alla; taggarna säger vilken det var."
+              "en": "Which range monitor to watch. Pick \"Any range monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor i Sentinels\" for at køre for dem alle; tokens fortæller, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Jeder Bereichsmonitor in Sentinels\", damit es für alle läuft; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango en Sentinels\" para que se ejecute con todos; las etiquetas indican cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage dans Sentinels\" pour tous ; les jetons indiquent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo in Sentinels\" per tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor i Sentinels\" for å kjøre for alle; tokenene forteller hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare i Sentinels\" för att köra för alla; taggarna säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -2985,15 +2989,15 @@
           "sv": "Värde inom intervallet igen"
         },
         "titleFormatted": {
-          "en": "Value back in range ([[monitor]])",
-          "da": "Værdi tilbage i området ([[monitor]])",
-          "de": "Wert wieder im Bereich ([[monitor]])",
-          "es": "Valor de nuevo en rango ([[monitor]])",
-          "fr": "Valeur revenue dans la plage ([[monitor]])",
-          "it": "Valore tornato nell'intervallo ([[monitor]])",
-          "nl": "Waarde weer binnen bereik ([[monitor]])",
-          "no": "Verdi tilbake i området ([[monitor]])",
-          "sv": "Värde inom intervallet igen ([[monitor]])"
+          "en": "[[monitor]] is back in its range",
+          "da": "[[monitor]] er tilbage i sit område",
+          "de": "[[monitor]] ist wieder im Bereich",
+          "es": "[[monitor]] vuelve a su rango",
+          "fr": "[[monitor]] est de nouveau dans sa plage",
+          "it": "[[monitor]] torna nel suo intervallo",
+          "nl": "[[monitor]] is weer binnen zijn bereik",
+          "no": "[[monitor]] er tilbake i sitt område",
+          "sv": "[[monitor]] är tillbaka i sitt intervall"
         },
         "args": [
           {
@@ -3012,15 +3016,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which range monitor to watch. Pick \"Any range monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
-              "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Beliebiger Bereichsmonitor\", damit es für alle läuft; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango\" para que se ejecute con todos; las etiquetas indican cuál fue.",
-              "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage\" pour tous ; les jetons indiquent lequel c'était.",
-              "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo\" per tutti; i token dicono quale è stato.",
-              "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor\" for å kjøre for alle; tokenene forteller hvilken det var.",
-              "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare\" för att köra för alla; taggarna säger vilken det var."
+              "en": "Which range monitor to watch. Pick \"Any range monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor i Sentinels\" for at køre for dem alle; tokens fortæller, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Jeder Bereichsmonitor in Sentinels\", damit es für alle läuft; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango en Sentinels\" para que se ejecute con todos; las etiquetas indican cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage dans Sentinels\" pour tous ; les jetons indiquent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo in Sentinels\" per tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor i Sentinels\" for å kjøre for alle; tokenene forteller hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare i Sentinels\" för att köra för alla; taggarna säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -3232,15 +3236,15 @@
           "sv": "Intervallsensorn slutade rapportera"
         },
         "titleFormatted": {
-          "en": "Range sensor stopped reporting ([[monitor]])",
-          "da": "Områdesensor holdt op med at sende ([[monitor]])",
-          "de": "Bereichssensor meldet sich nicht mehr ([[monitor]])",
-          "es": "El sensor de rango dejó de enviar datos ([[monitor]])",
-          "fr": "Le capteur de plage n'envoie plus de données ([[monitor]])",
-          "it": "Il sensore di intervallo ha smesso di inviare dati ([[monitor]])",
-          "nl": "Bereiksensor meldt zich niet meer ([[monitor]])",
-          "no": "Områdesensor sluttet å rapportere ([[monitor]])",
-          "sv": "Intervallsensorn slutade rapportera ([[monitor]])"
+          "en": "[[monitor]] stopped reporting its value",
+          "da": "[[monitor]] melder ikke længere sin værdi",
+          "de": "[[monitor]] meldet keinen Wert mehr",
+          "es": "[[monitor]] ya no comunica su valor",
+          "fr": "[[monitor]] ne signale plus sa valeur",
+          "it": "[[monitor]] non comunica più il suo valore",
+          "nl": "[[monitor]] meldt geen waarde meer",
+          "no": "[[monitor]] melder ikke lenger verdien",
+          "sv": "[[monitor]] rapporterar inte längre sitt värde"
         },
         "hint": {
           "en": "Runs when the sensor of a range monitor has sent no reading for the time set in Settings.",
@@ -3270,15 +3274,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which range monitor to watch. Pick \"Any range monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
-              "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Beliebiger Bereichsmonitor\", damit es für alle läuft; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango\" para que se ejecute con todos; las etiquetas indican cuál fue.",
-              "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage\" pour tous ; les jetons indiquent lequel c'était.",
-              "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo\" per tutti; i token dicono quale è stato.",
-              "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor\" for å kjøre for alle; tokenene forteller hvilken det var.",
-              "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare\" för att köra för alla; taggarna säger vilken det var."
+              "en": "Which range monitor to watch. Pick \"Any range monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor i Sentinels\" for at køre for dem alle; tokens fortæller, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Jeder Bereichsmonitor in Sentinels\", damit es für alle läuft; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango en Sentinels\" para que se ejecute con todos; las etiquetas indican cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage dans Sentinels\" pour tous ; les jetons indiquent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo in Sentinels\" per tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor i Sentinels\" for å kjøre for alle; tokenene forteller hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare i Sentinels\" för att köra för alla; taggarna säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -3449,15 +3453,15 @@
           "sv": "Statussession avslutad"
         },
         "titleFormatted": {
-          "en": "State session finished ([[monitor]])",
-          "da": "Statussession afsluttet ([[monitor]])",
-          "de": "Zustandssitzung beendet ([[monitor]])",
-          "es": "Sesión de estado terminada ([[monitor]])",
-          "fr": "Session d'état terminée ([[monitor]])",
-          "it": "Sessione di stato terminata ([[monitor]])",
-          "nl": "Statussessie beëindigd ([[monitor]])",
-          "no": "Statusøkt avsluttet ([[monitor]])",
-          "sv": "Statussession avslutad ([[monitor]])"
+          "en": "[[monitor]] is no longer active",
+          "da": "[[monitor]] er ikke længere aktiv",
+          "de": "[[monitor]] ist nicht mehr aktiv",
+          "es": "[[monitor]] deja de estar en uso",
+          "fr": "[[monitor]] n'est plus en service",
+          "it": "[[monitor]] non è più in uso",
+          "nl": "[[monitor]] is niet meer actief",
+          "no": "[[monitor]] er ikke lenger aktiv",
+          "sv": "[[monitor]] är inte längre aktiv"
         },
         "args": [
           {
@@ -3476,15 +3480,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which state monitor to watch. Pick \"Any state monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken statusmonitor der skal følges. Vælg \"Enhver statusmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Zustandsmonitor beobachtet wird. Wähle \"Jeder Zustandsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de estado seguir. Elige \"Cualquier monitor de estado\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur d'état suivre. Choisissez \"N'importe quel moniteur d'état\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di stato seguire. Scegli \"Qualsiasi monitor di stato\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Welke statusmonitor je wilt volgen. Kies \"Elke statusmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken statusmonitor som skal følges. Velg \"Hvilken som helst statusmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken statusövervakare som ska följas. Välj \"Valfri statusövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which state monitor to watch. Pick \"Any state monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken statusmonitor der skal følges. Vælg \"Enhver statusmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Zustandsmonitor beobachtet wird. Wähle \"Jeder Zustandsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de estado seguir. Elige \"Cualquier monitor de estado en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur d'état suivre. Choisissez \"N'importe quel moniteur d'état dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di stato seguire. Scegli \"Qualsiasi monitor di stato in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke statusmonitor je wilt volgen. Kies \"Elke statusmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken statusmonitor som skal følges. Velg \"Enhver statusmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken statusövervakare som ska följas. Välj \"Valfri statusövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -3730,15 +3734,15 @@
           "sv": "Statussession startad"
         },
         "titleFormatted": {
-          "en": "State session started ([[monitor]])",
-          "da": "Statussession startet ([[monitor]])",
-          "de": "Zustandssitzung gestartet ([[monitor]])",
-          "es": "Sesión de estado iniciada ([[monitor]])",
-          "fr": "Session d'état démarrée ([[monitor]])",
-          "it": "Sessione di stato iniziata ([[monitor]])",
-          "nl": "Statussessie gestart ([[monitor]])",
-          "no": "Statusøkt startet ([[monitor]])",
-          "sv": "Statussession startad ([[monitor]])"
+          "en": "[[monitor]] became active",
+          "da": "[[monitor]] blev aktiv",
+          "de": "[[monitor]] wurde aktiv",
+          "es": "[[monitor]] pasa a estar en uso",
+          "fr": "[[monitor]] passe en service",
+          "it": "[[monitor]] entra in uso",
+          "nl": "[[monitor]] werd actief",
+          "no": "[[monitor]] ble aktiv",
+          "sv": "[[monitor]] blev aktiv"
         },
         "args": [
           {
@@ -3757,15 +3761,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which state monitor to watch. Pick \"Any state monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken statusmonitor der skal følges. Vælg \"Enhver statusmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Zustandsmonitor beobachtet wird. Wähle \"Jeder Zustandsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de estado seguir. Elige \"Cualquier monitor de estado\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur d'état suivre. Choisissez \"N'importe quel moniteur d'état\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di stato seguire. Scegli \"Qualsiasi monitor di stato\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Welke statusmonitor je wilt volgen. Kies \"Elke statusmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken statusmonitor som skal følges. Velg \"Hvilken som helst statusmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken statusövervakare som ska följas. Välj \"Valfri statusövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which state monitor to watch. Pick \"Any state monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken statusmonitor der skal følges. Vælg \"Enhver statusmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Zustandsmonitor beobachtet wird. Wähle \"Jeder Zustandsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de estado seguir. Elige \"Cualquier monitor de estado en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur d'état suivre. Choisissez \"N'importe quel moniteur d'état dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di stato seguire. Scegli \"Qualsiasi monitor di stato in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke statusmonitor je wilt volgen. Kies \"Elke statusmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken statusmonitor som skal følges. Velg \"Enhver statusmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken statusövervakare som ska följas. Välj \"Valfri statusövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -3880,26 +3884,26 @@
       },
       {
         "title": {
-          "en": "Temperature not changing as usual",
-          "da": "Temperaturen ændrer sig ikke som normalt",
-          "de": "Temperatur ändert sich nicht wie üblich",
-          "es": "La temperatura no cambia como de costumbre",
-          "fr": "La température ne change pas comme d'habitude",
-          "it": "La temperatura non cambia come al solito",
-          "nl": "Temperatuur verandert niet zoals gewoonlijk",
-          "no": "Temperaturen endrer seg ikke som vanlig",
-          "sv": "Temperaturen ändras inte som vanligt"
+          "en": "Appliance not heating or cooling as usual",
+          "da": "Apparatet varmer eller køler ikke som normalt",
+          "de": "Gerät heizt oder kühlt nicht wie üblich",
+          "es": "El aparato no calienta o enfría como de costumbre",
+          "fr": "L'appareil ne chauffe ou ne refroidit pas comme d'habitude",
+          "it": "L'apparecchio non riscalda o raffredda come al solito",
+          "nl": "Apparaat verwarmt of koelt niet zoals gewoonlijk",
+          "no": "Apparatet varmer eller kjøler ikke som vanlig",
+          "sv": "Apparaten värmer eller kyler inte som vanligt"
         },
         "titleFormatted": {
-          "en": "Temperature not changing as usual ([[monitor]])",
-          "da": "Temperaturen ændrer sig ikke som normalt ([[monitor]])",
-          "de": "Temperatur ändert sich nicht wie üblich ([[monitor]])",
-          "es": "La temperatura no cambia como de costumbre ([[monitor]])",
-          "fr": "La température ne change pas comme d'habitude ([[monitor]])",
-          "it": "La temperatura non cambia come al solito ([[monitor]])",
-          "nl": "Temperatuur verandert niet zoals gewoonlijk ([[monitor]])",
-          "no": "Temperaturen endrer seg ikke som vanlig ([[monitor]])",
-          "sv": "Temperaturen ändras inte som vanligt ([[monitor]])"
+          "en": "[[monitor]] is not heating or cooling as usual",
+          "da": "[[monitor]] varmes eller køles ikke som normalt",
+          "de": "[[monitor]] wird nicht wie üblich warm oder kühl",
+          "es": "[[monitor]] no se calienta o enfría como de costumbre",
+          "fr": "[[monitor]] ne se réchauffe ou ne se refroidit pas comme d'habitude",
+          "it": "[[monitor]] non si riscalda o raffredda come al solito",
+          "nl": "[[monitor]] wordt niet zoals gewoonlijk warmer of kouder",
+          "no": "[[monitor]] varmes eller kjøles ikke som vanlig",
+          "sv": "[[monitor]] värms eller kyls inte som vanligt"
         },
         "hint": {
           "en": "Runs when what changes the value of a temperature monitor (an air conditioner, a pump) has been on for as long as it usually needs, without its usual effect. The app learns what is usual from at least 5 runs, and this card runs at most once per run.",
@@ -3929,15 +3933,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
-              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
-              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Lists the monitors with something chosen under \"What changes this value?\". Pick \"Any monitor with an appliance\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Viser monitorer, hvor der er valgt noget under \"Hvad ændrer denne værdi?\". Vælg \"Enhver monitor med et apparat\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Zeigt die Monitore, bei denen unter \"Was verändert diesen Wert?\" etwas gewählt ist. Wähle \"Jeder Monitor mit einem Gerät\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Muestra los monitores con algo elegido en \"¿Qué cambia este valor?\". Elige \"Cualquier monitor con un aparato\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Affiche les moniteurs pour lesquels quelque chose est choisi sous \"Qu'est-ce qui change cette valeur ?\". Choisissez \"N'importe quel moniteur avec un appareil\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Mostra i monitor con qualcosa scelto in \"Cosa cambia questo valore?\". Scegli \"Qualsiasi monitor con un apparecchio\" per seguirli tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Toont de monitoren waarbij iets gekozen is onder \"Wat verandert deze waarde?\". Kies \"Elke monitor met een apparaat\" om voor allemaal te starten; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Viser monitorene der noe er valgt under \"Hva endrer denne verdien?\". Velg \"Enhver monitor med et apparat\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Visar övervakarna där något är valt under \"Vad ändrar det här värdet?\". Välj \"Valfri övervakare med en apparat\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -4123,15 +4127,15 @@
           "sv": "Temperatur utanför gränserna"
         },
         "titleFormatted": {
-          "en": "Temperature out of range ([[monitor]])",
-          "da": "Temperatur uden for grænserne ([[monitor]])",
-          "de": "Temperatur außerhalb des Bereichs ([[monitor]])",
-          "es": "Temperatura fuera de rango ([[monitor]])",
-          "fr": "Température hors limites ([[monitor]])",
-          "it": "Temperatura fuori intervallo ([[monitor]])",
-          "nl": "Temperatuur buiten bereik ([[monitor]])",
-          "no": "Temperatur utenfor grensene ([[monitor]])",
-          "sv": "Temperatur utanför gränserna ([[monitor]])"
+          "en": "[[monitor]] is out of its temperature range",
+          "da": "[[monitor]] er uden for sit temperaturområde",
+          "de": "[[monitor]] ist außerhalb des Temperaturbereichs",
+          "es": "[[monitor]] está fuera de su rango de temperatura",
+          "fr": "[[monitor]] est hors de sa plage de température",
+          "it": "[[monitor]] è fuori dal suo intervallo di temperatura",
+          "nl": "[[monitor]] is buiten zijn temperatuurbereik",
+          "no": "[[monitor]] er utenfor sitt temperaturområde",
+          "sv": "[[monitor]] är utanför sitt temperaturintervall"
         },
         "hint": {
           "en": "Runs when a temperature monitor has been outside its limits for the time set in Settings.",
@@ -4161,15 +4165,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
-              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
-              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura in Sentinels\" per seguirli tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor in Sentinels\" om voor allemaal te starten; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -4340,15 +4344,15 @@
           "sv": "Temperaturen är normal igen"
         },
         "titleFormatted": {
-          "en": "Temperature returned to normal ([[monitor]])",
-          "da": "Temperaturen er normal igen ([[monitor]])",
-          "de": "Temperatur wieder normal ([[monitor]])",
-          "es": "La temperatura volvió a la normalidad ([[monitor]])",
-          "fr": "Température revenue à la normale ([[monitor]])",
-          "it": "Temperatura tornata normale ([[monitor]])",
-          "nl": "Temperatuur weer normaal ([[monitor]])",
-          "no": "Temperaturen er normal igjen ([[monitor]])",
-          "sv": "Temperaturen är normal igen ([[monitor]])"
+          "en": "[[monitor]] is back to a normal temperature",
+          "da": "[[monitor]] har normal temperatur igen",
+          "de": "[[monitor]] hat wieder normale Temperatur",
+          "es": "[[monitor]] vuelve a una temperatura normal",
+          "fr": "[[monitor]] retrouve une température normale",
+          "it": "[[monitor]] torna a una temperatura normale",
+          "nl": "[[monitor]] heeft weer een normale temperatuur",
+          "no": "[[monitor]] har normal temperatur igjen",
+          "sv": "[[monitor]] har normal temperatur igen"
         },
         "args": [
           {
@@ -4367,15 +4371,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
-              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
-              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura in Sentinels\" per seguirli tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor in Sentinels\" om voor allemaal te starten; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -4561,15 +4565,15 @@
           "sv": "Temperatursensorn har slutat rapportera"
         },
         "titleFormatted": {
-          "en": "Temperature sensor stopped reporting ([[monitor]])",
-          "da": "Temperatursensoren er holdt op med at rapportere ([[monitor]])",
-          "de": "Temperatursensor meldet sich nicht mehr ([[monitor]])",
-          "es": "El sensor de temperatura dejó de informar ([[monitor]])",
-          "fr": "Le capteur de température n'envoie plus rien ([[monitor]])",
-          "it": "Il sensore di temperatura non invia più dati ([[monitor]])",
-          "nl": "Temperatuursensor meldt niets meer ([[monitor]])",
-          "no": "Temperatursensoren har sluttet å rapportere ([[monitor]])",
-          "sv": "Temperatursensorn har slutat rapportera ([[monitor]])"
+          "en": "[[monitor]] stopped reporting its temperature",
+          "da": "[[monitor]] melder ikke længere sin temperatur",
+          "de": "[[monitor]] meldet keine Temperatur mehr",
+          "es": "[[monitor]] ya no comunica su temperatura",
+          "fr": "[[monitor]] ne signale plus sa température",
+          "it": "[[monitor]] non comunica più la temperatura",
+          "nl": "[[monitor]] meldt geen temperatuur meer",
+          "no": "[[monitor]] melder ikke lenger temperaturen",
+          "sv": "[[monitor]] rapporterar inte längre sin temperatur"
         },
         "hint": {
           "en": "Runs when the sensor has sent no reading for the time set in Settings, for example because the cold of a freezer flattened its battery.",
@@ -4599,15 +4603,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
-              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
-              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which temperature monitor to watch. Pick \"Any temperature monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura in Sentinels\" per seguirli tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor in Sentinels\" om voor allemaal te starten; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -4763,15 +4767,15 @@
           "sv": "Tröskel kalibrerad"
         },
         "titleFormatted": {
-          "en": "Threshold calibrated ([[monitor]])",
-          "da": "Tærskel kalibreret ([[monitor]])",
-          "de": "Schwellenwert kalibriert ([[monitor]])",
-          "es": "Umbral calibrado ([[monitor]])",
-          "fr": "Seuil calibré ([[monitor]])",
-          "it": "Soglia calibrata ([[monitor]])",
-          "nl": "Drempel gekalibreerd ([[monitor]])",
-          "no": "Terskel kalibrert ([[monitor]])",
-          "sv": "Tröskel kalibrerad ([[monitor]])"
+          "en": "Threshold calibrated for [[monitor]]",
+          "da": "Grænseværdi kalibreret for [[monitor]]",
+          "de": "Schwellenwert kalibriert für [[monitor]]",
+          "es": "Umbral calibrado para [[monitor]]",
+          "fr": "Seuil calibré pour [[monitor]]",
+          "it": "Soglia calibrata per [[monitor]]",
+          "nl": "Drempel gekalibreerd voor [[monitor]]",
+          "no": "Terskel kalibrert for [[monitor]]",
+          "sv": "Tröskelvärde kalibrerat för [[monitor]]"
         },
         "hint": {
           "en": "Fires once, the first time a monitor created without a threshold finishes auto-calibrating from its own power history.",
@@ -4801,15 +4805,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which activity monitor to watch. Pick \"Any activity monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken aktivitetsmonitor der skal følges. Vælg \"Enhver aktivitetsmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Aktivitätsmonitor beobachtet wird. Wähle \"Jeder Aktivitätsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de actividad seguir. Elige \"Cualquier monitor de actividad\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur d'activité suivre. Choisissez \"N'importe quel moniteur d'activité\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di attività seguire. Scegli \"Qualsiasi monitor di attività\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Welke activiteitsmonitor je wilt volgen. Kies \"Elke activiteitsmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken aktivitetsmonitor som skal følges. Velg \"Hvilken som helst aktivitetsmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken aktivitetsövervakare som ska följas. Välj \"Valfri aktivitetsövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which activity monitor to watch. Pick \"Any activity monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken aktivitetsmonitor der skal følges. Vælg \"Enhver aktivitetsmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Aktivitätsmonitor beobachtet wird. Wähle \"Jeder Aktivitätsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de actividad seguir. Elige \"Cualquier monitor de actividad en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur d'activité suivre. Choisissez \"N'importe quel moniteur d'activité dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di attività seguire. Scegli \"Qualsiasi monitor di attività in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke activiteitsmonitor je wilt volgen. Kies \"Elke activiteitsmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken aktivitetsmonitor som skal følges. Velg \"Enhver aktivitetsmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken aktivitetsövervakare som ska följas. Välj \"Valfri aktivitetsövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -4950,15 +4954,15 @@
           "sv": "Överspänning upptäckt"
         },
         "titleFormatted": {
-          "en": "Overvoltage detected ([[monitor]])",
-          "da": "Overspænding fundet ([[monitor]])",
-          "de": "Überspannung erkannt ([[monitor]])",
-          "es": "Sobretensión detectada ([[monitor]])",
-          "fr": "Surtension détectée ([[monitor]])",
-          "it": "Sovratensione rilevata ([[monitor]])",
-          "nl": "Overspanning gedetecteerd ([[monitor]])",
-          "no": "Overspenning oppdaget ([[monitor]])",
-          "sv": "Överspänning upptäckt ([[monitor]])"
+          "en": "Overvoltage on [[monitor]]",
+          "da": "Overspænding på [[monitor]]",
+          "de": "Überspannung an [[monitor]]",
+          "es": "Sobretensión en [[monitor]]",
+          "fr": "Surtension sur [[monitor]]",
+          "it": "Sovratensione su [[monitor]]",
+          "nl": "Overspanning op [[monitor]]",
+          "no": "Overspenning på [[monitor]]",
+          "sv": "Överspänning på [[monitor]]"
         },
         "args": [
           {
@@ -4977,15 +4981,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which voltage monitor to watch. Pick \"Any voltage monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken spændingsmonitor der skal følges. Vælg \"Enhver spændingsmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Spannungsmonitor beobachtet wird. Wähle \"Jeder Spannungsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de tensión seguir. Elige \"Cualquier monitor de tensión\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur de tension suivre. Choisissez \"N'importe quel moniteur de tension\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di tensione seguire. Scegli \"Qualsiasi monitor di tensione\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Welke spanningsmonitor je wilt volgen. Kies \"Elke spanningsmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken spenningsmonitor som skal følges. Velg \"Hvilken som helst spenningsmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken spänningsövervakare som ska följas. Välj \"Valfri spänningsövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which voltage monitor to watch. Pick \"Any voltage monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken spændingsmonitor der skal følges. Vælg \"Enhver spændingsmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Spannungsmonitor beobachtet wird. Wähle \"Jeder Spannungsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de tensión seguir. Elige \"Cualquier monitor de tensión en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de tension suivre. Choisissez \"N'importe quel moniteur de tension dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di tensione seguire. Scegli \"Qualsiasi monitor di tensione in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke spanningsmonitor je wilt volgen. Kies \"Elke spanningsmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken spenningsmonitor som skal følges. Velg \"Enhver spenningsmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken spänningsövervakare som ska följas. Välj \"Valfri spänningsövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -5096,15 +5100,15 @@
           "sv": "Spänningen är normal igen"
         },
         "titleFormatted": {
-          "en": "Voltage returned to normal ([[monitor]])",
-          "da": "Spændingen er normal igen ([[monitor]])",
-          "de": "Spannung wieder normal ([[monitor]])",
-          "es": "La tensión volvió a la normalidad ([[monitor]])",
-          "fr": "Tension revenue à la normale ([[monitor]])",
-          "it": "Tensione tornata normale ([[monitor]])",
-          "nl": "Spanning weer normaal ([[monitor]])",
-          "no": "Spenningen er normal igjen ([[monitor]])",
-          "sv": "Spänningen är normal igen ([[monitor]])"
+          "en": "Voltage back to normal on [[monitor]]",
+          "da": "Spændingen er normal igen på [[monitor]]",
+          "de": "Spannung wieder normal an [[monitor]]",
+          "es": "Tensión de nuevo normal en [[monitor]]",
+          "fr": "Tension revenue à la normale sur [[monitor]]",
+          "it": "Tensione di nuovo normale su [[monitor]]",
+          "nl": "Spanning weer normaal op [[monitor]]",
+          "no": "Spenningen er normal igjen på [[monitor]]",
+          "sv": "Spänningen är normal igen på [[monitor]]"
         },
         "args": [
           {
@@ -5123,15 +5127,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which voltage monitor to watch. Pick \"Any voltage monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken spændingsmonitor der skal følges. Vælg \"Enhver spændingsmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Spannungsmonitor beobachtet wird. Wähle \"Jeder Spannungsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de tensión seguir. Elige \"Cualquier monitor de tensión\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur de tension suivre. Choisissez \"N'importe quel moniteur de tension\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di tensione seguire. Scegli \"Qualsiasi monitor di tensione\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Welke spanningsmonitor je wilt volgen. Kies \"Elke spanningsmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken spenningsmonitor som skal følges. Velg \"Hvilken som helst spenningsmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken spänningsövervakare som ska följas. Välj \"Valfri spänningsövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which voltage monitor to watch. Pick \"Any voltage monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken spændingsmonitor der skal følges. Vælg \"Enhver spændingsmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Spannungsmonitor beobachtet wird. Wähle \"Jeder Spannungsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de tensión seguir. Elige \"Cualquier monitor de tensión en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de tension suivre. Choisissez \"N'importe quel moniteur de tension dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di tensione seguire. Scegli \"Qualsiasi monitor di tensione in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke spanningsmonitor je wilt volgen. Kies \"Elke spanningsmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken spenningsmonitor som skal følges. Velg \"Enhver spenningsmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken spänningsövervakare som ska följas. Välj \"Valfri spänningsövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -5332,15 +5336,15 @@
           "sv": "Underspänning upptäckt"
         },
         "titleFormatted": {
-          "en": "Undervoltage detected ([[monitor]])",
-          "da": "Underspænding fundet ([[monitor]])",
-          "de": "Unterspannung erkannt ([[monitor]])",
-          "es": "Subtensión detectada ([[monitor]])",
-          "fr": "Sous-tension détectée ([[monitor]])",
-          "it": "Sottotensione rilevata ([[monitor]])",
-          "nl": "Onderspanning gedetecteerd ([[monitor]])",
-          "no": "Underspenning oppdaget ([[monitor]])",
-          "sv": "Underspänning upptäckt ([[monitor]])"
+          "en": "Undervoltage on [[monitor]]",
+          "da": "Underspænding på [[monitor]]",
+          "de": "Unterspannung an [[monitor]]",
+          "es": "Subtensión en [[monitor]]",
+          "fr": "Sous-tension sur [[monitor]]",
+          "it": "Sottotensione su [[monitor]]",
+          "nl": "Onderspanning op [[monitor]]",
+          "no": "Underspenning på [[monitor]]",
+          "sv": "Underspänning på [[monitor]]"
         },
         "args": [
           {
@@ -5359,15 +5363,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which voltage monitor to watch. Pick \"Any voltage monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken spændingsmonitor der skal følges. Vælg \"Enhver spændingsmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-              "de": "Welcher Spannungsmonitor beobachtet wird. Wähle \"Jeder Spannungsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de tensión seguir. Elige \"Cualquier monitor de tensión\" para seguirlos todos; los tokens dicen cuál fue.",
-              "fr": "Quel moniteur de tension suivre. Choisissez \"N'importe quel moniteur de tension\" pour tous les suivre ; les jetons disent lequel c'était.",
-              "it": "Quale monitor di tensione seguire. Scegli \"Qualsiasi monitor di tensione\" per seguirli tutti; i token dicono quale era.",
-              "nl": "Welke spanningsmonitor je wilt volgen. Kies \"Elke spanningsmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-              "no": "Hvilken spenningsmonitor som skal følges. Velg \"Hvilken som helst spenningsmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-              "sv": "Vilken spänningsövervakare som ska följas. Välj \"Valfri spänningsövervakare\" för att köra för alla; tokens säger vilken det var."
+              "en": "Which voltage monitor to watch. Pick \"Any voltage monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken spændingsmonitor der skal følges. Vælg \"Enhver spændingsmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Spannungsmonitor beobachtet wird. Wähle \"Jeder Spannungsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de tensión seguir. Elige \"Cualquier monitor de tensión en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de tension suivre. Choisissez \"N'importe quel moniteur de tension dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di tensione seguire. Scegli \"Qualsiasi monitor di tensione in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke spanningsmonitor je wilt volgen. Kies \"Elke spanningsmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken spenningsmonitor som skal følges. Velg \"Enhver spenningsmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken spänningsövervakare som ska följas. Välj \"Valfri spänningsövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],
@@ -5478,15 +5482,15 @@
           "sv": "Zonen använde mer energi än sin gräns"
         },
         "titleFormatted": {
-          "en": "Zone used more energy than its limit ([[monitor]])",
-          "da": "Zonen brugte mere energi end sin grænse ([[monitor]])",
-          "de": "Zone hat mehr Energie verbraucht als ihr Limit ([[monitor]])",
-          "es": "La zona ha consumido más energía que su límite ([[monitor]])",
-          "fr": "La zone a consommé plus d'énergie que sa limite ([[monitor]])",
-          "it": "La zona ha consumato più energia del suo limite ([[monitor]])",
-          "nl": "Zone verbruikte meer energie dan de limiet ([[monitor]])",
-          "no": "Sonen brukte mer energi enn grensen ([[monitor]])",
-          "sv": "Zonen använde mer energi än sin gräns ([[monitor]])"
+          "en": "[[monitor]] used more energy than its daily limit",
+          "da": "[[monitor]] brugte mere energi end sin daggrænse",
+          "de": "[[monitor]] hat mehr Energie als die Tagesgrenze verbraucht",
+          "es": "[[monitor]] ha usado más energía que su límite diario",
+          "fr": "[[monitor]] a consommé plus que sa limite journalière",
+          "it": "[[monitor]] ha usato più energia del suo limite giornaliero",
+          "nl": "[[monitor]] heeft meer energie gebruikt dan de daglimiet",
+          "no": "[[monitor]] brukte mer energi enn daggrensen",
+          "sv": "[[monitor]] har använt mer energi än sin dagsgräns"
         },
         "hint": {
           "en": "Runs once a day, when what the chosen devices of a zone monitor used today passes the limit set in Settings.",
@@ -5516,15 +5520,15 @@
               "sv": "Övervakare"
             },
             "hint": {
-              "en": "Which zone monitor to watch. Pick \"Any zone monitor\" to run for all of them; the tokens say which one it was.",
-              "da": "Hvilken zonemonitor der skal følges. Vælg \"Enhver zonemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
-              "de": "Welcher Zonenmonitor beobachtet wird. Mit \"Beliebiger Zonenmonitor\" gilt die Karte für alle; die Tokens sagen, welcher es war.",
-              "es": "Qué monitor de zona vigilar. Elige \"Cualquier monitor de zona\" para todos; los tokens indican cuál fue.",
-              "fr": "Quel moniteur de zone surveiller. Choisissez \"N'importe quel moniteur de zone\" pour tous ; les jetons indiquent lequel.",
-              "it": "Quale monitor di zona seguire. Scegli \"Qualsiasi monitor di zona\" per tutti; i token dicono quale era.",
-              "nl": "Welke zonemonitor te volgen. Kies \"Elke zonemonitor\" voor allemaal; de tokens vertellen welke het was.",
-              "no": "Hvilken sonemonitor som skal følges. Velg \"Enhver sonemonitor\" for alle; tokenene forteller hvilken det var.",
-              "sv": "Vilken zonövervakare som ska följas. Välj \"Valfri zonövervakare\" för alla; token anger vilken det var."
+              "en": "Which zone monitor to watch. Pick \"Any zone monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+              "da": "Hvilken zonemonitor der skal følges. Vælg \"Enhver zonemonitor i Sentinels\" for at køre for dem alle; tokens fortæller, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+              "de": "Welcher Zonenmonitor beobachtet wird. Mit \"Jeder Zonenmonitor in Sentinels\" gilt die Karte für alle; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+              "es": "Qué monitor de zona vigilar. Elige \"Cualquier monitor de zona en Sentinels\" para todos; los tokens indican cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+              "fr": "Quel moniteur de zone surveiller. Choisissez \"N'importe quel moniteur de zone dans Sentinels\" pour tous ; les jetons indiquent lequel. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+              "it": "Quale monitor di zona seguire. Scegli \"Qualsiasi monitor di zona in Sentinels\" per tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+              "nl": "Welke zonemonitor te volgen. Kies \"Elke zonemonitor in Sentinels\" voor allemaal; de tokens vertellen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+              "no": "Hvilken sonemonitor som skal følges. Velg \"Enhver sonemonitor i Sentinels\" for alle; tokenene forteller hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+              "sv": "Vilken zonövervakare som ska följas. Välj \"Valfri zonövervakare i Sentinels\" för alla; token anger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
             }
           }
         ],

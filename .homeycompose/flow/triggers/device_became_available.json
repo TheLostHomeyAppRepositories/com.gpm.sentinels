@@ -49,15 +49,15 @@
         "sv": "Enhet"
       },
       "hint": {
-        "en": "Which watched device to react to. Pick \"Any watched device\" to run for all of them; the tokens say which one it was.",
-        "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed\" for at køre for alle; tokens siger, hvilken det var.",
-        "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät\", um für alle zu laufen; die Tokens sagen, welches es war.",
-        "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado\" para seguirlos todos; los tokens dicen cuál fue.",
-        "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé\" pour tous les suivre ; les jetons disent lequel c'était.",
-        "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato\" per seguirli tutti; i token dicono quale era.",
-        "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat\" om voor allemaal te werken; de tokens zeggen welk het was.",
-        "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Hvilken som helst overvåket enhet\" for å kjøre for alle; tokenene sier hvilken det var.",
-        "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet\" för att köra för alla; tokens säger vilken det var."
+        "en": "Which watched device to react to. Pick \"Any watched device in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Hvilken overvåget enhed der skal reageres på. Vælg \"Enhver overvåget enhed i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Auf welches überwachte Gerät reagiert wird. Wähle \"Jedes überwachte Gerät in Sentinels\", um für alle zu laufen; die Tokens sagen, welches es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "A qué dispositivo vigilado reaccionar. Elige \"Cualquier dispositivo vigilado en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "À quel appareil surveillé réagir. Choisissez \"N'importe quel appareil surveillé dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "A quale dispositivo sorvegliato reagire. Scegli \"Qualsiasi dispositivo sorvegliato in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Op welk bewaakt apparaat je wilt reageren. Kies \"Elk bewaakt apparaat in Sentinels\" om voor allemaal te werken; de tokens zeggen welk het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Hvilken overvåket enhet det skal reageres på. Velg \"Enhver overvåket enhet i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Vilken bevakad enhet som ska reageras på. Välj \"Valfri bevakad enhet i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     }
   ],

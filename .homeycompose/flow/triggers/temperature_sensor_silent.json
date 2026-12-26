@@ -11,15 +11,15 @@
     "sv": "Temperatursensorn har slutat rapportera"
   },
   "titleFormatted": {
-    "en": "Temperature sensor stopped reporting ([[monitor]])",
-    "da": "Temperatursensoren er holdt op med at rapportere ([[monitor]])",
-    "de": "Temperatursensor meldet sich nicht mehr ([[monitor]])",
-    "es": "El sensor de temperatura dejó de informar ([[monitor]])",
-    "fr": "Le capteur de température n'envoie plus rien ([[monitor]])",
-    "it": "Il sensore di temperatura non invia più dati ([[monitor]])",
-    "nl": "Temperatuursensor meldt niets meer ([[monitor]])",
-    "no": "Temperatursensoren har sluttet å rapportere ([[monitor]])",
-    "sv": "Temperatursensorn har slutat rapportera ([[monitor]])"
+    "en": "[[monitor]] stopped reporting its temperature",
+    "da": "[[monitor]] melder ikke længere sin temperatur",
+    "de": "[[monitor]] meldet keine Temperatur mehr",
+    "es": "[[monitor]] ya no comunica su temperatura",
+    "fr": "[[monitor]] ne signale plus sa température",
+    "it": "[[monitor]] non comunica più la temperatura",
+    "nl": "[[monitor]] meldt geen temperatuur meer",
+    "no": "[[monitor]] melder ikke lenger temperaturen",
+    "sv": "[[monitor]] rapporterar inte längre sin temperatur"
   },
   "hint": {
     "en": "Runs when the sensor has sent no reading for the time set in Settings, for example because the cold of a freezer flattened its battery.",
@@ -49,15 +49,15 @@
         "sv": "Övervakare"
       },
       "hint": {
-        "en": "Which temperature monitor to watch. Pick \"Any temperature monitor\" to run for all of them; the tokens say which one it was.",
-        "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-        "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-        "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura\" para seguirlos todos; los tokens dicen cuál fue.",
-        "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température\" pour tous les suivre ; les jetons disent lequel c'était.",
-        "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura\" per seguirli tutti; i token dicono quale è stato.",
-        "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor\" om voor allemaal te starten; de tokens zeggen welke het was.",
-        "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-        "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare\" för att köra för alla; tokens säger vilken det var."
+        "en": "Which temperature monitor to watch. Pick \"Any temperature monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Hvilken temperaturmonitor der skal følges. Vælg \"Enhver temperaturmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Welcher Temperaturmonitor beobachtet wird. Wähle \"Jeder Temperaturmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "Qué monitor de temperatura seguir. Elige \"Cualquier monitor de temperatura en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "Quel moniteur de température suivre. Choisissez \"N'importe quel moniteur de température dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "Quale monitor di temperatura seguire. Scegli \"Qualsiasi monitor di temperatura in Sentinels\" per seguirli tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Welke temperatuurmonitor je volgt. Kies \"Elke temperatuurmonitor in Sentinels\" om voor allemaal te starten; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Hvilken temperaturmonitor som skal følges. Velg \"Enhver temperaturmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Vilken temperaturövervakare som ska följas. Välj \"Valfri temperaturövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     }
   ],

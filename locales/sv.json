@@ -139,16 +139,18 @@
     "energyAbove": "%monitor% har använt %energy% kWh i dag, över %limit% kWh. Mest: %largest_device% (%largest_energy% kWh)."
   },
   "anyChoice": {
-    "zone": "Valfri zonövervakare",
-    "activity": "Valfri aktivitetsövervakare",
-    "state": "Valfri statusövervakare",
-    "voltage": "Valfri spänningsövervakare",
-    "monitor": "Valfri övervakare",
-    "device": "Valfri bevakad enhet",
-    "group": "Valfri grupp",
-    "description": "Gäller alla",
-    "temperature": "Valfri temperaturövervakare",
-    "range": "Valfri intervallövervakare"
+    "several": "__count__ valda",
+    "zone": "Valfri zonövervakare i Sentinels",
+    "activity": "Valfri aktivitetsövervakare i Sentinels",
+    "state": "Valfri statusövervakare i Sentinels",
+    "voltage": "Valfri spänningsövervakare i Sentinels",
+    "monitor": "Valfri övervakare i Sentinels",
+    "device": "Valfri bevakad enhet i Sentinels",
+    "group": "Valfri grupp i Sentinels",
+    "description": "__count__ nu, och de du lägger till senare",
+    "temperature": "Valfri temperaturövervakare i Sentinels",
+    "range": "Valfri intervallövervakare i Sentinels",
+    "linked": "Valfri övervakare med en apparat"
   },
   "settingsLanguage": "sv"
 }

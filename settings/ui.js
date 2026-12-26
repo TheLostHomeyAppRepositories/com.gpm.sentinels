@@ -100,6 +100,22 @@ function entityRow(nameHtml, metaBits, sparklineHtml) {
   return row;
 }
 
+// The Flow triggers of a monitor, zone or group (GET /flow-alerts), by the card names of lib/app/flow-alerts.js.
+var FLOW_ALERT_LABELS = {
+  started: 'started', finished: 'finished', cyclesReached: 'number of cycles', unusuallyLong: 'unusually long', stillRunning: 'still running', calibrated: 'calibrated',
+  undervoltage: 'undervoltage', overvoltage: 'overvoltage', normalized: 'back to normal', outOfRange: 'out of range', silent: 'no reading', noEffect: 'no usual effect',
+  energyAbove: 'daily limit passed', mismatchDetected: 'mismatch', matchedAgain: 'all as expected again'
+};
+
+// "Flow alerts: overvoltage, back to normal (through "Any")" as plain text. Empty while it is not known: a list that could
+// not be read, or a monitor added since, must not say that no Flow covers it.
+function flowAlertsText(alerts) {
+  if (!alerts) return '';
+  if (!alerts.length) return t('No Flow alerts');
+  var names = alerts.map(function (alert) { return t(FLOW_ALERT_LABELS[alert.card]); }).join(', ');
+  return t('Flow alerts: {list}', { list: names }) + (alerts.every(function (alert) { return alert.any; }) ? ' (' + t('through "Any"') + ')' : '');
+}
+
 function actionLink(label, onClick, danger) {
   var btn = document.createElement('button');
   btn.type = 'button';

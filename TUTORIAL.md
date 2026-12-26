@@ -177,14 +177,14 @@ ends, with the whole episode's range. In "returned to normal", `min_voltage` / `
 describe the **episode** (the bad readings), not the readings around it. Returning to normal waits for the
 reading to stay in range for the monitor's stabilization window before closing the episode.
 
-**One Flow for the three phases.** Choose **Any voltage monitor** in the card instead of a phase. An Advanced Flow with three
+**One Flow for the three phases.** Type `Phase A, Phase B, Phase C` in the card and pick that line, or choose **Any voltage monitor in Sentinels** in the card instead of a phase. An Advanced Flow with three
 triggers then covers every phase, and any voltage monitor you add later:
 
 | When | Then: *Create a Timeline notification* |
 |---|---|
-| **Overvoltage detected** · Any voltage monitor | `⚡ [Message] ([Time])` |
-| **Undervoltage detected** · Any voltage monitor | `🔻 [Message] ([Time])` |
-| **Voltage returned to normal** · Any voltage monitor | `✅ [Message]` |
+| **Overvoltage detected** · Any voltage monitor in Sentinels | `⚡ [Message] ([Time])` |
+| **Undervoltage detected** · Any voltage monitor in Sentinels | `🔻 [Message] ([Time])` |
+| **Voltage returned to normal** · Any voltage monitor in Sentinels | `✅ [Message]` |
 
 The message starts with the monitor's name, so you still see which phase it was. The Flow runs once per monitor: two phases out of
 range give two notifications. *Any* only means every monitor of that kind; for two phases out of three, use one trigger per phase,
@@ -255,7 +255,7 @@ plus the 10 minutes of the open door, which count as time outside but not as an 
 
 From then on the monitor shows *No reading*: the old value starts no alert, and the silent hours are in no statistic.
 
-**One Flow for all of them, on your phone.** An Advanced Flow with **Any temperature monitor** in the three triggers:
+**One Flow for all of them, on your phone.** An Advanced Flow with **Any temperature monitor in Sentinels** in the three triggers:
 
 | When | Then: *Send a push notification* |
 |---|---|
@@ -275,9 +275,9 @@ for 30 minutes and the level only goes from 46 to 46.5 %:
 
 | Card | Tokens |
 |---|---|
-| **Value not changing as usual** | `source` = `Pump`, `value` = `46.5`, `change` = `0.5`, `usual_change` = `33`, `duration` = `1800`, `message` = `Pump has been on for 30 min, but Water tank did not change as usual (now 46.5 %).` |
+| **Appliance not changing the value as usual** | `source` = `Pump`, `value` = `46.5`, `change` = `0.5`, `usual_change` = `33`, `duration` = `1800`, `message` = `Pump has been on for 30 min, but Water tank did not change as usual (now 46.5 %).` |
 
-A room works the same way with a Temperature monitor: choose the air conditioner itself, and **Temperature not changing as usual** tells you
+A room works the same way with a Temperature monitor: choose the air conditioner itself, and **Appliance not heating or cooling as usual** tells you
 that it is on and the room stays warm.
 
 **What the kitchen uses.** Settings → Monitors → Zone → **Add zone monitor**, zone `Kitchen`. Tick the plugs and the thermometer, and set a limit

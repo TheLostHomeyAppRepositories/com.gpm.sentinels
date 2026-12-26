@@ -338,6 +338,7 @@ Object.assign(StatisticTrackerApp.prototype, require('./lib/app/activity'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/availability-scan'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/availability-watchdogs'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/diagnostics'));
+Object.assign(StatisticTrackerApp.prototype, require('./lib/app/flow-alerts'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/flow-cards'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/groups'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/housekeeping'));

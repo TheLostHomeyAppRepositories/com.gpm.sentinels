@@ -11,15 +11,15 @@
     "sv": "Zonen använde mer energi än sin gräns"
   },
   "titleFormatted": {
-    "en": "Zone used more energy than its limit ([[monitor]])",
-    "da": "Zonen brugte mere energi end sin grænse ([[monitor]])",
-    "de": "Zone hat mehr Energie verbraucht als ihr Limit ([[monitor]])",
-    "es": "La zona ha consumido más energía que su límite ([[monitor]])",
-    "fr": "La zone a consommé plus d'énergie que sa limite ([[monitor]])",
-    "it": "La zona ha consumato più energia del suo limite ([[monitor]])",
-    "nl": "Zone verbruikte meer energie dan de limiet ([[monitor]])",
-    "no": "Sonen brukte mer energi enn grensen ([[monitor]])",
-    "sv": "Zonen använde mer energi än sin gräns ([[monitor]])"
+    "en": "[[monitor]] used more energy than its daily limit",
+    "da": "[[monitor]] brugte mere energi end sin daggrænse",
+    "de": "[[monitor]] hat mehr Energie als die Tagesgrenze verbraucht",
+    "es": "[[monitor]] ha usado más energía que su límite diario",
+    "fr": "[[monitor]] a consommé plus que sa limite journalière",
+    "it": "[[monitor]] ha usato più energia del suo limite giornaliero",
+    "nl": "[[monitor]] heeft meer energie gebruikt dan de daglimiet",
+    "no": "[[monitor]] brukte mer energi enn daggrensen",
+    "sv": "[[monitor]] har använt mer energi än sin dagsgräns"
   },
   "hint": {
     "en": "Runs once a day, when what the chosen devices of a zone monitor used today passes the limit set in Settings.",
@@ -49,15 +49,15 @@
         "sv": "Övervakare"
       },
       "hint": {
-        "en": "Which zone monitor to watch. Pick \"Any zone monitor\" to run for all of them; the tokens say which one it was.",
-        "da": "Hvilken zonemonitor der skal følges. Vælg \"Enhver zonemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
-        "de": "Welcher Zonenmonitor beobachtet wird. Mit \"Beliebiger Zonenmonitor\" gilt die Karte für alle; die Tokens sagen, welcher es war.",
-        "es": "Qué monitor de zona vigilar. Elige \"Cualquier monitor de zona\" para todos; los tokens indican cuál fue.",
-        "fr": "Quel moniteur de zone surveiller. Choisissez \"N'importe quel moniteur de zone\" pour tous ; les jetons indiquent lequel.",
-        "it": "Quale monitor di zona seguire. Scegli \"Qualsiasi monitor di zona\" per tutti; i token dicono quale era.",
-        "nl": "Welke zonemonitor te volgen. Kies \"Elke zonemonitor\" voor allemaal; de tokens vertellen welke het was.",
-        "no": "Hvilken sonemonitor som skal følges. Velg \"Enhver sonemonitor\" for alle; tokenene forteller hvilken det var.",
-        "sv": "Vilken zonövervakare som ska följas. Välj \"Valfri zonövervakare\" för alla; token anger vilken det var."
+        "en": "Which zone monitor to watch. Pick \"Any zone monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Hvilken zonemonitor der skal følges. Vælg \"Enhver zonemonitor i Sentinels\" for at køre for dem alle; tokens fortæller, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Welcher Zonenmonitor beobachtet wird. Mit \"Jeder Zonenmonitor in Sentinels\" gilt die Karte für alle; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "Qué monitor de zona vigilar. Elige \"Cualquier monitor de zona en Sentinels\" para todos; los tokens indican cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "Quel moniteur de zone surveiller. Choisissez \"N'importe quel moniteur de zone dans Sentinels\" pour tous ; les jetons indiquent lequel. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "Quale monitor di zona seguire. Scegli \"Qualsiasi monitor di zona in Sentinels\" per tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Welke zonemonitor te volgen. Kies \"Elke zonemonitor in Sentinels\" voor allemaal; de tokens vertellen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Hvilken sonemonitor som skal følges. Velg \"Enhver sonemonitor i Sentinels\" for alle; tokenene forteller hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Vilken zonövervakare som ska följas. Välj \"Valfri zonövervakare i Sentinels\" för alla; token anger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     }
   ],

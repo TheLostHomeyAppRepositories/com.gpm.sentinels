@@ -261,9 +261,10 @@ entries, whether to scan everything and how often.
 
 ## One Flow for all of them
 
-Every trigger that asks for a monitor, a group or a watched device starts its list with **Any activity monitor**, **Any
-state monitor**, **Any voltage monitor**, **Any group** or **Any watched device**. Pick it and one Flow reacts to all of
-them; the `monitor`, `group` or `device` token says which one it was. Every event trigger also carries `timestamp` (ISO,
+Every trigger that asks for a monitor, a group or a watched device starts its list with an **Any …** choice, such as
+**Any voltage monitor in Sentinels** or **Any group in Sentinels**. Pick it and one Flow reacts to all of
+them; the `monitor`, `group` or `device` token says which one it was. For several, type their names with a comma after each (`Phase A, Phase B, `) and pick the
+combination from the list. Every event trigger also carries `timestamp` (ISO,
 UTC, for scripts) and `time` (local, for a notification).
 
 ## When something is out of the ordinary

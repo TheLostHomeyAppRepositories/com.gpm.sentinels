@@ -70,6 +70,10 @@ module.exports = {
       temperatureMessageDefaults: wording.temperatureMessageDefaults, rangeMessageDefaults: wording.rangeMessageDefaults
     };
   },
+  // Which Flow triggers cover each monitor, zone and group. Asks Homey, so it runs in app context.
+  async getFlowAlerts({ homey }) {
+    return homey.app.inAppContext(() => homey.app.getFlowAlerts());
+  },
   // The Diagnostics tab: read-only, from what the app already has in memory.
   async getDiagnostics({ homey }) {
     return homey.app.getDiagnostics();

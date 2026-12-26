@@ -49,15 +49,15 @@
         "sv": "Grupp"
       },
       "hint": {
-        "en": "Pick \"Any group\" to run for all of them; the tokens say which one it was.",
-        "da": "Vælg \"Enhver gruppe\" for at køre for alle; tokens siger, hvilken det var.",
-        "de": "Wähle \"Jede Gruppe\", um für alle zu laufen; die Tokens sagen, welche es war.",
-        "es": "Elige \"Cualquier grupo\" para seguirlos todos; los tokens dicen cuál fue.",
-        "fr": "Choisissez \"N'importe quel groupe\" pour tous les suivre ; les jetons disent lequel c'était.",
-        "it": "Scegli \"Qualsiasi gruppo\" per seguirli tutti; i token dicono quale era.",
-        "nl": "Kies \"Elke groep\" om voor allemaal te werken; de tokens zeggen welke het was.",
-        "no": "Velg \"Hvilken som helst gruppe\" for å kjøre for alle; tokenene sier hvilken det var.",
-        "sv": "Välj \"Valfri grupp\" för att köra för alla; tokens säger vilken det var."
+        "en": "Pick \"Any group in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Vælg \"Enhver gruppe i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Wähle \"Jede Gruppe in Sentinels\", um für alle zu laufen; die Tokens sagen, welche es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "Elige \"Cualquier grupo en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "Choisissez \"N'importe quel groupe dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "Scegli \"Qualsiasi gruppo in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Kies \"Elke groep in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Velg \"Enhver gruppe i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Välj \"Valfri grupp i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     }
   ],

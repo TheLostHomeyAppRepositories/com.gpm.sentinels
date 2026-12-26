@@ -139,16 +139,18 @@
     "energyAbove": "%monitor% has used %energy% kWh today, above %limit% kWh. Most: %largest_device% (%largest_energy% kWh)."
   },
   "anyChoice": {
-    "zone": "Any zone monitor",
-    "activity": "Any activity monitor",
-    "state": "Any state monitor",
-    "voltage": "Any voltage monitor",
-    "monitor": "Any monitor",
-    "device": "Any watched device",
-    "group": "Any group",
-    "description": "Runs for every one",
-    "temperature": "Any temperature monitor",
-    "range": "Any range monitor"
+    "several": "__count__ chosen",
+    "zone": "Any zone monitor in Sentinels",
+    "activity": "Any activity monitor in Sentinels",
+    "state": "Any state monitor in Sentinels",
+    "voltage": "Any voltage monitor in Sentinels",
+    "monitor": "Any monitor in Sentinels",
+    "device": "Any watched device in Sentinels",
+    "group": "Any group in Sentinels",
+    "description": "__count__ now, and any you add later",
+    "temperature": "Any temperature monitor in Sentinels",
+    "range": "Any range monitor in Sentinels",
+    "linked": "Any monitor with an appliance"
   },
   "settingsLanguage": "en"
 }

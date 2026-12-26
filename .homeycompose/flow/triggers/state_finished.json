@@ -11,15 +11,15 @@
     "sv": "Statussession avslutad"
   },
   "titleFormatted": {
-    "en": "State session finished ([[monitor]])",
-    "da": "Statussession afsluttet ([[monitor]])",
-    "de": "Zustandssitzung beendet ([[monitor]])",
-    "es": "Sesión de estado terminada ([[monitor]])",
-    "fr": "Session d'état terminée ([[monitor]])",
-    "it": "Sessione di stato terminata ([[monitor]])",
-    "nl": "Statussessie beëindigd ([[monitor]])",
-    "no": "Statusøkt avsluttet ([[monitor]])",
-    "sv": "Statussession avslutad ([[monitor]])"
+    "en": "[[monitor]] is no longer active",
+    "da": "[[monitor]] er ikke længere aktiv",
+    "de": "[[monitor]] ist nicht mehr aktiv",
+    "es": "[[monitor]] deja de estar en uso",
+    "fr": "[[monitor]] n'est plus en service",
+    "it": "[[monitor]] non è più in uso",
+    "nl": "[[monitor]] is niet meer actief",
+    "no": "[[monitor]] er ikke lenger aktiv",
+    "sv": "[[monitor]] är inte längre aktiv"
   },
   "args": [
     {
@@ -38,15 +38,15 @@
         "sv": "Övervakare"
       },
       "hint": {
-        "en": "Which state monitor to watch. Pick \"Any state monitor\" to run for all of them; the tokens say which one it was.",
-        "da": "Hvilken statusmonitor der skal følges. Vælg \"Enhver statusmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-        "de": "Welcher Zustandsmonitor beobachtet wird. Wähle \"Jeder Zustandsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-        "es": "Qué monitor de estado seguir. Elige \"Cualquier monitor de estado\" para seguirlos todos; los tokens dicen cuál fue.",
-        "fr": "Quel moniteur d'état suivre. Choisissez \"N'importe quel moniteur d'état\" pour tous les suivre ; les jetons disent lequel c'était.",
-        "it": "Quale monitor di stato seguire. Scegli \"Qualsiasi monitor di stato\" per seguirli tutti; i token dicono quale era.",
-        "nl": "Welke statusmonitor je wilt volgen. Kies \"Elke statusmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-        "no": "Hvilken statusmonitor som skal følges. Velg \"Hvilken som helst statusmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-        "sv": "Vilken statusövervakare som ska följas. Välj \"Valfri statusövervakare\" för att köra för alla; tokens säger vilken det var."
+        "en": "Which state monitor to watch. Pick \"Any state monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Hvilken statusmonitor der skal følges. Vælg \"Enhver statusmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Welcher Zustandsmonitor beobachtet wird. Wähle \"Jeder Zustandsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "Qué monitor de estado seguir. Elige \"Cualquier monitor de estado en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "Quel moniteur d'état suivre. Choisissez \"N'importe quel moniteur d'état dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "Quale monitor di stato seguire. Scegli \"Qualsiasi monitor di stato in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Welke statusmonitor je wilt volgen. Kies \"Elke statusmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Hvilken statusmonitor som skal følges. Velg \"Enhver statusmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Vilken statusövervakare som ska följas. Välj \"Valfri statusövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     }
   ],

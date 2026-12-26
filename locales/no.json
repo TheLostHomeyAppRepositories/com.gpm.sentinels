@@ -139,16 +139,18 @@
     "energyAbove": "%monitor% har brukt %energy% kWh i dag, over %limit% kWh. Mest: %largest_device% (%largest_energy% kWh)."
   },
   "anyChoice": {
-    "zone": "Enhver sonemonitor",
-    "activity": "Hvilken som helst aktivitetsmonitor",
-    "state": "Hvilken som helst statusmonitor",
-    "voltage": "Hvilken som helst spenningsmonitor",
-    "monitor": "Hvilken som helst monitor",
-    "device": "Hvilken som helst overvåket enhet",
-    "group": "Hvilken som helst gruppe",
-    "description": "Gjelder alle",
-    "temperature": "Enhver temperaturmonitor",
-    "range": "Enhver områdemonitor"
+    "several": "__count__ valgt",
+    "zone": "Enhver sonemonitor i Sentinels",
+    "activity": "Enhver aktivitetsmonitor i Sentinels",
+    "state": "Enhver statusmonitor i Sentinels",
+    "voltage": "Enhver spenningsmonitor i Sentinels",
+    "monitor": "Enhver monitor i Sentinels",
+    "device": "Enhver overvåket enhet i Sentinels",
+    "group": "Enhver gruppe i Sentinels",
+    "description": "__count__ nå, og de du legger til senere",
+    "temperature": "Enhver temperaturmonitor i Sentinels",
+    "range": "Enhver områdemonitor i Sentinels",
+    "linked": "Enhver monitor med et apparat"
   },
   "settingsLanguage": "no"
 }

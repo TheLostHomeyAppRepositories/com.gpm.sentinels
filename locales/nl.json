@@ -139,16 +139,18 @@
     "energyAbove": "%monitor% heeft vandaag %energy% kWh verbruikt, meer dan %limit% kWh. Meeste: %largest_device% (%largest_energy% kWh)."
   },
   "anyChoice": {
-    "zone": "Elke zonemonitor",
-    "activity": "Elke activiteitsmonitor",
-    "state": "Elke statusmonitor",
-    "voltage": "Elke spanningsmonitor",
-    "monitor": "Elke monitor",
-    "device": "Elk bewaakt apparaat",
-    "group": "Elke groep",
-    "description": "Werkt voor allemaal",
-    "temperature": "Elke temperatuurmonitor",
-    "range": "Elke bereikmonitor"
+    "several": "__count__ gekozen",
+    "zone": "Elke zonemonitor in Sentinels",
+    "activity": "Elke activiteitsmonitor in Sentinels",
+    "state": "Elke statusmonitor in Sentinels",
+    "voltage": "Elke spanningsmonitor in Sentinels",
+    "monitor": "Elke monitor in Sentinels",
+    "device": "Elk bewaakt apparaat in Sentinels",
+    "group": "Elke groep in Sentinels",
+    "description": "__count__ nu, en alles wat je later toevoegt",
+    "temperature": "Elke temperatuurmonitor in Sentinels",
+    "range": "Elke bereikmonitor in Sentinels",
+    "linked": "Elke monitor met een apparaat"
   },
   "settingsLanguage": "nl"
 }

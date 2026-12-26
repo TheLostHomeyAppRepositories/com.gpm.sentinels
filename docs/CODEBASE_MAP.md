@@ -59,7 +59,7 @@ graph TB
 ## Directory Structure
 
 ```
-.homeycompose/    Source of the manifest: app.json (64 API routes) and flow/ (58 cards)
+.homeycompose/    Source of the manifest: app.json (65 API routes) and flow/ (58 cards)
 app.json          GENERATED from .homeycompose. Never edit by hand
 app.js            App class: state, startup, scheduling, event log, time zone
 api.js            Settings page routes (route handlers calling homey.app.*)
@@ -108,6 +108,8 @@ Token counts are from the scanner.
 | `availability-watchdogs.js` | Per-device watchdogs, 10 min poll | 1887 |
 | `availability-scan.js` | All-device scan, announcements, exclusions | 1502 |
 | `monitor-admin.js` | Create, resume, remove, reset, move monitors; `_say` | 4280 |
+| `../pick-several.js` | Several monitors in one card argument (names with commas), and the ids of a choice | ~600 |
+| `flow-alerts.js` | Which triggers the user's Flows have per monitor, zone and group (`getArgumentValues`), for Settings | ~900 |
 | `flow-cards.js` | Registers cards, autocompletes, `withLogging` | 5818 |
 | `summaries.js` | `_cached`, widget and Settings summaries, thin delegates | 3974 |
 | `housekeeping.js` | Startup summary, history consolidation | 565 |

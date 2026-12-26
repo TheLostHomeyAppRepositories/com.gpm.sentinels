@@ -1,4 +1,4 @@
-/* global t, formatLastSeen, openModal, closeModal, formatEnergy, formatDuration, escapeHtml, renderSparkline, renderLine, formatReading, entityRow, actionLink, entityActions, renderEmptyList, byName */
+/* global t, formatLastSeen, openModal, closeModal, formatEnergy, formatDuration, escapeHtml, renderSparkline, renderLine, formatReading, entityRow, flowAlertsText, actionLink, entityActions, renderEmptyList, byName */
 
 // The Activity, State and Voltage lists and the actions on their rows.
 function setupMonitorLists(page) {
@@ -60,7 +60,9 @@ function setupMonitorLists(page) {
     if (!spec.items.length) { renderEmptyList(container, spec.empty); return; }
     spec.items.slice().sort(byName).forEach(function (item) {
       var shown = spec.describe(item);
-      var row = entityRow(shown.nameHtml, shown.metaBits, shown.sparkline);
+      var alerts = flowAlertsText((page.flowAlerts || {})[item.id]);
+      var bits = alerts ? shown.metaBits.concat('<span title="' + escapeHtml(t('The triggers of this app that your Flows use for it. Flows that are switched off may be counted too.')) + '">' + escapeHtml(alerts) + '</span>') : shown.metaBits;
+      var row = entityRow(shown.nameHtml, bits, shown.sparkline);
       if (page.monitorPeriod === 'day') {
         row.appendChild(entityActions(spec.actions(item).concat(resetAndDeleteLinks({
           item: item, path: spec.path, render: spec.render,

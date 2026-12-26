@@ -139,16 +139,18 @@
     "energyAbove": "%monitor% já consumiu %energy% kWh hoje, acima de %limit% kWh. Maior consumo: %largest_device% (%largest_energy% kWh)."
   },
   "anyChoice": {
-    "zone": "Qualquer monitor de zona",
-    "activity": "Qualquer monitor de atividade",
-    "state": "Qualquer monitor de estado",
-    "voltage": "Qualquer monitor de tensão",
-    "monitor": "Qualquer monitor",
-    "device": "Qualquer dispositivo vigiado",
-    "group": "Qualquer grupo",
-    "description": "Vale para todos",
-    "temperature": "Qualquer monitor de temperatura",
-    "range": "Qualquer monitor de faixa"
+    "several": "__count__ escolhidos",
+    "zone": "Qualquer monitor de zona no Sentinels",
+    "activity": "Qualquer monitor de atividade no Sentinels",
+    "state": "Qualquer monitor de estado no Sentinels",
+    "voltage": "Qualquer monitor de tensão no Sentinels",
+    "monitor": "Qualquer monitor no Sentinels",
+    "device": "Qualquer dispositivo vigiado no Sentinels",
+    "group": "Qualquer grupo no Sentinels",
+    "description": "__count__ agora, e os que você criar depois",
+    "temperature": "Qualquer monitor de temperatura no Sentinels",
+    "range": "Qualquer monitor de faixa no Sentinels",
+    "linked": "Qualquer monitor com um aparelho"
   },
   "settingsLanguage": "pt"
 }

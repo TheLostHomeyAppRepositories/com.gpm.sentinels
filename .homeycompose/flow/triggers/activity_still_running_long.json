@@ -49,15 +49,15 @@
         "sv": "Övervakare"
       },
       "hint": {
-        "en": "Activity and state monitors (a door left open far longer than usual). Pick \"Any monitor\" to run for all of them; the tokens say which one it was.",
-        "da": "Aktivitets- og statusmonitorer (en dør, der står åben meget længere end normalt). Vælg \"Enhver monitor\" for at køre for alle; tokens siger, hvilken det var.",
-        "de": "Aktivitäts- und Zustandsmonitore (eine Tür, die viel länger als sonst offen steht). Wähle \"Jeder Monitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-        "es": "Monitores de actividad y de estado (una puerta abierta mucho más de lo normal). Elige \"Cualquier monitor\" para seguirlos todos; los tokens dicen cuál fue.",
-        "fr": "Moniteurs d'activité et d'état (une porte restée ouverte bien plus longtemps que d'habitude). Choisissez \"N'importe quel moniteur\" pour tous les suivre ; les jetons disent lequel c'était.",
-        "it": "Monitor di attività e di stato (una porta lasciata aperta molto più a lungo del solito). Scegli \"Qualsiasi monitor\" per seguirli tutti; i token dicono quale era.",
-        "nl": "Activiteits- en statusmonitors (een deur die veel langer dan normaal open staat). Kies \"Elke monitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-        "no": "Aktivitets- og statusmonitorer (en dør som står åpen mye lenger enn vanlig). Velg \"Hvilken som helst monitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-        "sv": "Aktivitets- och statusövervakare (en dörr som står öppen mycket längre än vanligt). Välj \"Valfri övervakare\" för att köra för alla; tokens säger vilken det var."
+        "en": "Activity and state monitors (a door left open far longer than usual). Pick \"Any monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Aktivitets- og statusmonitorer (en dør, der står åben meget længere end normalt). Vælg \"Enhver monitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Aktivitäts- und Zustandsmonitore (eine Tür, die viel länger als sonst offen steht). Wähle \"Jeder Monitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "Monitores de actividad y de estado (una puerta abierta mucho más de lo normal). Elige \"Cualquier monitor en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "Moniteurs d'activité et d'état (une porte restée ouverte bien plus longtemps que d'habitude). Choisissez \"N'importe quel moniteur dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "Monitor di attività e di stato (una porta lasciata aperta molto più a lungo del solito). Scegli \"Qualsiasi monitor in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Activiteits- en statusmonitors (een deur die veel langer dan normaal open staat). Kies \"Elke monitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Aktivitets- og statusmonitorer (en dør som står åpen mye lenger enn vanlig). Velg \"Enhver monitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Aktivitets- och statusövervakare (en dörr som står öppen mycket längre än vanligt). Välj \"Valfri övervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     },
     {

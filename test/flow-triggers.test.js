@@ -25,27 +25,27 @@ function fakeApp() {
 }
 
 const filtered = [
-  ['cards.started', 'monitor', 'm1', 'monitorId', 'Any activity monitor'],
-  ['cards.finished', 'monitor', 'm1', 'monitorId', 'Any activity monitor'],
-  ['cards.calibrated', 'monitor', 'm1', 'monitorId', 'Any activity monitor'],
-  ['stateCards.started', 'monitor', 's1', 'monitorId', 'Any state monitor'],
-  ['voltageCards.normalized', 'monitor', 'v1', 'monitorId', 'Any voltage monitor'],
-  ['groupCards.mismatchDetected', 'group', 'g1', 'groupId', 'Any group'],
-  ['availabilityCards.batteryLow', 'device', 'd1', 'deviceId', 'Any watched device'],
-  ['stateCards.finished', 'monitor', 's1', 'monitorId', 'Any state monitor'],
-  ['voltageCards.undervoltage', 'monitor', 'v1', 'monitorId', 'Any voltage monitor'],
-  ['voltageCards.overvoltage', 'monitor', 'v1', 'monitorId', 'Any voltage monitor'],
-  ['temperatureCards.outOfRange', 'monitor', 't1', 'monitorId', 'Any temperature monitor'],
-  ['temperatureCards.normalized', 'monitor', 't1', 'monitorId', 'Any temperature monitor'],
-  ['temperatureCards.silent', 'monitor', 't1', 'monitorId', 'Any temperature monitor'],
-  ['rangeCards.outOfRange', 'monitor', 'r1', 'monitorId', 'Any range monitor'],
-  ['rangeCards.normalized', 'monitor', 'r1', 'monitorId', 'Any range monitor'],
-  ['rangeCards.silent', 'monitor', 'r1', 'monitorId', 'Any range monitor'],
-  ['zoneCards.energyAbove', 'monitor', 'z1', 'monitorId', 'Any zone monitor'],
-  ['groupCards.matchedAgain', 'group', 'g1', 'groupId', 'Any group'],
-  ['availabilityCards.unavailable', 'device', 'd1', 'deviceId', 'Any watched device'],
-  ['availabilityCards.available', 'device', 'd1', 'deviceId', 'Any watched device'],
-  ['availabilityCards.batteryOk', 'device', 'd1', 'deviceId', 'Any watched device']
+  ['cards.started', 'monitor', 'm1', 'monitorId', 'Any activity monitor in Sentinels'],
+  ['cards.finished', 'monitor', 'm1', 'monitorId', 'Any activity monitor in Sentinels'],
+  ['cards.calibrated', 'monitor', 'm1', 'monitorId', 'Any activity monitor in Sentinels'],
+  ['stateCards.started', 'monitor', 's1', 'monitorId', 'Any state monitor in Sentinels'],
+  ['voltageCards.normalized', 'monitor', 'v1', 'monitorId', 'Any voltage monitor in Sentinels'],
+  ['groupCards.mismatchDetected', 'group', 'g1', 'groupId', 'Any group in Sentinels'],
+  ['availabilityCards.batteryLow', 'device', 'd1', 'deviceId', 'Any watched device in Sentinels'],
+  ['stateCards.finished', 'monitor', 's1', 'monitorId', 'Any state monitor in Sentinels'],
+  ['voltageCards.undervoltage', 'monitor', 'v1', 'monitorId', 'Any voltage monitor in Sentinels'],
+  ['voltageCards.overvoltage', 'monitor', 'v1', 'monitorId', 'Any voltage monitor in Sentinels'],
+  ['temperatureCards.outOfRange', 'monitor', 't1', 'monitorId', 'Any temperature monitor in Sentinels'],
+  ['temperatureCards.normalized', 'monitor', 't1', 'monitorId', 'Any temperature monitor in Sentinels'],
+  ['temperatureCards.silent', 'monitor', 't1', 'monitorId', 'Any temperature monitor in Sentinels'],
+  ['rangeCards.outOfRange', 'monitor', 'r1', 'monitorId', 'Any range monitor in Sentinels'],
+  ['rangeCards.normalized', 'monitor', 'r1', 'monitorId', 'Any range monitor in Sentinels'],
+  ['rangeCards.silent', 'monitor', 'r1', 'monitorId', 'Any range monitor in Sentinels'],
+  ['zoneCards.energyAbove', 'monitor', 'z1', 'monitorId', 'Any zone monitor in Sentinels'],
+  ['groupCards.matchedAgain', 'group', 'g1', 'groupId', 'Any group in Sentinels'],
+  ['availabilityCards.unavailable', 'device', 'd1', 'deviceId', 'Any watched device in Sentinels'],
+  ['availabilityCards.available', 'device', 'd1', 'deviceId', 'Any watched device in Sentinels'],
+  ['availabilityCards.batteryOk', 'device', 'd1', 'deviceId', 'Any watched device in Sentinels']
 ];
 
 test('every filtered trigger offers "Any ..." first, which runs for every one, while a picked one runs only for itself', async () => {
@@ -69,6 +69,37 @@ test('every filtered trigger offers "Any ..." first, which runs for every one, w
   const long = cards['cards.unusuallyLong'];
   assert.equal(await long.run({ monitor: anyMonitor, multiplier: 2 }, { monitorId: 'x', ratio: 2.5 }), true);
   assert.equal(await long.run({ monitor: anyMonitor, multiplier: 2 }, { monitorId: 'x', ratio: 1.5 }), false);
+});
+
+test('"not as usual" lists only the monitors with an appliance, and "Any" says how many it covers', async () => {
+  const cards = fakeApp();
+  const { data } = cards.app.store;
+  for (const [id, collection] of [['temperatureCards.noEffect', 'temperatureMonitors'], ['rangeCards.noEffect', 'rangeMonitors']]) {
+    const list = () => cards[id].autocomplete.monitor('');
+    assert.deepEqual((await list()).map((item) => [item.name, item.description]), [['Any monitor with an appliance', '0 now, and any you add later']]);
+    data[collection].x = { id: 'x', name: 'Bedroom', deviceName: 'Thermo', linkedMonitorId: 'device:ac' };
+    assert.deepEqual((await list()).map((item) => [item.name, item.description]), [['Any monitor with an appliance', '1 now, and any you add later'], ['Bedroom', 'Thermo']]);
+    assert.equal(await cards[id].run({ monitor: (await list())[0] }, { monitorId: 'x' }), true);
+  }
+});
+
+test('names with commas choose several, and the card runs for each of them only', async () => {
+  const cards = fakeApp();
+  const { voltageMonitors } = cards.app.store.data;
+  voltageMonitors.v2 = { id: 'v2', name: 'Fase B' };
+  voltageMonitors.v3 = { id: 'v3', name: 'Fase C' };
+  voltageMonitors.v4 = { id: 'v4', name: 'Fase A, reserva' };
+  const card = cards['voltageCards.overvoltage'];
+  const names = async (query) => (await card.autocomplete.monitor(query)).map((item) => item.name);
+  assert.deepEqual(await names('fase a,'), ['Fase A, Fase B', 'Fase A, Fase C', 'Fase A, Fase A, reserva']);
+  assert.deepEqual(await names('Fase A , fase b, '), ['Fase A, Fase B', 'Fase A, Fase B, Fase C', 'Fase A, Fase B, Fase A, reserva']);
+  assert.deepEqual(await names('Fase A, reserva, c'), ['Fase A, reserva, Fase C']);
+  assert.deepEqual(await names('Fase X, Fase B'), []);
+  assert.deepEqual(await names('Fase A, x'), []);
+  const [both] = await card.autocomplete.monitor('Fase A, Fase B, ');
+  assert.equal(both.description, '2 chosen');
+  assert.deepEqual(both.data, { ids: ['v1', 'v2'] });
+  for (const [id, runs] of [['v1', true], ['v2', true], ['v3', false]]) assert.equal(await card.run({ monitor: both }, { monitorId: id }), runs, id);
 });
 
 test('a search that does not match "Any" leaves it out', async () => {
@@ -140,7 +171,7 @@ test('"has a reading in the last minutes" works for every kind of monitor', asyn
 test('"battery OK again" offers Any watched device like the other availability triggers', async () => {
   const cards = fakeApp();
   const list = await cards['availabilityCards.batteryOk'].autocomplete.device('');
-  assert.equal(list[0].name, 'Any watched device');
+  assert.equal(list[0].name, 'Any watched device in Sentinels');
 });
 
 test('one "Monitor is active" and one "Reset monitor statistics" serve every kind', async () => {
@@ -267,11 +298,11 @@ test('"still running" reads no history when no Flow uses the card', async () => 
 test('the "Any ..." choice follows the Homey language, and stays English where there is no translation', async () => {
   const de = require('../locales/de.json').anyChoice;
   const cards = fakeApp();
-  cards.app.homey.__ = (key) => de[key.split('.')[1]] || key;
+  cards.app.homey.__ = (key, values) => (de[key.split('.')[1]] || key).replace('__count__', values?.count);
   const [any] = await cards['stateCards.started'].autocomplete.monitor('');
-  assert.equal(any.name, 'Jeder Zustandsmonitor');
-  assert.equal(any.description, 'Läuft für alle');
+  assert.equal(any.name, 'Jeder Zustandsmonitor in Sentinels');
+  assert.equal(any.description, '1 jetzt, und alle, die du später hinzufügst');
   assert.equal(any.data.id, '*');
   cards.app.homey.__ = (key) => key;
-  assert.equal((await cards['stateCards.started'].autocomplete.monitor(''))[0].name, 'Any state monitor');
+  assert.equal((await cards['stateCards.started'].autocomplete.monitor(''))[0].name, 'Any state monitor in Sentinels');
 });

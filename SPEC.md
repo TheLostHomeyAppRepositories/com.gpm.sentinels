@@ -19,6 +19,8 @@ lib/app/                  The rest of the App's behaviour, one file per concern,
   availability-scan.js              the all-devices availability scan
   summaries.js                      cached read-side summaries for Settings, widgets and Flow tokens
   monitor-admin.js                  create / update / reset / remove monitors
+  ../pick-several.js                several monitors in one card argument
+  flow-alerts.js                    which triggers the user's Flows have per monitor, zone and group, for Settings
   flow-cards.js                     Flow card registration, autocompletes, argument resolvers
   housekeeping.js                   startup summary line, history consolidation
   constants.js                      shared constants and small formatters

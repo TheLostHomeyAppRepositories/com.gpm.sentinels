@@ -230,6 +230,10 @@
       "method": "PUT",
       "path": "/range-monitors/:id/messages"
     },
+    "getFlowAlerts": {
+      "method": "GET",
+      "path": "/flow-alerts"
+    },
     "getZoneMonitorsSummary": {
       "method": "GET",
       "path": "/zone-monitors"

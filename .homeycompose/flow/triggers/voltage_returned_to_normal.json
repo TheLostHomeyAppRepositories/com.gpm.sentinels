@@ -11,15 +11,15 @@
     "sv": "Spänningen är normal igen"
   },
   "titleFormatted": {
-    "en": "Voltage returned to normal ([[monitor]])",
-    "da": "Spændingen er normal igen ([[monitor]])",
-    "de": "Spannung wieder normal ([[monitor]])",
-    "es": "La tensión volvió a la normalidad ([[monitor]])",
-    "fr": "Tension revenue à la normale ([[monitor]])",
-    "it": "Tensione tornata normale ([[monitor]])",
-    "nl": "Spanning weer normaal ([[monitor]])",
-    "no": "Spenningen er normal igjen ([[monitor]])",
-    "sv": "Spänningen är normal igen ([[monitor]])"
+    "en": "Voltage back to normal on [[monitor]]",
+    "da": "Spændingen er normal igen på [[monitor]]",
+    "de": "Spannung wieder normal an [[monitor]]",
+    "es": "Tensión de nuevo normal en [[monitor]]",
+    "fr": "Tension revenue à la normale sur [[monitor]]",
+    "it": "Tensione di nuovo normale su [[monitor]]",
+    "nl": "Spanning weer normaal op [[monitor]]",
+    "no": "Spenningen er normal igjen på [[monitor]]",
+    "sv": "Spänningen är normal igen på [[monitor]]"
   },
   "args": [
     {
@@ -38,15 +38,15 @@
         "sv": "Övervakare"
       },
       "hint": {
-        "en": "Which voltage monitor to watch. Pick \"Any voltage monitor\" to run for all of them; the tokens say which one it was.",
-        "da": "Hvilken spændingsmonitor der skal følges. Vælg \"Enhver spændingsmonitor\" for at køre for alle; tokens siger, hvilken det var.",
-        "de": "Welcher Spannungsmonitor beobachtet wird. Wähle \"Jeder Spannungsmonitor\", um für alle zu laufen; die Tokens sagen, welcher es war.",
-        "es": "Qué monitor de tensión seguir. Elige \"Cualquier monitor de tensión\" para seguirlos todos; los tokens dicen cuál fue.",
-        "fr": "Quel moniteur de tension suivre. Choisissez \"N'importe quel moniteur de tension\" pour tous les suivre ; les jetons disent lequel c'était.",
-        "it": "Quale monitor di tensione seguire. Scegli \"Qualsiasi monitor di tensione\" per seguirli tutti; i token dicono quale era.",
-        "nl": "Welke spanningsmonitor je wilt volgen. Kies \"Elke spanningsmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-        "no": "Hvilken spenningsmonitor som skal følges. Velg \"Hvilken som helst spenningsmonitor\" for å kjøre for alle; tokenene sier hvilken det var.",
-        "sv": "Vilken spänningsövervakare som ska följas. Välj \"Valfri spänningsövervakare\" för att köra för alla; tokens säger vilken det var."
+        "en": "Which voltage monitor to watch. Pick \"Any voltage monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Hvilken spændingsmonitor der skal følges. Vælg \"Enhver spændingsmonitor i Sentinels\" for at køre for alle; tokens siger, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Welcher Spannungsmonitor beobachtet wird. Wähle \"Jeder Spannungsmonitor in Sentinels\", um für alle zu laufen; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "Qué monitor de tensión seguir. Elige \"Cualquier monitor de tensión en Sentinels\" para seguirlos todos; los tokens dicen cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "Quel moniteur de tension suivre. Choisissez \"N'importe quel moniteur de tension dans Sentinels\" pour tous les suivre ; les jetons disent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "Quale monitor di tensione seguire. Scegli \"Qualsiasi monitor di tensione in Sentinels\" per seguirli tutti; i token dicono quale era. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Welke spanningsmonitor je wilt volgen. Kies \"Elke spanningsmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Hvilken spenningsmonitor som skal følges. Velg \"Enhver spenningsmonitor i Sentinels\" for å kjøre for alle; tokenene sier hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Vilken spänningsövervakare som ska följas. Välj \"Valfri spänningsövervakare i Sentinels\" för att köra för alla; tokens säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     }
   ],

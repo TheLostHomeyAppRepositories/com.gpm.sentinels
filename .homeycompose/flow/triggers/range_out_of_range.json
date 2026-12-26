@@ -11,15 +11,15 @@
     "sv": "Värde utanför intervallet"
   },
   "titleFormatted": {
-    "en": "Value out of range ([[monitor]])",
-    "da": "Værdi uden for området ([[monitor]])",
-    "de": "Wert außerhalb des Bereichs ([[monitor]])",
-    "es": "Valor fuera de rango ([[monitor]])",
-    "fr": "Valeur hors plage ([[monitor]])",
-    "it": "Valore fuori intervallo ([[monitor]])",
-    "nl": "Waarde buiten bereik ([[monitor]])",
-    "no": "Verdi utenfor området ([[monitor]])",
-    "sv": "Värde utanför intervallet ([[monitor]])"
+    "en": "[[monitor]] is out of its range",
+    "da": "[[monitor]] er uden for sit område",
+    "de": "[[monitor]] ist außerhalb des Bereichs",
+    "es": "[[monitor]] está fuera de su rango",
+    "fr": "[[monitor]] est hors de sa plage",
+    "it": "[[monitor]] è fuori dal suo intervallo",
+    "nl": "[[monitor]] is buiten zijn bereik",
+    "no": "[[monitor]] er utenfor sitt område",
+    "sv": "[[monitor]] är utanför sitt intervall"
   },
   "hint": {
     "en": "Runs when a range monitor (a tank level, the humidity) has been outside its limits for the time set in Settings.",
@@ -49,15 +49,15 @@
         "sv": "Övervakare"
       },
       "hint": {
-        "en": "Which range monitor to watch. Pick \"Any range monitor\" to run for all of them; the tokens say which one it was.",
-        "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
-        "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Beliebiger Bereichsmonitor\", damit es für alle läuft; die Tokens sagen, welcher es war.",
-        "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango\" para que se ejecute con todos; las etiquetas indican cuál fue.",
-        "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage\" pour tous ; les jetons indiquent lequel c'était.",
-        "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo\" per tutti; i token dicono quale è stato.",
-        "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor\" om voor allemaal te werken; de tokens zeggen welke het was.",
-        "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor\" for å kjøre for alle; tokenene forteller hvilken det var.",
-        "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare\" för att köra för alla; taggarna säger vilken det var."
+        "en": "Which range monitor to watch. Pick \"Any range monitor in Sentinels\" to run for all of them; the tokens say which one it was. For several, type their names with a comma after each.",
+        "da": "Hvilken områdemonitor der skal følges. Vælg \"Enhver områdemonitor i Sentinels\" for at køre for dem alle; tokens fortæller, hvilken det var. Vil du have flere, så skriv navnene med et komma efter hvert.",
+        "de": "Welcher Bereichsmonitor beobachtet werden soll. Wähle \"Jeder Bereichsmonitor in Sentinels\", damit es für alle läuft; die Tokens sagen, welcher es war. Für mehrere gib ihre Namen ein, jeweils mit einem Komma dahinter.",
+        "es": "Qué monitor de rango seguir. Elige \"Cualquier monitor de rango en Sentinels\" para que se ejecute con todos; las etiquetas indican cuál fue. Para elegir varios, escribe sus nombres con una coma después de cada uno.",
+        "fr": "Quel moniteur de plage suivre. Choisissez \"N'importe quel moniteur de plage dans Sentinels\" pour tous ; les jetons indiquent lequel c'était. Pour en choisir plusieurs, saisissez leurs noms, chacun suivi d'une virgule.",
+        "it": "Quale monitor di intervallo seguire. Scegli \"Qualsiasi monitor di intervallo in Sentinels\" per tutti; i token dicono quale è stato. Per sceglierne più di uno, scrivi i nomi con una virgola dopo ciascuno.",
+        "nl": "Welke bereikmonitor gevolgd wordt. Kies \"Elke bereikmonitor in Sentinels\" om voor allemaal te werken; de tokens zeggen welke het was. Wil je er meer, typ dan de namen met een komma achter elke naam.",
+        "no": "Hvilken områdemonitor som skal følges. Velg \"Enhver områdemonitor i Sentinels\" for å kjøre for alle; tokenene forteller hvilken det var. Vil du ha flere, skriv navnene med komma etter hvert.",
+        "sv": "Vilken intervallövervakare som ska följas. Välj \"Valfri intervallövervakare i Sentinels\" för att köra för alla; taggarna säger vilken det var. För flera skriver du namnen med ett kommatecken efter varje."
       }
     }
   ],
