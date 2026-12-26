@@ -47,7 +47,7 @@ function warningText(warning, agoMs) {
   return t('{count} of {limit}, {time} ago', { count: warning.count, limit: warning.limit, time: agoText(agoMs) });
 }
 
-var KIND_LABELS = { activity: 'Activity', state: 'State', voltage: 'Voltage', temperature: 'Temperature', range: 'Range' };
+var KIND_LABELS = { activity: 'Activity', state: 'State', voltage: 'Voltage', temperature: 'Temperature', range: 'Range', zone: 'Zone' };
 
 function renderStatus(d) {
   var f = statusFacts(d);
@@ -103,7 +103,7 @@ function statusReport(d) {
     + '; last error ' + (d.lastError ? agoText(f.errorAgoMs) + ' ago (text on the Diagnostics tab)' : 'none'));
   var counts = {};
   d.monitors.forEach(function (m) { counts[m.kind] = (counts[m.kind] || 0) + 1; });
-  lines.push('Monitors: ' + (counts.activity || 0) + ' activity, ' + (counts.state || 0) + ' state, ' + (counts.voltage || 0) + ' voltage, ' + (counts.temperature || 0) + ' temperature, ' + (counts.range || 0) + ' range; '
+  lines.push('Monitors: ' + (counts.activity || 0) + ' activity, ' + (counts.state || 0) + ' state, ' + (counts.voltage || 0) + ' voltage, ' + (counts.temperature || 0) + ' temperature, ' + (counts.range || 0) + ' range, ' + (counts.zone || 0) + ' zone; '
     + d.counts.groups + ' groups, ' + d.counts.watchdogs + ' watchdogs; availability scan ' + (d.availabilityScanAt ? agoText(f.scanAgoMs) + ' ago' : 'not run'));
   d.monitors.forEach(function (m, index) {
     var bits = [m.lastReadingAt ? 'last reading ' + agoText(d.now - m.lastReadingAt) + ' ago' : 'no reading yet'];

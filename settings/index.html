@@ -23,6 +23,7 @@
       <button type="button" class="subtab-btn" data-subtab="voltage">Voltage</button>
       <button type="button" class="subtab-btn" data-subtab="temperature">Temperature</button>
       <button type="button" class="subtab-btn" data-subtab="range">Range</button>
+      <button type="button" class="subtab-btn" data-subtab="zone">Zone</button>
     </div>
     <div class="period-tabs">
       <button type="button" class="period-btn active" data-period="day">Today</button>
@@ -566,6 +567,43 @@
       </div>
     </div>
 
+    <div class="subtab-panel hidden" data-subtab="zone">
+      <div class="actions"><button type="button" id="add-zone-monitor-btn">Add zone monitor</button></div>
+      <div class="entity-list" id="zone-monitors-body"><div class="entity-empty">Loading…</div></div>
+
+      <div id="zone-form-wrapper" class="hidden modal-overlay">
+      <div class="modal-box">
+      <h2 id="zone-form-title">New zone monitor</h2>
+      <form id="zone-form">
+        <label>Zone
+          <select id="zone-form-zone" required></select>
+        </label>
+        <label>Name (optional)
+          <input type="text" id="zone-form-name" placeholder="Defaults to the zone name">
+        </label>
+        <div id="zone-form-energy-wrap">
+          <h3>Energy meters</h3>
+          <p class="hint">Their energy is added up. When two of them measure the same appliance, tick only one, or it counts twice.</p>
+          <div id="zone-form-energy"></div>
+        </div>
+        <div id="zone-form-readings-wrap">
+          <h3>Readings</h3>
+          <p class="hint">Shown side by side, each with its own value.</p>
+          <div id="zone-form-readings"></div>
+        </div>
+        <label>Energy limit per day in kWh (optional)
+          <input type="text" id="zone-form-limit">
+        </label>
+        <p class="hint">A Flow can warn you, once a day, when the total passes it.</p>
+        <div class="actions">
+          <button type="submit">Save</button>
+          <button type="button" id="zone-form-cancel-btn">Cancel</button>
+        </div>
+      </form>
+      </div>
+      </div>
+    </div>
+
     <div class="subtab-panel hidden" data-subtab="range">
       <div class="actions"><button type="button" id="add-range-monitor-btn">Add range monitor</button></div>
       <div class="entity-list" id="range-monitors-body"><div class="entity-empty">Loading…</div></div>
@@ -926,6 +964,7 @@
   <script src="device-picker.js"></script>
   <script src="monitors.js"></script>
   <script src="monitor-forms.js"></script>
+  <script src="zones.js"></script>
   <script src="availability.js"></script>
   <script src="diagnostics.js"></script>
   <script src="settings.js"></script>

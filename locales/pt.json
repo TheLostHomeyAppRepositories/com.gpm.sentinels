@@ -135,7 +135,11 @@
     "temperatureNone": "%monitor% (%period%): sem leitura.",
     "range": "%monitor% (%period%): média %average%, de %min% a %max%, fora da faixa %outside%."
   },
+  "zoneMessageDefaults": {
+    "energyAbove": "%monitor% já consumiu %energy% kWh hoje, acima de %limit% kWh. Maior consumo: %largest_device% (%largest_energy% kWh)."
+  },
   "anyChoice": {
+    "zone": "Qualquer monitor de zona",
     "activity": "Qualquer monitor de atividade",
     "state": "Qualquer monitor de estado",
     "voltage": "Qualquer monitor de tensão",

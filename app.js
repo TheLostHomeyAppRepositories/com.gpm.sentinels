@@ -12,7 +12,7 @@ const { punctuationToAscii } = require('./lib/text');
 const { DeviceDirectory } = require('./lib/device-directory');
 const { openHistoryDb, removeOtherHistoryFiles } = require('./lib/history-db');
 const { setDecimalComma } = require('./lib/message-template');
-const { DEVICE_CACHE_REFRESH_MS, HISTORY_CONSOLIDATION_MS, STARTUP_GROUPS_DELAY_MS, STARTUP_CONSOLIDATION_DELAY_MS, EVENT_LOG_MAX, GROUP_POLL_INTERVAL_MS, AVAILABILITY_POLL_INTERVAL_MS, SAVE_DEBOUNCE_MS, TEMPERATURE_CHECK_MS, roundTokens } = require('./lib/app/constants');
+const { DEVICE_CACHE_REFRESH_MS, HISTORY_CONSOLIDATION_MS, STARTUP_GROUPS_DELAY_MS, STARTUP_CONSOLIDATION_DELAY_MS, EVENT_LOG_MAX, GROUP_POLL_INTERVAL_MS, AVAILABILITY_POLL_INTERVAL_MS, SAVE_DEBOUNCE_MS, TEMPERATURE_CHECK_MS, ZONE_REFRESH_MS, roundTokens } = require('./lib/app/constants');
 
 // Regenerated on every commit (see scripts/write-build-info.js, .git/hooks/post-commit) — the
 // app's own version stays 1.0.0 across every dev iteration, so without this a pasted log has no
@@ -110,6 +110,7 @@ class StatisticTrackerApp extends Homey.App {
       silent: trigger('range_sensor_silent'),
       noEffect: trigger('range_no_effect')
     };
+    this.zoneCards = { energyAbove: trigger('zone_energy_above') };
     this.groupCards = {
       mismatchDetected: trigger('group_mismatch_detected'),
       matchedAgain: trigger('group_matched_again')
@@ -160,6 +161,8 @@ class StatisticTrackerApp extends Homey.App {
     }
     this.homey.setInterval(() => this._checkTemperatureMonitors().catch((error) => this.error('Failed to check temperature monitors', error)), TEMPERATURE_CHECK_MS);
     this.homey.setInterval(() => this._checkRangeMonitors().catch((error) => this.error('Failed to check range monitors', error)), TEMPERATURE_CHECK_MS);
+    Object.values(this.store.data.zoneMonitors).forEach((monitor) => this._startZoneMonitor(monitor));
+    this.homey.setInterval(() => this._refreshZoneReadings().catch((error) => this.error('Failed to refresh zone readings', error)), ZONE_REFRESH_MS);
     this.log(this._startupSummary());
   }
 
@@ -345,5 +348,7 @@ Object.assign(StatisticTrackerApp.prototype, require('./lib/app/summaries'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/voltage'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/temperature'));
 Object.assign(StatisticTrackerApp.prototype, require('./lib/app/range'));
+Object.assign(StatisticTrackerApp.prototype, require('./lib/app/limits'));
+Object.assign(StatisticTrackerApp.prototype, require('./lib/app/zones'));
 
 module.exports = StatisticTrackerApp;

@@ -231,6 +231,26 @@
       "method": "PUT",
       "path": "/range-monitors/:id/messages"
     },
+    "getZoneMonitorsSummary": {
+      "method": "GET",
+      "path": "/zone-monitors"
+    },
+    "createZoneMonitor": {
+      "method": "POST",
+      "path": "/zone-monitors"
+    },
+    "deleteZoneMonitor": {
+      "method": "DELETE",
+      "path": "/zone-monitors/:id"
+    },
+    "resetZoneMonitor": {
+      "method": "POST",
+      "path": "/zone-monitors/:id/reset"
+    },
+    "updateZoneMonitor": {
+      "method": "PUT",
+      "path": "/zone-monitors/:id"
+    },
     "createGroup": {
       "method": "POST",
       "path": "/groups"
@@ -5444,6 +5464,193 @@
           }
         ],
         "id": "voltage_undervoltage_detected"
+      },
+      {
+        "title": {
+          "en": "Zone used more energy than its limit",
+          "da": "Zonen brugte mere energi end sin grænse",
+          "de": "Zone hat mehr Energie verbraucht als ihr Limit",
+          "es": "La zona ha consumido más energía que su límite",
+          "fr": "La zone a consommé plus d'énergie que sa limite",
+          "it": "La zona ha consumato più energia del suo limite",
+          "nl": "Zone verbruikte meer energie dan de limiet",
+          "no": "Sonen brukte mer energi enn grensen",
+          "sv": "Zonen använde mer energi än sin gräns"
+        },
+        "titleFormatted": {
+          "en": "Zone used more energy than its limit ([[monitor]])",
+          "da": "Zonen brugte mere energi end sin grænse ([[monitor]])",
+          "de": "Zone hat mehr Energie verbraucht als ihr Limit ([[monitor]])",
+          "es": "La zona ha consumido más energía que su límite ([[monitor]])",
+          "fr": "La zone a consommé plus d'énergie que sa limite ([[monitor]])",
+          "it": "La zona ha consumato più energia del suo limite ([[monitor]])",
+          "nl": "Zone verbruikte meer energie dan de limiet ([[monitor]])",
+          "no": "Sonen brukte mer energi enn grensen ([[monitor]])",
+          "sv": "Zonen använde mer energi än sin gräns ([[monitor]])"
+        },
+        "hint": {
+          "en": "Runs once a day, when what the chosen devices of a zone monitor used today passes the limit set in Settings.",
+          "da": "Kører én gang om dagen, når de valgte enheder i en zonemonitor i dag har brugt mere end den grænse, der er angivet i indstillingerne.",
+          "de": "Wird einmal am Tag ausgeführt, wenn der heutige Verbrauch der gewählten Geräte eines Zonenmonitors das in den Einstellungen festgelegte Limit überschreitet.",
+          "es": "Se ejecuta una vez al día, cuando lo que han consumido hoy los dispositivos elegidos de un monitor de zona supera el límite fijado en Ajustes.",
+          "fr": "Se déclenche une fois par jour, quand la consommation du jour des appareils choisis d'un moniteur de zone dépasse la limite définie dans les réglages.",
+          "it": "Si avvia una volta al giorno, quando il consumo di oggi dei dispositivi scelti di un monitor di zona supera il limite indicato nelle impostazioni.",
+          "nl": "Wordt één keer per dag uitgevoerd, als het verbruik van vandaag van de gekozen apparaten van een zonemonitor boven de in Instellingen ingestelde limiet komt.",
+          "no": "Kjører én gang om dagen, når de valgte enhetene i en sonemonitor i dag har brukt mer enn grensen som er satt i innstillingene.",
+          "sv": "Körs en gång om dagen, när de valda enheterna i en zonövervakare i dag har använt mer än gränsen som anges i inställningarna."
+        },
+        "args": [
+          {
+            "name": "monitor",
+            "type": "autocomplete",
+            "required": true,
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            },
+            "hint": {
+              "en": "Which zone monitor to watch. Pick \"Any zone monitor\" to run for all of them; the tokens say which one it was.",
+              "da": "Hvilken zonemonitor der skal følges. Vælg \"Enhver zonemonitor\" for at køre for dem alle; tokens fortæller, hvilken det var.",
+              "de": "Welcher Zonenmonitor beobachtet wird. Mit \"Beliebiger Zonenmonitor\" gilt die Karte für alle; die Tokens sagen, welcher es war.",
+              "es": "Qué monitor de zona vigilar. Elige \"Cualquier monitor de zona\" para todos; los tokens indican cuál fue.",
+              "fr": "Quel moniteur de zone surveiller. Choisissez \"N'importe quel moniteur de zone\" pour tous ; les jetons indiquent lequel.",
+              "it": "Quale monitor di zona seguire. Scegli \"Qualsiasi monitor di zona\" per tutti; i token dicono quale era.",
+              "nl": "Welke zonemonitor te volgen. Kies \"Elke zonemonitor\" voor allemaal; de tokens vertellen welke het was.",
+              "no": "Hvilken sonemonitor som skal følges. Velg \"Enhver sonemonitor\" for alle; tokenene forteller hvilken det var.",
+              "sv": "Vilken zonövervakare som ska följas. Välj \"Valfri zonövervakare\" för alla; token anger vilken det var."
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "monitor",
+            "type": "string",
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            }
+          },
+          {
+            "name": "energy",
+            "type": "number",
+            "title": {
+              "en": "Energy today (kWh)",
+              "da": "Energi i dag (kWh)",
+              "de": "Energie heute (kWh)",
+              "es": "Energía hoy (kWh)",
+              "fr": "Énergie aujourd'hui (kWh)",
+              "it": "Energia oggi (kWh)",
+              "nl": "Energie vandaag (kWh)",
+              "no": "Energi i dag (kWh)",
+              "sv": "Energi i dag (kWh)"
+            }
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "title": {
+              "en": "Limit",
+              "da": "Grænse",
+              "de": "Grenze",
+              "es": "Límite",
+              "fr": "Limite",
+              "it": "Limite",
+              "nl": "Grens",
+              "no": "Grense",
+              "sv": "Gräns"
+            }
+          },
+          {
+            "name": "largest_device",
+            "type": "string",
+            "title": {
+              "en": "Largest consumer",
+              "da": "Største forbruger",
+              "de": "Größter Verbraucher",
+              "es": "Mayor consumidor",
+              "fr": "Plus gros consommateur",
+              "it": "Maggiore consumatore",
+              "nl": "Grootste verbruiker",
+              "no": "Største forbruker",
+              "sv": "Största förbrukare"
+            }
+          },
+          {
+            "name": "largest_energy",
+            "type": "number",
+            "title": {
+              "en": "Energy of the largest consumer (kWh)",
+              "da": "Største forbrugers energi (kWh)",
+              "de": "Energie des größten Verbrauchers (kWh)",
+              "es": "Energía del mayor consumidor (kWh)",
+              "fr": "Énergie du plus gros consommateur (kWh)",
+              "it": "Energia del maggiore consumatore (kWh)",
+              "nl": "Energie van de grootste verbruiker (kWh)",
+              "no": "Største forbrukers energi (kWh)",
+              "sv": "Största förbrukarens energi (kWh)"
+            }
+          },
+          {
+            "name": "time",
+            "type": "string",
+            "title": {
+              "en": "Time (local)",
+              "da": "Tid (lokal)",
+              "de": "Zeit (lokal)",
+              "es": "Hora (local)",
+              "fr": "Heure (locale)",
+              "it": "Ora (locale)",
+              "nl": "Tijd (lokaal)",
+              "no": "Tid (lokal)",
+              "sv": "Tid (lokal)"
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "string",
+            "title": {
+              "en": "Timestamp",
+              "da": "Tidsstempel",
+              "de": "Zeitstempel",
+              "es": "Marca de tiempo",
+              "fr": "Horodatage",
+              "it": "Data e ora",
+              "nl": "Tijdstempel",
+              "no": "Tidsstempel",
+              "sv": "Tidsstämpel"
+            }
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "title": {
+              "en": "Message",
+              "da": "Besked",
+              "de": "Nachricht",
+              "es": "Mensaje",
+              "fr": "Message",
+              "it": "Messaggio",
+              "nl": "Bericht",
+              "no": "Melding",
+              "sv": "Meddelande"
+            }
+          }
+        ],
+        "id": "zone_energy_above"
       }
     ],
     "conditions": [
@@ -9299,6 +9506,196 @@
       },
       {
         "title": {
+          "en": "Get zone statistics",
+          "da": "Hent zonestatistik",
+          "de": "Zonenstatistik abrufen",
+          "es": "Obtener estadísticas de zona",
+          "fr": "Obtenir les statistiques de zone",
+          "it": "Ottieni statistiche di zona",
+          "nl": "Zonestatistieken ophalen",
+          "no": "Hent sonestatistikk",
+          "sv": "Hämta zonstatistik"
+        },
+        "titleFormatted": {
+          "en": "Get zone statistics for [[monitor]], period: [[period]]",
+          "da": "Hent zonestatistik for [[monitor]], periode: [[period]]",
+          "de": "Zonenstatistik für [[monitor]] abrufen, Zeitraum: [[period]]",
+          "es": "Obtener estadísticas de zona de [[monitor]], período: [[period]]",
+          "fr": "Obtenir les statistiques de zone de [[monitor]], période : [[period]]",
+          "it": "Ottieni statistiche di zona di [[monitor]], periodo: [[period]]",
+          "nl": "Zonestatistieken van [[monitor]] ophalen, periode: [[period]]",
+          "no": "Hent sonestatistikk for [[monitor]], periode: [[period]]",
+          "sv": "Hämta zonstatistik för [[monitor]], period: [[period]]"
+        },
+        "args": [
+          {
+            "name": "monitor",
+            "type": "autocomplete",
+            "required": true,
+            "title": {
+              "en": "Monitor",
+              "da": "Monitor",
+              "de": "Monitor",
+              "es": "Monitor",
+              "fr": "Moniteur",
+              "it": "Monitor",
+              "nl": "Monitor",
+              "no": "Monitor",
+              "sv": "Övervakare"
+            }
+          },
+          {
+            "name": "period",
+            "type": "dropdown",
+            "title": {
+              "en": "Period",
+              "da": "Periode",
+              "de": "Zeitraum",
+              "es": "Periodo",
+              "fr": "Période",
+              "it": "Periodo",
+              "nl": "Periode",
+              "no": "Periode",
+              "sv": "Period"
+            },
+            "values": [
+              {
+                "id": "day",
+                "label": {
+                  "en": "Today",
+                  "da": "I dag",
+                  "de": "Heute",
+                  "es": "Hoy",
+                  "fr": "Aujourd'hui",
+                  "it": "Oggi",
+                  "nl": "Vandaag",
+                  "no": "I dag",
+                  "sv": "I dag"
+                }
+              },
+              {
+                "id": "week",
+                "label": {
+                  "en": "Last 7 days",
+                  "da": "Seneste 7 dage",
+                  "de": "Letzte 7 Tage",
+                  "es": "Últimos 7 días",
+                  "fr": "7 derniers jours",
+                  "it": "Ultimi 7 giorni",
+                  "nl": "Laatste 7 dagen",
+                  "no": "Siste 7 dager",
+                  "sv": "Senaste 7 dagarna"
+                }
+              },
+              {
+                "id": "month",
+                "label": {
+                  "en": "Last 30 days",
+                  "da": "Seneste 30 dage",
+                  "de": "Letzte 30 Tage",
+                  "es": "Últimos 30 días",
+                  "fr": "30 derniers jours",
+                  "it": "Ultimi 30 giorni",
+                  "nl": "Laatste 30 dagen",
+                  "no": "Siste 30 dager",
+                  "sv": "Senaste 30 dagarna"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "energy",
+            "type": "number",
+            "title": {
+              "en": "Measured energy (kWh)",
+              "da": "Målt energi (kWh)",
+              "de": "Gemessene Energie (kWh)",
+              "es": "Energía medida (kWh)",
+              "fr": "Énergie mesurée (kWh)",
+              "it": "Energia misurata (kWh)",
+              "nl": "Gemeten energie (kWh)",
+              "no": "Målt energi (kWh)",
+              "sv": "Uppmätt energi (kWh)"
+            }
+          },
+          {
+            "name": "meter_count",
+            "type": "number",
+            "title": {
+              "en": "Number of meters",
+              "da": "Antal målere",
+              "de": "Anzahl der Zähler",
+              "es": "Número de medidores",
+              "fr": "Nombre de compteurs",
+              "it": "Numero di misuratori",
+              "nl": "Aantal meters",
+              "no": "Antall målere",
+              "sv": "Antal mätare"
+            }
+          },
+          {
+            "name": "largest_device",
+            "type": "string",
+            "title": {
+              "en": "Largest consumer",
+              "da": "Største forbruger",
+              "de": "Größter Verbraucher",
+              "es": "Mayor consumidor",
+              "fr": "Plus gros consommateur",
+              "it": "Maggiore consumatore",
+              "nl": "Grootste verbruiker",
+              "no": "Største forbruker",
+              "sv": "Största förbrukare"
+            }
+          },
+          {
+            "name": "largest_energy",
+            "type": "number",
+            "title": {
+              "en": "Energy of the largest consumer (kWh)",
+              "da": "Største forbrugers energi (kWh)",
+              "de": "Energie des größten Verbrauchers (kWh)",
+              "es": "Energía del mayor consumidor (kWh)",
+              "fr": "Énergie du plus gros consommateur (kWh)",
+              "it": "Energia del maggiore consumatore (kWh)",
+              "nl": "Energie van de grootste verbruiker (kWh)",
+              "no": "Største forbrukers energi (kWh)",
+              "sv": "Största förbrukarens energi (kWh)"
+            }
+          },
+          {
+            "name": "devices",
+            "type": "string",
+            "title": {
+              "en": "Energy per device",
+              "da": "Energi pr. enhed",
+              "de": "Energie pro Gerät",
+              "es": "Energía por dispositivo",
+              "fr": "Énergie par appareil",
+              "it": "Energia per dispositivo",
+              "nl": "Energie per apparaat",
+              "no": "Energi per enhet",
+              "sv": "Energi per enhet"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Its tokens are only available in an Advanced Flow.",
+          "da": "Dens tokens findes kun i et Advanced Flow.",
+          "de": "Die Tokens gibt es nur in einem Advanced Flow.",
+          "es": "Sus tokens solo están disponibles en un Advanced Flow.",
+          "fr": "Ses jetons ne sont disponibles que dans un Advanced Flow.",
+          "it": "I suoi token sono disponibili solo in un Advanced Flow.",
+          "nl": "De tokens zijn alleen beschikbaar in een Advanced Flow.",
+          "no": "Tokenene finnes bare i en Advanced Flow.",
+          "sv": "Dess tokens finns bara i ett Advanced Flow."
+        },
+        "id": "get_zone_statistics"
+      },
+      {
+        "title": {
           "en": "Reset monitor statistics",
           "da": "Nulstil monitorstatistik",
           "de": "Monitorstatistik zurücksetzen",
@@ -10438,6 +10835,28 @@
         }
       },
       "id": "voltage"
+    },
+    "zone": {
+      "name": {
+        "en": "Sentinels Zone",
+        "da": "Sentinels Zone",
+        "de": "Sentinels Zone",
+        "es": "Sentinels Zona",
+        "fr": "Sentinels Zone",
+        "it": "Sentinels Zona",
+        "nl": "Sentinels Zone",
+        "no": "Sentinels Sone",
+        "sv": "Sentinels Zon"
+      },
+      "height": 320,
+      "settings": [],
+      "api": {
+        "getSummary": {
+          "method": "GET",
+          "path": "/summary"
+        }
+      },
+      "id": "zone"
     }
   }
 }

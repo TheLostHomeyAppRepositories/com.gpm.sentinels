@@ -12,13 +12,13 @@ function fakeApp() {
   const card = (id) => (cards[id] ||= { id, run: null, autocomplete: {}, registerRunListener(fn) { this.run = fn; return this; }, registerArgumentAutocompleteListener(arg, fn) { this.autocomplete[arg] = fn; return this; }, on(event, fn) { this.handlers = { ...this.handlers, [event]: fn }; return this; }, trigger: async () => {} });
   const app = baseApp({
     homey: { flow: { getTriggerCard: card, getConditionCard: card, getActionCard: card } },
-    store: { data: { monitors: { m1: { id: 'm1', name: 'Bomba' } }, stateMonitors: { s1: { id: 's1', name: 'Porta' } }, voltageMonitors: { v1: { id: 'v1', name: 'Fase A' } }, temperatureMonitors: { t1: { id: 't1', name: 'Freezer' } }, rangeMonitors: { r1: { id: 'r1', name: 'Tank' } }, groups: { g1: { id: 'g1', name: 'Portas', devices: [] } }, availabilityWatchdogs: { d1: { deviceId: 'd1', name: 'Sensor' } } } },
+    store: { data: { monitors: { m1: { id: 'm1', name: 'Bomba' } }, stateMonitors: { s1: { id: 's1', name: 'Porta' } }, voltageMonitors: { v1: { id: 'v1', name: 'Fase A' } }, temperatureMonitors: { t1: { id: 't1', name: 'Freezer' } }, rangeMonitors: { r1: { id: 'r1', name: 'Tank' } }, zoneMonitors: { z1: { id: 'z1', name: 'Kitchen' } }, groups: { g1: { id: 'g1', name: 'Portas', devices: [] } }, availabilityWatchdogs: { d1: { deviceId: 'd1', name: 'Sensor' } } } },
     directory: { ensure: async () => [] },
     _calibrationAttempts: new Map([['m1', 5]]), _lastCalibrationAttempt: new Map([['m1', 1]]), saved: 0,
     _voltageStatistics: () => ({ average_voltage: null, min_voltage: null, max_voltage: null, undervoltage_count: 0, undervoltage_duration: 0, overvoltage_count: 0, overvoltage_duration: 0 })
   });
   app.store.save = async () => { app.saved += 1; };
-  for (const key of ['cards', 'stateCards', 'voltageCards', 'temperatureCards', 'rangeCards', 'groupCards', 'availabilityCards']) app[key] = new Proxy({}, { get: (_, name) => card(`${key}.${String(name)}`) });
+  for (const key of ['cards', 'stateCards', 'voltageCards', 'temperatureCards', 'rangeCards', 'zoneCards', 'groupCards', 'availabilityCards']) app[key] = new Proxy({}, { get: (_, name) => card(`${key}.${String(name)}`) });
   app._registerFlowCards();
   cards.app = app;
   return cards;
@@ -41,6 +41,7 @@ const filtered = [
   ['rangeCards.outOfRange', 'monitor', 'r1', 'monitorId', 'Any range monitor'],
   ['rangeCards.normalized', 'monitor', 'r1', 'monitorId', 'Any range monitor'],
   ['rangeCards.silent', 'monitor', 'r1', 'monitorId', 'Any range monitor'],
+  ['zoneCards.energyAbove', 'monitor', 'z1', 'monitorId', 'Any zone monitor'],
   ['groupCards.matchedAgain', 'group', 'g1', 'groupId', 'Any group'],
   ['availabilityCards.unavailable', 'device', 'd1', 'deviceId', 'Any watched device'],
   ['availabilityCards.available', 'device', 'd1', 'deviceId', 'Any watched device'],

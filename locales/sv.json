@@ -135,7 +135,11 @@
     "temperatureNone": "%monitor% (%period%): ingen mätning.",
     "range": "%monitor% (%period%): medel %average%, från %min% till %max%, utanför intervallet %outside%."
   },
+  "zoneMessageDefaults": {
+    "energyAbove": "%monitor% har använt %energy% kWh i dag, över %limit% kWh. Mest: %largest_device% (%largest_energy% kWh)."
+  },
   "anyChoice": {
+    "zone": "Valfri zonövervakare",
     "activity": "Valfri aktivitetsövervakare",
     "state": "Valfri statusövervakare",
     "voltage": "Valfri spänningsövervakare",

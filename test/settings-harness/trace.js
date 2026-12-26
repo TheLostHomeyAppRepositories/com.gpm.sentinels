@@ -66,6 +66,22 @@ window.runTrace = async () => {
     m = mark(); submit(f.form); await wait();
     rec(f.name + ' | second submit (id cleared)', since(m));
   }
+  // The zone form: the monitor's items ticked (a gone one stays), another zone, and a new one
+  const zoneItems = () => ['zone-form-energy', 'zone-form-readings'].map((id) => [...$(id).querySelectorAll('label')].map((l) => (l.querySelector('input').checked ? '[x] ' : '[ ] ') + l.textContent));
+  const pickZone = (name) => { $('zone-form-zone').value = name; $('zone-form-zone').dispatchEvent(new Event('change', { bubbles: true })); };
+  rec('zone | list', $('zone-monitors-body').innerHTML);
+  click(link('zone-monitors-body', 'Edit')); await wait();
+  rec('zone | edit', { title: $('zone-form-title').textContent, fields: fields(['zone-form-zone', 'zone-form-name', 'zone-form-limit']), items: zoneItems() });
+  pickZone('Kitchen');
+  rec('zone | edit, other zone', zoneItems());
+  let zm = mark(); submit('zone-form'); await wait(120);
+  rec('zone | saved', { hidden: hidden('zone-form-wrapper'), calls: since(zm) });
+  click($('add-zone-monitor-btn')); await wait(); pickZone('Kitchen');
+  rec('zone | add', zoneItems());
+  click($('zone-form-readings').querySelector('input')); $('zone-form-limit').value = '5';
+  zm = mark(); submit('zone-form'); await wait(120);
+  rec('zone | added', since(zm));
+
   // preview + header text shown in a message form
   click(link('voltage-monitors-body', 'Messages')); await wait();
   rec('voltage message header + preview', { name: $('voltage-message-form-name').textContent, preview: $('voltage-message-preview-undervoltage').textContent });

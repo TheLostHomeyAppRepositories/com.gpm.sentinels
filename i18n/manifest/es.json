@@ -357,5 +357,17 @@
   "Change since it turned on": "Cambio desde que se encendió",
   "Usual change": "Cambio habitual",
   "Temperature not changing as usual ([[monitor]])": "La temperatura no cambia como de costumbre ([[monitor]])",
-  "Value not changing as usual ([[monitor]])": "El valor no cambia como de costumbre ([[monitor]])"
+  "Value not changing as usual ([[monitor]])": "El valor no cambia como de costumbre ([[monitor]])",
+  "Zone used more energy than its limit": "La zona ha consumido más energía que su límite",
+  "Runs once a day, when what the chosen devices of a zone monitor used today passes the limit set in Settings.": "Se ejecuta una vez al día, cuando lo que han consumido hoy los dispositivos elegidos de un monitor de zona supera el límite fijado en Ajustes.",
+  "Which zone monitor to watch. Pick \"Any zone monitor\" to run for all of them; the tokens say which one it was.": "Qué monitor de zona vigilar. Elige \"Cualquier monitor de zona\" para todos; los tokens indican cuál fue.",
+  "Largest consumer": "Mayor consumidor",
+  "Energy of the largest consumer (kWh)": "Energía del mayor consumidor (kWh)",
+  "Get zone statistics": "Obtener estadísticas de zona",
+  "Measured energy (kWh)": "Energía medida (kWh)",
+  "Number of meters": "Número de medidores",
+  "Energy per device": "Energía por dispositivo",
+  "Sentinels Zone": "Sentinels Zona",
+  "Zone used more energy than its limit ([[monitor]])": "La zona ha consumido más energía que su límite ([[monitor]])",
+  "Get zone statistics for [[monitor]], period: [[period]]": "Obtener estadísticas de zona de [[monitor]], período: [[period]]"
 }

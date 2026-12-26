@@ -357,5 +357,17 @@
   "Change since it turned on": "Verandering sinds het aanging",
   "Usual change": "Gebruikelijke verandering",
   "Temperature not changing as usual ([[monitor]])": "Temperatuur verandert niet zoals gewoonlijk ([[monitor]])",
-  "Value not changing as usual ([[monitor]])": "Waarde verandert niet zoals gewoonlijk ([[monitor]])"
+  "Value not changing as usual ([[monitor]])": "Waarde verandert niet zoals gewoonlijk ([[monitor]])",
+  "Zone used more energy than its limit": "Zone verbruikte meer energie dan de limiet",
+  "Runs once a day, when what the chosen devices of a zone monitor used today passes the limit set in Settings.": "Wordt één keer per dag uitgevoerd, als het verbruik van vandaag van de gekozen apparaten van een zonemonitor boven de in Instellingen ingestelde limiet komt.",
+  "Which zone monitor to watch. Pick \"Any zone monitor\" to run for all of them; the tokens say which one it was.": "Welke zonemonitor te volgen. Kies \"Elke zonemonitor\" voor allemaal; de tokens vertellen welke het was.",
+  "Largest consumer": "Grootste verbruiker",
+  "Energy of the largest consumer (kWh)": "Energie van de grootste verbruiker (kWh)",
+  "Get zone statistics": "Zonestatistieken ophalen",
+  "Measured energy (kWh)": "Gemeten energie (kWh)",
+  "Number of meters": "Aantal meters",
+  "Energy per device": "Energie per apparaat",
+  "Sentinels Zone": "Sentinels Zone",
+  "Zone used more energy than its limit ([[monitor]])": "Zone verbruikte meer energie dan de limiet ([[monitor]])",
+  "Get zone statistics for [[monitor]], period: [[period]]": "Zonestatistieken van [[monitor]] ophalen, periode: [[period]]"
 }

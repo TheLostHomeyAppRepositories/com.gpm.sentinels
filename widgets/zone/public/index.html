@@ -1,0 +1,132 @@
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    #wrap { width: 100%; height: 100%; display: flex; flex-direction: column; padding: var(--homey-su-4, 16px); gap: var(--homey-su-2, 8px); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow-y: auto; }
+    .hidden { display: none; }
+    #head { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+    #title { font-size: 15px; font-weight: 600; color: var(--homey-text-color, #16161a); }
+    #hint, .loading { font-size: 13px; color: var(--homey-text-color-light, #7a7a85); }
+    .row { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--homey-line-color-light, #f2f2f4); }
+    #rows .row:last-child { border-bottom: none; }
+    .line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .name { font-size: 13px; font-weight: 600; color: var(--homey-text-color, #16161a); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; min-width: 0; }
+    .meta { font-size: 11px; color: var(--homey-text-color-light, #7a7a85); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #wrap.stale { opacity: 0.5; transition: opacity 0.3s; }
+    .big { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--homey-text-color, #16161a); }
+    #period { margin-left: auto; border: none; border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 11px; font-weight: 600; background-color: var(--homey-line-color-light, #f2f2f4); color: var(--homey-text-color, #16161a); }
+    #period { flex: 0 0 auto; }
+    .item { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--homey-text-color, #16161a); }
+    .item span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item span:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .item.old { opacity: 0.4; }
+    .bar { height: 6px; border-radius: 3px; background-color: var(--homey-line-color-light, #f2f2f4); }
+    .bar div { height: 100%; border-radius: 3px; background-color: var(--homey-icon-color-blue, #2f6fde); }
+    .bar.over div { background-color: var(--homey-icon-color-red, #b42318); }
+  </style>
+</head>
+
+<body>
+  <div id="wrap">
+    <div id="head"><button type="button" id="period" class="hidden">Today</button></div>
+    <div id="hint" class="hidden">No zone monitors yet. Add one in Sentinels settings, under Monitors, Zone.</div>
+    <div id="rows"><div class="loading">Loading...</div></div>
+  </div>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var $wrap = document.getElementById('wrap');
+      var $hint = document.getElementById('hint');
+      var $rows = document.getElementById('rows');
+      var hasLoadedOnce = false;
+
+      var $period = document.getElementById('period');
+      var period = 'day';
+
+      function fmt(value, unit) {
+        var size = Math.abs(value);
+        return Number(Number(value).toFixed(size >= 100 ? 0 : size >= 10 ? 1 : 2)) + (unit ? ' ' + unit : '');
+      }
+
+      function energy(kwh) { return kwh < 1 ? Math.round(kwh * 1000) + ' Wh' : kwh.toFixed(2) + ' kWh'; }
+
+      function line(parent, className, left, right) {
+        var el = document.createElement('div');
+        el.className = className;
+        [left, right].forEach(function (text) {
+          var span = document.createElement('span');
+          span.textContent = text;
+          el.appendChild(span);
+        });
+        parent.appendChild(el);
+        return el;
+      }
+
+      function bar(parent, share, over) {
+        var el = document.createElement('div');
+        el.className = 'bar' + (over ? ' over' : '');
+        var fill = document.createElement('div');
+        fill.style.width = Math.max(2, Math.round(share * 100)) + '%';
+        el.appendChild(fill);
+        parent.appendChild(el);
+      }
+
+      function renderRow(item) {
+        var row = document.createElement('div');
+        row.className = 'row';
+        var head = line(row, 'line', item.name, item.meters ? energy(item.energy) : '');
+        head.firstChild.className = 'name';
+        head.lastChild.className = 'big';
+        if (period === 'day' && item.meters && item.energyLimit !== null) {
+          var over = item.energy > item.energyLimit;
+          bar(row, Math.min(1, item.energy / item.energyLimit), over);
+          var meta = document.createElement('div');
+          meta.className = 'meta';
+          meta.textContent = (over ? 'above the limit of ' : 'limit ') + item.energyLimit + ' kWh';
+          row.appendChild(meta);
+        }
+        item.energyItems.forEach(function (one) {
+          line(row, 'item', one.name, energy(one.energy));
+          bar(row, one.energy / item.energyItems[0].energy, false);
+        });
+        // An old reading is never shown as the value of now.
+        item.readings.forEach(function (one) { line(row, 'item' + (one.old ? ' old' : ''), one.name, one.old ? '-' : fmt(one.value, one.unit)); });
+        return row;
+      }
+
+      async function load() {
+        if (document.hidden) return;
+        try {
+          var summary = await Homey.api('GET', '/summary?period=' + period);
+          hasLoadedOnce = true;
+          $wrap.classList.remove('stale');
+          $rows.innerHTML = '';
+          if (!summary.total) {
+            $period.classList.add('hidden');
+            $hint.classList.remove('hidden');
+            return;
+          }
+          $hint.classList.add('hidden');
+          $period.classList.remove('hidden');
+          summary.items.forEach(function (item) { $rows.appendChild(renderRow(item)); });
+        } catch (error) {
+          if (hasLoadedOnce) $wrap.classList.add('stale');
+        }
+      }
+
+      $period.addEventListener('click', function () {
+        period = { day: 'week', week: 'month', month: 'day' }[period];
+        $period.textContent = { day: 'Today', week: '7 days', month: '30 days' }[period];
+        load();
+      });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+      load().finally(function () { Homey.ready(); });
+      setInterval(load, 30000);
+    }
+  </script>
+</body>
+
+</html>

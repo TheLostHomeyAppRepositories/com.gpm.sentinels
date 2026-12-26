@@ -25,6 +25,8 @@ Sentinels declares `homey:manager:api`, which Homey shows as a warning because i
 
 **Range monitors** — any other number a device measures: the level of a water tank, humidity, CO2, a current. It keeps the history as a line, with or without limits.
 
+**Zone monitors** — one room on one card. Tick the energy meters and sensors that matter in it: the measured energy is added up per day, week and month with the share of each appliance, and the temperature, humidity and other readings stand next to it, each with its own value. A Flow card can warn once a day above a limit you set.
+
 **What changes this value?** — tell a Temperature or Range monitor what acts on it (an air conditioner, a pump: any device that turns on and off, or an Activity or State monitor) and it learns from at least 5 runs what that usually does, such as `usually lowers it by 2.4 °C in 2 h`. When a run has next to no effect, a Flow card says so, once: the air conditioner is on and the room stays warm, the pump runs and the tank does not fill. There is no number to set.
 
 **Groups** — a set of same-type devices (doors, windows and garage doors, lights, switches, valves) checked against an expected state. Every member is watched live, so `group_mismatch_detected` fires the moment one changes and `group_matched_again` when it clears; a 5-minute poll stays underneath as a safety net (a device that turned unavailable sends no event) and feeds the daily "time mismatched" estimate. "Check now" and the `check_state_group` card read the devices live on demand.
@@ -47,7 +49,7 @@ Triggers that describe an event also carry the moment it happened: `timestamp` (
 
 The Settings page has four tabs. **Monitors** lists every monitor as a row — name, live state, key stats, a daily sparkline — with actions to edit, reset history or delete. **Availability** shows the scan tiles, the device list with badges, the per-app list and the watchdog defaults. **Groups** lists the groups with a live "Check now", the state Flow currently holds (and a reset for it if it ever gets stuck) and the add/edit form. **Diagnostics** shows how the app itself is doing (build, database, last save, memory, Homey's CPU and memory warnings, the last error, each monitor's last reading) and copies a short report for a bug report.
 
-Nine dashboard widgets (they work in the Homey mobile app and dashboard, not in the web app):
+Ten dashboard widgets (they work in the Homey mobile app and dashboard, not in the web app):
 
 - **Sentinel** — one monitor or group: status, a live session timer, a Today / 7 Days / 30 Days switch, headline numbers and a small chart.
 - **Sentinels Overview** — a compact list of up to five picked items, or every monitor and group at once ("Show every monitor", optionally by kind), problems first; with a title.
@@ -57,6 +59,7 @@ Nine dashboard widgets (they work in the Homey mobile app and dashboard, not in 
 - **Sentinels Voltage** — the current reading of each voltage monitor against its configured band.
 - **Sentinels Temperature** — each thermometer now, today's range, last reading and battery.
 - **Sentinels Range** — each range monitor now, its line over 24 hours or 7 days, and its usual value when what changes it starts and stops.
+- **Sentinels Zone** — each zone monitor: its measured energy today, over 7 or 30 days, a bar per appliance, and its readings.
 - **Sentinels Solar** — solar production per day of a month or per month of a year, every solar panel together, from Homey Energy's own reports; arrows go back in time and a tap on a bar shows its value.
 
 Widget settings (title, picked items, filters) can be changed after the widget is added.

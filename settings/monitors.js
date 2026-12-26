@@ -277,6 +277,7 @@ function setupMonitorLists(page) {
   }
 
   page.setupModalForm = setupModalForm;
+  page.renderEntityList = renderEntityList;
   page.renderMonitors = renderMonitors;
   page.renderStateMonitors = renderStateMonitors;
   page.renderVoltageMonitors = renderVoltageMonitors;

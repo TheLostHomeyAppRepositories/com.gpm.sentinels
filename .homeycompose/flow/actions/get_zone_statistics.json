@@ -1,0 +1,189 @@
+{
+  "title": {
+    "en": "Get zone statistics",
+    "da": "Hent zonestatistik",
+    "de": "Zonenstatistik abrufen",
+    "es": "Obtener estadísticas de zona",
+    "fr": "Obtenir les statistiques de zone",
+    "it": "Ottieni statistiche di zona",
+    "nl": "Zonestatistieken ophalen",
+    "no": "Hent sonestatistikk",
+    "sv": "Hämta zonstatistik"
+  },
+  "titleFormatted": {
+    "en": "Get zone statistics for [[monitor]], period: [[period]]",
+    "da": "Hent zonestatistik for [[monitor]], periode: [[period]]",
+    "de": "Zonenstatistik für [[monitor]] abrufen, Zeitraum: [[period]]",
+    "es": "Obtener estadísticas de zona de [[monitor]], período: [[period]]",
+    "fr": "Obtenir les statistiques de zone de [[monitor]], période : [[period]]",
+    "it": "Ottieni statistiche di zona di [[monitor]], periodo: [[period]]",
+    "nl": "Zonestatistieken van [[monitor]] ophalen, periode: [[period]]",
+    "no": "Hent sonestatistikk for [[monitor]], periode: [[period]]",
+    "sv": "Hämta zonstatistik för [[monitor]], period: [[period]]"
+  },
+  "args": [
+    {
+      "name": "monitor",
+      "type": "autocomplete",
+      "required": true,
+      "title": {
+        "en": "Monitor",
+        "da": "Monitor",
+        "de": "Monitor",
+        "es": "Monitor",
+        "fr": "Moniteur",
+        "it": "Monitor",
+        "nl": "Monitor",
+        "no": "Monitor",
+        "sv": "Övervakare"
+      }
+    },
+    {
+      "name": "period",
+      "type": "dropdown",
+      "title": {
+        "en": "Period",
+        "da": "Periode",
+        "de": "Zeitraum",
+        "es": "Periodo",
+        "fr": "Période",
+        "it": "Periodo",
+        "nl": "Periode",
+        "no": "Periode",
+        "sv": "Period"
+      },
+      "values": [
+        {
+          "id": "day",
+          "label": {
+            "en": "Today",
+            "da": "I dag",
+            "de": "Heute",
+            "es": "Hoy",
+            "fr": "Aujourd'hui",
+            "it": "Oggi",
+            "nl": "Vandaag",
+            "no": "I dag",
+            "sv": "I dag"
+          }
+        },
+        {
+          "id": "week",
+          "label": {
+            "en": "Last 7 days",
+            "da": "Seneste 7 dage",
+            "de": "Letzte 7 Tage",
+            "es": "Últimos 7 días",
+            "fr": "7 derniers jours",
+            "it": "Ultimi 7 giorni",
+            "nl": "Laatste 7 dagen",
+            "no": "Siste 7 dager",
+            "sv": "Senaste 7 dagarna"
+          }
+        },
+        {
+          "id": "month",
+          "label": {
+            "en": "Last 30 days",
+            "da": "Seneste 30 dage",
+            "de": "Letzte 30 Tage",
+            "es": "Últimos 30 días",
+            "fr": "30 derniers jours",
+            "it": "Ultimi 30 giorni",
+            "nl": "Laatste 30 dagen",
+            "no": "Siste 30 dager",
+            "sv": "Senaste 30 dagarna"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "energy",
+      "type": "number",
+      "title": {
+        "en": "Measured energy (kWh)",
+        "da": "Målt energi (kWh)",
+        "de": "Gemessene Energie (kWh)",
+        "es": "Energía medida (kWh)",
+        "fr": "Énergie mesurée (kWh)",
+        "it": "Energia misurata (kWh)",
+        "nl": "Gemeten energie (kWh)",
+        "no": "Målt energi (kWh)",
+        "sv": "Uppmätt energi (kWh)"
+      }
+    },
+    {
+      "name": "meter_count",
+      "type": "number",
+      "title": {
+        "en": "Number of meters",
+        "da": "Antal målere",
+        "de": "Anzahl der Zähler",
+        "es": "Número de medidores",
+        "fr": "Nombre de compteurs",
+        "it": "Numero di misuratori",
+        "nl": "Aantal meters",
+        "no": "Antall målere",
+        "sv": "Antal mätare"
+      }
+    },
+    {
+      "name": "largest_device",
+      "type": "string",
+      "title": {
+        "en": "Largest consumer",
+        "da": "Største forbruger",
+        "de": "Größter Verbraucher",
+        "es": "Mayor consumidor",
+        "fr": "Plus gros consommateur",
+        "it": "Maggiore consumatore",
+        "nl": "Grootste verbruiker",
+        "no": "Største forbruker",
+        "sv": "Största förbrukare"
+      }
+    },
+    {
+      "name": "largest_energy",
+      "type": "number",
+      "title": {
+        "en": "Energy of the largest consumer (kWh)",
+        "da": "Største forbrugers energi (kWh)",
+        "de": "Energie des größten Verbrauchers (kWh)",
+        "es": "Energía del mayor consumidor (kWh)",
+        "fr": "Énergie du plus gros consommateur (kWh)",
+        "it": "Energia del maggiore consumatore (kWh)",
+        "nl": "Energie van de grootste verbruiker (kWh)",
+        "no": "Største forbrukers energi (kWh)",
+        "sv": "Största förbrukarens energi (kWh)"
+      }
+    },
+    {
+      "name": "devices",
+      "type": "string",
+      "title": {
+        "en": "Energy per device",
+        "da": "Energi pr. enhed",
+        "de": "Energie pro Gerät",
+        "es": "Energía por dispositivo",
+        "fr": "Énergie par appareil",
+        "it": "Energia per dispositivo",
+        "nl": "Energie per apparaat",
+        "no": "Energi per enhet",
+        "sv": "Energi per enhet"
+      }
+    }
+  ],
+  "hint": {
+    "en": "Its tokens are only available in an Advanced Flow.",
+    "da": "Dens tokens findes kun i et Advanced Flow.",
+    "de": "Die Tokens gibt es nur in einem Advanced Flow.",
+    "es": "Sus tokens solo están disponibles en un Advanced Flow.",
+    "fr": "Ses jetons ne sont disponibles que dans un Advanced Flow.",
+    "it": "I suoi token sono disponibili solo in un Advanced Flow.",
+    "nl": "De tokens zijn alleen beschikbaar in een Advanced Flow.",
+    "no": "Tokenene finnes bare i en Advanced Flow.",
+    "sv": "Dess tokens finns bara i ett Advanced Flow."
+  }
+}

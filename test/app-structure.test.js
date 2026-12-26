@@ -56,7 +56,11 @@ test('every API route that calls an app method using the Homey API runs it in in
     const found = [...text.matchAll(methodStart)];
     return found.map((m, i) => ({ name: m[1], body: text.slice(m.index, i + 1 < found.length ? found[i + 1].index : text.length) }));
   };
-  const touching = new Set(mixinFiles.flatMap((f) => blocks(read(`lib/app/${f}`))).filter((b) => b.body.includes('await this.gateway.')).map((b) => b.name));
+  const methods = mixinFiles.flatMap((f) => blocks(read(`lib/app/${f}`)));
+  const touching = new Set(methods.filter((b) => b.body.includes('await this.gateway.')).map((b) => b.name));
+  // The Temperature and Range methods only hand over to the ones they share (limits.js).
+  for (const { name, body } of methods) if (/(?:return|await) this\._\w*Limit\w*\(/.test(body) && callsOn(body, 'this').some((called) => touching.has(called))) touching.add(name);
+  assert.ok(touching.has('_createTemperatureMonitor') && touching.has('_createRangeMonitor'));
   const files = ['api.js', ...fs.readdirSync(path.join(root, 'widgets')).map((w) => `widgets/${w}/api.js`).filter((f) => fs.existsSync(path.join(root, f)))];
   const missing = files.flatMap((file) => blocks(read(file))
     .filter((route) => !route.body.includes('inAppContext') && [...touching].some((name) => route.body.includes(`homey.app.${name}(`)))

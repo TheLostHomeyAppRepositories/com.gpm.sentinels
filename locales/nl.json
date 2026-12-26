@@ -135,7 +135,11 @@
     "temperatureNone": "%monitor% (%period%): geen meting.",
     "range": "%monitor% (%period%): gemiddeld %average%, van %min% tot %max%, buiten bereik %outside%."
   },
+  "zoneMessageDefaults": {
+    "energyAbove": "%monitor% heeft vandaag %energy% kWh verbruikt, meer dan %limit% kWh. Meeste: %largest_device% (%largest_energy% kWh)."
+  },
   "anyChoice": {
+    "zone": "Elke zonemonitor",
     "activity": "Elke activiteitsmonitor",
     "state": "Elke statusmonitor",
     "voltage": "Elke spanningsmonitor",

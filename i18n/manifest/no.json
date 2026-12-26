@@ -357,5 +357,17 @@
   "Change since it turned on": "Endring siden det ble slått på",
   "Usual change": "Vanlig endring",
   "Temperature not changing as usual ([[monitor]])": "Temperaturen endrer seg ikke som vanlig ([[monitor]])",
-  "Value not changing as usual ([[monitor]])": "Verdien endrer seg ikke som vanlig ([[monitor]])"
+  "Value not changing as usual ([[monitor]])": "Verdien endrer seg ikke som vanlig ([[monitor]])",
+  "Zone used more energy than its limit": "Sonen brukte mer energi enn grensen",
+  "Runs once a day, when what the chosen devices of a zone monitor used today passes the limit set in Settings.": "Kjører én gang om dagen, når de valgte enhetene i en sonemonitor i dag har brukt mer enn grensen som er satt i innstillingene.",
+  "Which zone monitor to watch. Pick \"Any zone monitor\" to run for all of them; the tokens say which one it was.": "Hvilken sonemonitor som skal følges. Velg \"Enhver sonemonitor\" for alle; tokenene forteller hvilken det var.",
+  "Largest consumer": "Største forbruker",
+  "Energy of the largest consumer (kWh)": "Største forbrukers energi (kWh)",
+  "Get zone statistics": "Hent sonestatistikk",
+  "Measured energy (kWh)": "Målt energi (kWh)",
+  "Number of meters": "Antall målere",
+  "Energy per device": "Energi per enhet",
+  "Sentinels Zone": "Sentinels Sone",
+  "Zone used more energy than its limit ([[monitor]])": "Sonen brukte mer energi enn grensen ([[monitor]])",
+  "Get zone statistics for [[monitor]], period: [[period]]": "Hent sonestatistikk for [[monitor]], periode: [[period]]"
 }

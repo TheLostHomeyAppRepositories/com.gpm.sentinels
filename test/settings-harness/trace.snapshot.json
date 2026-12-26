@@ -1,7 +1,7 @@
 [
  {
   "name": "initial",
-  "hash": "84d60e9ea94e"
+  "hash": "cbf83496852f"
  },
  {
   "name": "rendered lists | day",
@@ -25,7 +25,7 @@
  },
  {
   "name": "availability | remove watchdog",
-  "hash": "54ae651f3530"
+  "hash": "599a7926f596"
  },
  {
   "name": "availability | ignore app",
@@ -230,6 +230,30 @@
  {
   "name": "voltage messages | second submit (id cleared)",
   "hash": "97d170e1550e"
+ },
+ {
+  "name": "zone | list",
+  "hash": "4429295d7156"
+ },
+ {
+  "name": "zone | edit",
+  "hash": "4b1e9af5f724"
+ },
+ {
+  "name": "zone | edit, other zone",
+  "hash": "868a140e4dc6"
+ },
+ {
+  "name": "zone | saved",
+  "hash": "2c90742f2ec7"
+ },
+ {
+  "name": "zone | add",
+  "hash": "993355250420"
+ },
+ {
+  "name": "zone | added",
+  "hash": "26eb3be3d665"
  },
  {
   "name": "voltage message header + preview",

@@ -230,6 +230,26 @@
       "method": "PUT",
       "path": "/range-monitors/:id/messages"
     },
+    "getZoneMonitorsSummary": {
+      "method": "GET",
+      "path": "/zone-monitors"
+    },
+    "createZoneMonitor": {
+      "method": "POST",
+      "path": "/zone-monitors"
+    },
+    "deleteZoneMonitor": {
+      "method": "DELETE",
+      "path": "/zone-monitors/:id"
+    },
+    "resetZoneMonitor": {
+      "method": "POST",
+      "path": "/zone-monitors/:id/reset"
+    },
+    "updateZoneMonitor": {
+      "method": "PUT",
+      "path": "/zone-monitors/:id"
+    },
     "createGroup": {
       "method": "POST",
       "path": "/groups"

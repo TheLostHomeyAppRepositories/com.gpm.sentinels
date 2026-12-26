@@ -66,7 +66,7 @@ test('the startup summary says what is running, and how many monitors have lost 
   monitor(app, 'a'); const gone = monitor(app, 'b'); gone.deviceMissing = true;
   app.store.data.groups.g = { id: 'g', name: 'Doors', devices: [{ id: 'x' }, { id: 'y' }, { id: 'z' }] };
   const line = app._startupSummary();
-  assert.match(line, /2 activity, 0 state, 0 voltage, 0 temperature and 0 range monitors \(1 with a missing device\)/);
+  assert.match(line, /2 activity, 0 state, 0 voltage, 0 temperature, 0 range and 0 zone monitors \(1 with a missing device\)/);
   assert.match(line, /1 groups \(3 devices\)/);
   assert.match(line, /availability scan every 60 min/);
 });

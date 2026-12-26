@@ -1,4 +1,4 @@
-/* global t, setUiLanguage, translatePage, setupMessages, setupMessageFormat, setupGroups, setupUsagePattern, setupDevicePicker, setupMonitorLists, setupMonitorForms, setupAvailability, setupLogOption, setupDiagnostics, renderEmptyList */
+/* global t, setUiLanguage, translatePage, setupMessages, setupMessageFormat, setupGroups, setupUsagePattern, setupDevicePicker, setupMonitorLists, setupMonitorForms, setupZoneMonitors, setupAvailability, setupLogOption, setupDiagnostics, renderEmptyList */
 
 // The entry point of the Settings page. Each part of the page is a setup function in its own file; `page` is what they
 // share: the calls below, the two values that change (the period shown, the device list) and whatever each part adds for
@@ -35,6 +35,7 @@ function onHomeyReady(Homey) {
   setupDevicePicker(page);
   setupMonitorLists(page);
   setupMonitorForms(page);
+  setupZoneMonitors(page);
   setupAvailability(page);
   setupMessageFormat(page);
   setupLogOption(page);
@@ -74,6 +75,7 @@ function onHomeyReady(Homey) {
       api('GET', '/voltage-monitors?period=' + page.monitorPeriod).then(page.renderVoltageMonitors);
       api('GET', '/temperature-monitors?period=' + page.monitorPeriod).then(page.renderTemperatureMonitors);
       api('GET', '/range-monitors?period=' + page.monitorPeriod).then(page.renderRangeMonitors);
+      api('GET', '/zone-monitors?period=' + page.monitorPeriod).then(page.renderZoneMonitors);
     });
   });
 
@@ -109,8 +111,8 @@ function onHomeyReady(Homey) {
     return Promise.all([
       api('GET', '/groups'), api('GET', '/monitors?period=' + page.monitorPeriod), api('GET', '/voltage-monitors?period=' + page.monitorPeriod),
       api('GET', '/state-monitors?period=' + page.monitorPeriod), api('GET', '/availability-watchdogs'), api('GET', '/temperature-monitors?period=' + page.monitorPeriod),
-      api('GET', '/range-monitors?period=' + page.monitorPeriod)
-    ]).then(function (r) { return { groups: r[0], monitors: r[1], voltage: r[2], state: r[3], watchdogs: r[4], temperature: r[5], range: r[6] }; });
+      api('GET', '/range-monitors?period=' + page.monitorPeriod), api('GET', '/zone-monitors?period=' + page.monitorPeriod)
+    ]).then(function (r) { return { groups: r[0], monitors: r[1], voltage: r[2], state: r[3], watchdogs: r[4], temperature: r[5], range: r[6], zone: r[7] }; });
   }
   function renderLiveLists(lists, devices) {
     page.renderGroups(lists.groups);
@@ -118,6 +120,7 @@ function onHomeyReady(Homey) {
     page.renderVoltageMonitors(lists.voltage);
     page.renderTemperatureMonitors(lists.temperature);
     page.renderRangeMonitors(lists.range);
+    page.renderZoneMonitors(lists.zone);
     page.renderStateMonitors(lists.state);
     page.renderAvailability(devices, lists.watchdogs);
   }

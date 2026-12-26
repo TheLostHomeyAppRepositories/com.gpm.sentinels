@@ -280,6 +280,14 @@ for 30 minutes and the level only goes from 46 to 46.5 %:
 A room works the same way with a Temperature monitor: choose the air conditioner itself, and **Temperature not changing as usual** tells you
 that it is on and the room stays warm.
 
+**What the kitchen uses.** Settings → Monitors → Zone → **Add zone monitor**, zone `Kitchen`. Tick the plugs and the thermometer, and set a limit
+of `6` kWh per day. When the refrigerator is on a plug and also in its own app, tick only one of the two. The first time the total passes
+the limit that day:
+
+| Card | Tokens |
+|---|---|
+| **Zone used more energy than its limit** | `energy` = `6.02`, `limit` = `6`, `largest_device` = `Oven`, `largest_energy` = `2.6`, `message` = `Kitchen has used 6.02 kWh today, above 6 kWh. Most: Oven (2.6 kWh).` |
+
 ## 6. Groups: are all the doors closed?
 
 **Set up.** Settings → Groups → new group **"Portas e janelas"**, type *Doors, windows and garage doors*, expected

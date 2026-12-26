@@ -263,6 +263,26 @@ module.exports = {
     await homey.app.store.save();
     return item;
   },
+  async getZoneMonitorsSummary({ homey, query }) {
+    return homey.app.getZoneMonitorsSummary(query.period);
+  },
+  async createZoneMonitor({ homey, body }) {
+    const { name, zoneName, items, energyLimit } = body;
+    return homey.app.inAppContext(() => homey.app._createZoneMonitor({ name, zoneName, items, energyLimit }));
+  },
+  async updateZoneMonitor({ homey, params, body }) {
+    const item = homey.app._zoneMonitor(params);
+    const { name, items, energyLimit } = body;
+    return homey.app.inAppContext(() => homey.app.updateZoneMonitorSettings(item, { name, items, energyLimit }));
+  },
+  async resetZoneMonitor({ homey, params }) {
+    await homey.app.resetZoneMonitorStats(homey.app._zoneMonitor(params));
+    return { ok: true };
+  },
+  async deleteZoneMonitor({ homey, params }) {
+    await homey.app.removeZoneMonitor(homey.app._zoneMonitor(params));
+    return { ok: true };
+  },
   async getStateMonitorsSummary({ homey, query }) {
     return homey.app.getStateMonitorsSummary(query.period);
   },

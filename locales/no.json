@@ -135,7 +135,11 @@
     "temperatureNone": "%monitor% (%period%): ingen måling.",
     "range": "%monitor% (%period%): gjennomsnitt %average%, fra %min% til %max%, utenfor området %outside%."
   },
+  "zoneMessageDefaults": {
+    "energyAbove": "%monitor% har brukt %energy% kWh i dag, over %limit% kWh. Mest: %largest_device% (%largest_energy% kWh)."
+  },
   "anyChoice": {
+    "zone": "Enhver sonemonitor",
     "activity": "Hvilken som helst aktivitetsmonitor",
     "state": "Hvilken som helst statusmonitor",
     "voltage": "Hvilken som helst spenningsmonitor",

@@ -1,0 +1,21 @@
+{
+  "name": {
+    "en": "Sentinels Zone",
+    "da": "Sentinels Zone",
+    "de": "Sentinels Zone",
+    "es": "Sentinels Zona",
+    "fr": "Sentinels Zone",
+    "it": "Sentinels Zona",
+    "nl": "Sentinels Zone",
+    "no": "Sentinels Sone",
+    "sv": "Sentinels Zon"
+  },
+  "height": 320,
+  "settings": [],
+  "api": {
+    "getSummary": {
+      "method": "GET",
+      "path": "/summary"
+    }
+  }
+}

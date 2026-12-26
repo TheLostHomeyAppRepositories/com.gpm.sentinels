@@ -10,7 +10,7 @@ voltage phase and a group with the tokens and messages you should get, and how t
 
 ## Which one do I need?
 
-Six independent ways to watch something. Answer these in order — the first one that fits is
+Seven independent ways to watch something. Answer these in order — the first one that fits is
 the one to use:
 
 1. **Is it a boolean sensor** — a door/window contact, a motion sensor, anything that's simply
@@ -28,7 +28,7 @@ the one to use:
    device"** wired to whatever tells you it started, a second Flow with **"Stop monitoring
    device"** wired to whatever tells you it stopped. Two Flows instead of one card, in
    exchange for you deciding exactly what "on" means instead of a threshold guessing it.
-5. **Is it about voltage staying in range**, not power/duration? → **Voltage Monitor**. A temperature (fridge, freezer, room)? → **Temperature Monitor**. Any other number (a tank level, humidity)? → **Range Monitor**. Both: see [MANUAL.md](MANUAL.md#the-seven-kinds).
+5. **Is it about voltage staying in range**, not power/duration? → **Voltage Monitor**. A temperature (fridge, freezer, room)? → **Temperature Monitor**. Any other number (a tank level, humidity)? → **Range Monitor**. All three: see [MANUAL.md](MANUAL.md#the-eight-kinds). The energy of a whole room added up, with its readings? → **Zone Monitor**.
 6. **Do you just want to know if a device stops working entirely** — not its activity, just
    whether it's still there and reporting? → **Availability**. Nothing to set up: the scan already
    checks every device; add a **watchdog** only to one you want a Flow for, with its own limit.
@@ -338,6 +338,7 @@ refresh every 30 seconds while on screen, and their settings can be changed afte
 - **Sentinels Voltage** — each voltage monitor's current reading against its configured band.
 - **Sentinels Temperature** — each thermometer now, today's range, last reading and battery.
 - **Sentinels Range** — each range monitor now, its line over 24 hours or 7 days, and its usual value when what changes it starts and stops.
+- **Sentinels Zone** — each zone monitor: its measured energy today, over 7 or 30 days, a bar per appliance, and its readings.
 - **Sentinels Solar** — solar production per day of a month or per month of a year, every solar panel together, from Homey Energy's own reports; arrows go back in time and a tap on a bar shows its value.
 
 ## Message wording — examples in Portuguese

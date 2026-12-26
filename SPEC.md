@@ -12,7 +12,8 @@ read-only scopes the gateway needs (enforced by Homey 13.7.1 and later).
 app.js                    The App class: onInit, timers, event log, time zone, widget registration
 api.js                    HTTP bridge consumed by settings/index.html (routes listed in .homeycompose/app.json)
 lib/app/                  The rest of the App's behaviour, one file per concern, mixed into the class prototype
-  activity.js state.js voltage.js temperature.js range.js   runtime of each monitor family (subscribe, sample, react to events)
+  activity.js state.js voltage.js temperature.js range.js zones.js   runtime of each monitor family (subscribe, sample, react to events)
+  limits.js                         what temperature.js and range.js share: runtime, create, change, remove
   groups.js                         State groups: live watching, the 5-minute poll, Flow autocompletes
   availability-watchdogs.js         watchdog polling, delays, battery, timeline notes
   availability-scan.js              the all-devices availability scan
@@ -29,6 +30,8 @@ lib/                      Pure logic and storage (each file has a test)
   limit-engine.js         Limits with a wait, and sensors that go silent (shared by the two below)
   temperature-engine.js   The names and buckets of a Temperature monitor
   range-engine.js         The same for a Range monitor
+  zone-energy.js         What the meters of a Zone monitor used per day, from their counters
+  limit-kinds.js          In what Temperature and Range monitors differ, for the code they share
   linked-runs.js          What an appliance usually does to a sensor's value, learned from its runs, and a run without effect
   statistics.js groups.js availability.js availability-scan.js widget-summaries.js   domain logic
   homey-device-gateway.js Capability subscriptions and device reads (wraps homey-api)
@@ -37,7 +40,7 @@ lib/                      Pure logic and storage (each file has a test)
   message-template.js     %token% rendering with singular/plural support
   time.js                 Timezone-aware local-day helpers and the local time text
 settings/                 Settings UI (tabs: Monitors, Availability, Groups), plain HTML/CSS/JS
-widgets/                  Dashboard widgets: sentinel, overview, timeline, availability (Watchdogs), voltage, temperature, range, health, solar
+widgets/                  Dashboard widgets: sentinel, overview, timeline, availability (Watchdogs), voltage, temperature, range, zone, health, solar
 .homeycompose/            Source of truth for app.json (flow cards, capabilities, api routes)
 test/                     node:test suites (see section 8)
 ```
@@ -51,7 +54,7 @@ resolves to a method.
 
 ## 2. Monitor families
 
-Six independent ways to watch something (Activity, State, Voltage, Temperature, Range, Group), each with its own Flow card family and its own store collection. None of them control a device.
+Seven independent ways to watch something (Activity, State, Voltage, Temperature, Range, Group, Zone), each with its own Flow card family and its own store collection. None of them control a device.
 
 ### 2.1 Activity Monitor (`store.data.monitors`)
 
@@ -263,6 +266,18 @@ because sleepy sensors never flip `available` when they die.
   condition `is_device_available` (live `available` flag, no watchdog required).
 - Watchdogs whose device is gone from Homey are flagged after 3 polls in a row and can be removed.
 - **Explicitly out of scope**: active reachability/ping testing. `lastSeenAt` is Homey's own.
+
+### 2.8 Zone Monitor (`store.data.zoneMonitors`)
+
+Several items of one room in one monitor: `meter_power*` counters, added up, and `measure_*` readings, side by side. It has no
+single device, so it is not in `MONITOR_KINDS` and its days are kept in the settings, not in the history database.
+
+- `items`: `{ key, deviceId, deviceName, capability, name, unit, missing }`. The short `key` indexes `meters`, `readings` and `days`.
+- `recordEnergy` books the difference between two readings to the local day of the later one. A lower value is a reset, unless the
+  next change is back above the old value. After a start of the app the first difference counts only if the day is the same.
+- `days` keeps `HISTORY_RETENTION_DAYS` days. An item taken out loses its days.
+- A reading older than 3 hours is shown as none. Quiet items are read again every 30 minutes (`_refreshZoneReadings`).
+- Cards: trigger `zone_energy_above` (once per local day, `alertedOn`), action `get_zone_statistics`.
 
 ## 3. Shared engine mechanics (`lib/activity-engine.js`)
 

@@ -147,7 +147,7 @@ async function runtime() {
   const state = { onoff: false, broken: false };
   const devices = {
     t: { id: 't', name: 'Thermometer', capabilities: ['measure_temperature'], capabilitiesObj: { measure_temperature: { value: 30 } } },
-    ac: { id: 'ac', name: 'Bedroom AC', capabilities: ['onoff'], capabilitiesObj: {} },
+    ac: { id: 'ac', name: 'Bedroom AC', capabilities: ['onoff', 'measure_power'], capabilitiesObj: { onoff: { value: true }, measure_power: { value: 900 } } },
     lamp: { id: 'lamp', name: 'Dimmer', capabilities: ['dim'], capabilitiesObj: {} }
   };
   const app = fakeApp({
@@ -226,7 +226,7 @@ test('linked to a monitor: the runs of that monitor reach a temperature monitor 
 });
 
 test('no alert when the linked device cannot be reached or is off without having said so; its run does not count', async () => {
-  for (const [change, why] of [[(ac) => { ac.available = false; }, 'dropped out'], [(ac) => { ac.capabilitiesObj.onoff = { value: false }; }, 'off, unheard'], [(ac, app) => { app.gateway.getDevice = async () => { throw new Error('gone'); }; }, 'not readable']]) {
+  for (const [change, why] of [[(ac) => { ac.available = false; }, 'dropped out'], [(ac) => { ac.capabilitiesObj.onoff = { value: false }; }, 'off, unheard'], [(ac) => { ac.capabilitiesObj.onoff = { value: null }; }, 'no value'], [(ac, app) => { app.gateway.getDevice = async () => { throw new Error('gone'); }; }, 'not readable']]) {
     const { app, homey, handlers, fired } = await runtime();
     const monitor = await api.createTemperatureMonitor({ homey, body: { deviceId: 't', staleMinutes: '0', linkedMonitorId: 'device:ac' } });
     Object.assign(monitor, { runs: learned().runs });
@@ -241,20 +241,95 @@ test('no alert when the linked device cannot be reached or is off without having
   }
 });
 
-test('linked to a monitor: judged only while that one is active, and not during a pause that may be its end', async () => {
-  for (const [source, alerts, runs] of [[{}, 1, 7], [{ pendingStandbySince: next }, 0, 7], [{ deviceMissing: true }, 0, 6], [{ state: 'STANDBY' }, 0, 6]]) {
+test('linked to a monitor: judged only while its device says it is on, now, and not during a pause that may be its end', async () => {
+  const activity = { capability: 'measure_power', threshold: 100 };
+  const fresh = { value: 900, age: 1 };
+  for (const [why, source, power, alerts, runs] of [
+    ['on', {}, fresh, 1, 7], ['a pause', { pendingStandbySince: next }, fresh, 0, 7], ['device gone', { deviceMissing: true }, fresh, 0, 6], ['not active', { state: 'STANDBY' }, fresh, 0, 6],
+    ['the meter says off, unheard', {}, { value: 2, age: 1 }, 0, 6], ['the meter stopped reporting', {}, { value: 900, age: 45 }, 0, 7], ['no value at all', {}, { value: null, age: 1 }, 0, 6],
+    ['two Flows say so', { mode: 'manual' }, { value: 2, age: 90 }, 1, 7]
+  ]) {
     const { app, homey, handlers, fired } = await runtime();
-    app.store.data.monitors.a = { id: 'a', name: 'AC', deviceId: 'ac', state: 'ACTIVE', ...source };
+    app.store.data.monitors.a = { id: 'a', name: 'AC', deviceId: 'ac', state: 'ACTIVE', ...activity, ...source };
     const monitor = await api.createTemperatureMonitor({ homey, body: { deviceId: 't', staleMinutes: '0', linkedMonitorId: 'a' } });
     Object.assign(monitor, { runs: learned().runs });
     await handlers.t(30, next - MIN, null);
     app._noteLinkedRun('a', 'started', next);
+    const ac = await app.gateway.getDevice('ac');
     for (let minute = 1; minute <= 130; minute += 1) {
+      ac.capabilitiesObj.measure_power = { value: power.value, lastUpdated: new Date(next + (minute - power.age) * MIN) };
       if (minute % 5 === 0) await handlers.t(30, next + minute * MIN, null);
       await app._checkTemperatureMonitors(next + minute * MIN);
     }
-    assert.deepEqual([fired.length, monitor.runs.length], [alerts, runs], JSON.stringify(source));
+    assert.deepEqual([fired.length, monitor.runs.length, app.errors], [alerts, runs, []], why);
   }
+});
+
+test('linked to a State monitor: its own words for active are used on the value read', async () => {
+  for (const [value, alerts] of [['running ', 1], ['Power Off', 0]]) {
+    const { app, homey, handlers, fired } = await runtime();
+    app.store.data.stateMonitors.s = { id: 's', name: 'AC', deviceId: 'ac', state: 'ACTIVE', mode: 'state', capability: 'machine_state', activeValues: ['Running'] };
+    (await app.gateway.getDevice('ac')).capabilitiesObj.machine_state = { value };
+    const monitor = await api.createTemperatureMonitor({ homey, body: { deviceId: 't', staleMinutes: '0', linkedMonitorId: 's' } });
+    Object.assign(monitor, { runs: learned().runs });
+    await handlers.t(30, next - MIN, null);
+    app._noteLinkedRun('s', 'started', next);
+    for (let minute = 1; minute <= 70; minute += 1) {
+      if (minute % 5 === 0) await handlers.t(30, next + minute * MIN, null);
+      await app._checkTemperatureMonitors(next + minute * MIN);
+    }
+    assert.equal(fired.length, alerts, value);
+  }
+});
+
+test('a stop never heard after the last moment to judge: the run is closed, keeps what it taught and the next start counts', async () => {
+  const { app, homey, handlers } = await runtime();
+  const monitor = await api.createTemperatureMonitor({ homey, body: { deviceId: 't', staleMinutes: '0', linkedMonitorId: 'device:ac' } });
+  await handlers.ac(false, next - 5 * MIN);
+  await handlers.t(30, next - MIN, null);
+  await handlers.ac(true, next);
+  const ac = await app.gateway.getDevice('ac');
+  for (let minute = 1; minute <= 200; minute += 1) {
+    if (minute === 150) ac.capabilitiesObj.onoff.value = false; // no event
+    if (minute % 5 === 0) await handlers.t(26, next + minute * MIN, null);
+    await app._checkTemperatureMonitors(next + minute * MIN);
+  }
+  const [run] = monitor.runs;
+  assert.deepEqual([run.endedAt, run.endValue, run.marks[60]], [run.startedAt, null, 26]);
+  assert.equal(app._linkedSummary(monitor).effect.running, false);
+  ac.capabilitiesObj.onoff.value = true;
+  await handlers.ac(true, next + 300 * MIN);
+  assert.equal(monitor.runs.length, 2);
+});
+
+test('the next start does not give an old stop the value of now', () => {
+  const monitor = room();
+  noteReading(monitor, 30, T0 - MIN);
+  runStarted(monitor, T0);
+  runFinished(monitor, T0 + 30 * MIN);
+  noteReading(monitor, 22, T0 + 600 * MIN); // the app was off in between
+  runStarted(monitor, T0 + 601 * MIN);
+  assert.deepEqual([monitor.runs[0].endValue, monitor.runs[1].startValue], [null, 22]);
+});
+
+test('deleting the linked monitor clears what was learned from it', async () => {
+  const { app, homey } = await runtime();
+  Object.assign(app, { _lastCalibrationAttempt: new Map(), _calibrationAttempts: new Map() });
+  app.store.data.monitors.a = { id: 'a', name: 'AC', deviceId: 'ac', capability: 'measure_power' };
+  const monitor = await api.createTemperatureMonitor({ homey, body: { deviceId: 't', staleMinutes: '0', linkedMonitorId: 'a' } });
+  monitor.runs = learned().runs;
+  await app.removeMonitor(app.store.data.monitors.a);
+  assert.deepEqual(monitor.runs, []);
+});
+
+test('a linked monitor deleted during a run: the run does not stay open', async () => {
+  const { app, homey } = await runtime();
+  app.store.data.monitors.a = { id: 'a', name: 'AC' };
+  const monitor = await api.createTemperatureMonitor({ homey, body: { deviceId: 't', staleMinutes: '0', linkedMonitorId: 'a' } });
+  app._noteLinkedRun('a', 'started', next);
+  delete app.store.data.monitors.a;
+  await app._checkTemperatureMonitors(next + MIN);
+  assert.deepEqual(monitor.runs, []);
 });
 
 test('another sensor, or another device for the linked monitor: it learns again from nothing', async () => {
